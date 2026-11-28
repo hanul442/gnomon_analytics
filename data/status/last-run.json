@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T09:30:45.778Z",
+ "at": "2026-11-28T17:43:57.952Z",
  "selected": null,
  "universe": [
   {
@@ -65,7 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 766
+   "count": 434
   }
  ],
  "stocks": [
@@ -336,7 +336,7 @@
   },
   {
    "symbol": "KRW-ADA",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
