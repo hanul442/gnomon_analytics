@@ -1,31 +1,31 @@
 {
- "at": "2026-11-08T22:56:28.548Z",
+ "at": "2026-11-28T21:52:34.604Z",
  "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2771
+   "count": 2773
   },
   {
    "source": "naver:m-stock:etf",
    "ok": true,
-   "count": 1184
+   "count": 1191
   },
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2650
+   "count": 2639
   },
   {
    "source": "naver:fchart:day:etf",
    "ok": true,
-   "count": 1184
+   "count": 1191
   },
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 300
+   "count": 302
   },
   {
    "source": "naver:global",
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 31
+   "count": 30
   },
   {
    "source": "google:topic-business-ko",
@@ -55,7 +55,7 @@
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 45
+   "count": 53
   },
   {
    "source": "naver:world:day:all",
@@ -65,7 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 0
+   "count": 434
   }
  ],
  "stocks": [
@@ -95,12 +95,7 @@
    "failedSources": []
   },
   {
-   "symbol": "000270",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "010950",
+   "symbol": "278470",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -110,152 +105,7 @@
    "failedSources": []
   },
   {
-   "symbol": "222800",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "180640",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "036930",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "079550",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "035720",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "005490",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "035420",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "033780",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "003670",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "086520",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "028260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "112610",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "051910",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "247540",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "071050",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "352820",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "196170",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "017670",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "062040",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "032640",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "047810",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "105560",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
    "symbol": "012450",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "326030",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "009150",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "010130",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "003230",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "028050",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "098460",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "329180",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -265,7 +115,157 @@
    "failedSources": []
   },
   {
+   "symbol": "329180",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "086520",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "018260",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "222800",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034730",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028050",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "247540",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
    "symbol": "006400",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028260",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "272210",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009830",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009150",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "352820",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "277810",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "000270",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "403870",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "035720",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "180640",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "066570",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "042660",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "068270",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "105560",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "108490",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "096770",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "196170",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "010120",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "053800",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "347700",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034020",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "035420",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "012330",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -281,11 +281,6 @@
   },
   {
    "symbol": "439090",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "009830",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -315,11 +310,6 @@
    "failedSources": []
   },
   {
-   "symbol": "403870",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
    "symbol": "490470",
    "report": "SKIPPED",
    "failedSources": []
@@ -345,14 +335,14 @@
    "failedSources": []
   },
   {
-   "symbol": "KRW-DRV",
+   "symbol": "KRW-ADA",
    "report": "EXISTS",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-11-08",
+  "date": "2026-11-28",
   "status": "NO_DATA"
  }
 }

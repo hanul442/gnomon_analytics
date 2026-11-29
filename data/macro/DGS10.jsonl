@@ -286,3 +286,16 @@
 {"series":"DGS10","date":"2026-11-03","value":4.95,"source":"fred:csv","retrievedAt":"2026-11-05T01:31:25.172Z"}
 {"series":"DGS10","date":"2026-11-04","value":4.9,"source":"fred:csv","retrievedAt":"2026-11-06T04:39:57.006Z"}
 {"series":"DGS10","date":"2026-11-05","value":4.84,"source":"fred:csv","retrievedAt":"2026-11-07T02:35:12.029Z"}
+{"series":"DGS10","date":"2026-11-06","value":4.86,"source":"fred:csv","retrievedAt":"2026-11-09T23:34:04.716Z"}
+{"series":"DGS10","date":"2026-11-09","value":4.88,"source":"fred:csv","retrievedAt":"2026-11-11T03:52:45.809Z"}
+{"series":"DGS10","date":"2026-11-10","value":4.98,"source":"fred:csv","retrievedAt":"2026-11-12T21:35:38.278Z"}
+{"series":"DGS10","date":"2026-11-12","value":5.1,"source":"fred:csv","retrievedAt":"2026-11-14T09:30:39.647Z"}
+{"series":"DGS10","date":"2026-11-13","value":5.15,"source":"fred:csv","retrievedAt":"2026-11-16T21:57:33.674Z"}
+{"series":"DGS10","date":"2026-11-16","value":5.12,"source":"fred:csv","retrievedAt":"2026-11-17T22:38:06.330Z"}
+{"series":"DGS10","date":"2026-11-17","value":5.1,"source":"fred:csv","retrievedAt":"2026-11-18T22:19:54.122Z"}
+{"series":"DGS10","date":"2026-11-18","value":5.07,"source":"fred:csv","retrievedAt":"2026-11-19T22:26:25.050Z"}
+{"series":"DGS10","date":"2026-11-19","value":5.04,"source":"fred:csv","retrievedAt":"2026-11-20T21:57:21.492Z"}
+{"series":"DGS10","date":"2026-11-20","value":4.92,"source":"fred:csv","retrievedAt":"2026-11-23T23:49:26.012Z"}
+{"series":"DGS10","date":"2026-11-23","value":4.92,"source":"fred:csv","retrievedAt":"2026-11-24T22:21:15.989Z"}
+{"series":"DGS10","date":"2026-11-24","value":4.91,"source":"fred:csv","retrievedAt":"2026-11-25T21:37:55.906Z"}
+{"series":"DGS10","date":"2026-11-25","value":4.85,"source":"fred:csv","retrievedAt":"2026-11-27T22:56:04.650Z"}

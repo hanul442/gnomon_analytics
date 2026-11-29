@@ -6,7 +6,7 @@
  },
  {
   "symbol": "000040",
-  "name": "KR모터스",
+  "name": "다이나맥",
   "market": "KOSPI"
  },
  {
@@ -857,16 +857,6 @@
  {
   "symbol": "002780",
   "name": "진흥기업",
-  "market": "KOSPI"
- },
- {
-  "symbol": "002785",
-  "name": "진흥기업우B",
-  "market": "KOSPI"
- },
- {
-  "symbol": "002787",
-  "name": "진흥기업2우B",
   "market": "KOSPI"
  },
  {
@@ -3010,6 +3000,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "0153R0",
+  "name": "바로팜",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "015590",
   "name": "DKME",
   "market": "KOSPI"
@@ -3072,6 +3067,11 @@
  {
   "symbol": "016250",
   "name": "SGC E&C",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "0162D0",
+  "name": "동원파츠",
   "market": "KOSDAQ"
  },
  {
@@ -7620,11 +7620,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "097780",
-  "name": "에코볼트",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "097800",
   "name": "윈팩",
   "market": "KOSDAQ"
@@ -8856,7 +8851,7 @@
  },
  {
   "symbol": "148250",
-  "name": "알엔투테크놀로지",
+  "name": "스퀘어텍",
   "market": "KOSDAQ"
  },
  {
@@ -9471,7 +9466,7 @@
  },
  {
   "symbol": "200350",
-  "name": "아티스트스튜디오",
+  "name": "스튜디오쏠쏠",
   "market": "KOSDAQ"
  },
  {
@@ -9566,7 +9561,7 @@
  },
  {
   "symbol": "206400",
-  "name": "베노티앤알",
+  "name": "아인스팩씨엔에스",
   "market": "KOSDAQ"
  },
  {
@@ -9931,7 +9926,7 @@
  },
  {
   "symbol": "223310",
-  "name": "사토시홀딩스",
+  "name": "한국첨단솔루션",
   "market": "KOSDAQ"
  },
  {
@@ -10665,6 +10660,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "271160",
+  "name": "하나에어로",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "271560",
   "name": "오리온",
   "market": "KOSPI"
@@ -11266,7 +11266,7 @@
  },
  {
   "symbol": "309930",
-  "name": "조이웍스앤코",
+  "name": "온길 넥스트",
   "market": "KOSDAQ"
  },
  {
@@ -11737,6 +11737,11 @@
  {
   "symbol": "344860",
   "name": "이노진",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "345290",
+  "name": "영광와이케이엠씨",
   "market": "KOSDAQ"
  },
  {
@@ -12675,11 +12680,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "417310",
-  "name": "코람코더원리츠",
-  "market": "KOSPI"
- },
- {
   "symbol": "417500",
   "name": "제이아이테크",
   "market": "KOSDAQ"
@@ -13330,6 +13330,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "471800",
+  "name": "에이엘로봇",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "471820",
   "name": "셀로맥스사이언스",
   "market": "KOSDAQ"
@@ -13372,16 +13377,6 @@
  {
   "symbol": "474650",
   "name": "링크솔루션",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "474660",
-  "name": "신한제12호스팩",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "474930",
-  "name": "신한제13호스팩",
   "market": "KOSDAQ"
  },
  {
@@ -13705,6 +13700,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "493260",
+  "name": "옵토닉스",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "493280",
   "name": "아이엠바이오로직스",
   "market": "KOSDAQ"
@@ -13712,6 +13712,11 @@
  {
   "symbol": "493330",
   "name": "지에프아이",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "493410",
+  "name": "넥스아이",
   "market": "KOSDAQ"
  },
  {
@@ -13732,6 +13737,11 @@
  {
   "symbol": "496070",
   "name": "신한제16호스팩",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "498150",
+  "name": "엠비디",
   "market": "KOSDAQ"
  },
  {
