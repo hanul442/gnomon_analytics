@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T20:26:30.780Z",
+ "at": "2026-11-29T21:56:15.831Z",
  "selected": null,
  "universe": [
   {
@@ -11,11 +11,6 @@
    "source": "naver:m-stock:etf",
    "ok": true,
    "count": 1191
-  },
-  {
-   "source": "opendart:corpCode",
-   "ok": true,
-   "count": 4022
   },
   {
    "source": "naver:fchart:day:all",
