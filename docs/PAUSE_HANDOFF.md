@@ -11,7 +11,7 @@
 | 무엇 | 언제 | 어디서 | 비용 |
 |---|---|---|---|
 | 매일 실행 (데이터 수집 → 위원회 → 채점 → 사이트) | 18:30 KST (Worker가 시작), 예비 21:13·23:43 KST | GitHub Actions `daily.yml` | 공개 저장소라 무료 |
-| AI 위원회·시장 리포트·뉴스 요약 | 매일 실행 안에서 | Anthropic API | **11/17부터 0달러 (꺼짐)**: `DEFAULT_BUDGET_USD = 0` (`src/cli/aiBudget.ts`). 켜 둘 때는 월 35달러 상한이었어요 (10월 31.7달러, 11/1–9 13.9달러) |
+| AI 위원회·시장 리포트·뉴스 요약 | 매일 실행 안에서 | Anthropic API | **0달러 (꺼짐)**: `daily.yml`이 변수 `GNM_AI_BUDGET_USD`가 없으면 0을 넘겨요. 11/17에 API 크레딧도 다 떨어졌어요. 켜 둘 때는 월 35달러 상한이었어요 (10월 31.7달러, 11/1–9 13.9달러) |
 | 사이트 | 항상 | GitHub Pages | 무료 |
 | API 서버 (gnm-api), 10분마다 장중 검사, 저녁 알림 | 항상 | Cloudflare Workers + D1 + Queues | 무료 요금제 안 |
 | 오늘의 한 판 (G-338, PR #321) | 매일 실행이 고르고 채점 | 익명, 로그인 필요 없음 | 무료. 다만 최근 15일 안 위원회 리포트가 있는 종목만 고르니까, AI를 끄면 12월 초쯤 고를 종목이 없어서 쉬어요 |
@@ -51,7 +51,7 @@
 1. `daily.yml` 최근 실행, `data/status/last-run.json`의 `ok: false`, 열린 `run-alert` 이슈를 봐요.
 2. `data/status/ai-usage.jsonl`로 쉬는 동안 쓴 AI 비용을 확인해요.
 3. 인스타 토큰이 살아 있는지 (`promo-post.yml` 월요일 실행) 확인해요. 죽었으면 docs/SNS_AUTOPOST.md대로 다시 받아요.
-4. AI를 다시 켜요: `DEFAULT_BUDGET_USD`를 35로 되돌리거나 변수 `GNM_AI_BUDGET_USD`를 넣어요.
+4. AI를 다시 켜요: console.anthropic.com에서 크레딧을 충전하고 변수 `GNM_AI_BUDGET_USD`를 `35`로 넣어요.
 5. 예약 작업 4개를 다시 켜요 (list_triggers로 찾기: 아침 오류 점검 `trig_01KfCM8WZCfv2Zv77bKDqDC4`, 저녁 계획 점검 `trig_01YFavehifZNwgXZ79PatXYm`, 월요일 주간 계획 `trig_01ShHtcpy8BUBQZdoVxEcmqa`, 월간 모델 대결장 `trig_013tmLDnwoDQ34n16YDAeWjC`). 노션 스프린트가 비어 있으면 월요일 작업이 새로 만들어요.
 6. 베타를 열 날이 정해지면 `ALPHA_PAUSE.until`(`src/report/wrapup.ts`)을 그날로 바꾸고 안내 문구를 고쳐요.
 7. 로드맵: docs/ROADMAP.md, docs/BETA_PLAN.md. 전역 2027-03-15 뒤에 사업자 등록·유사투자자문업 신고, 그 전엔 유료·광고 없음.
