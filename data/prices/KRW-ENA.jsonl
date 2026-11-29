@@ -973,3 +973,4 @@
 {"symbol":"KRW-ENA","date":"2026-11-28","open":141,"high":143,"low":135,"close":138,"volume":38808217.64613336,"source":"upbit:candles:days","retrievedAt":"2026-11-29T09:30:41.212Z"}
 {"symbol":"KRW-ENA","date":"2026-11-29","open":138,"high":138,"low":132,"close":133,"volume":18578556.88282471,"source":"upbit:candles:days","retrievedAt":"2026-11-29T09:30:41.212Z"}
 {"symbol":"KRW-ENA","date":"2026-11-29","open":138,"high":139,"low":131,"close":139,"volume":42569682.38137332,"source":"upbit:candles:days","retrievedAt":"2026-11-29T18:08:04.765Z"}
+{"symbol":"KRW-ENA","date":"2026-11-29","open":138,"high":140,"low":131,"close":136,"volume":43996010.6225772,"source":"upbit:candles:days","retrievedAt":"2026-11-29T20:26:30.780Z"}
