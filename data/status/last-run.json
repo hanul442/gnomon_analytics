@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T09:30:41.212Z",
+ "at": "2026-11-29T18:08:04.765Z",
  "selected": null,
  "universe": [
   {
@@ -55,7 +55,7 @@
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 53
+   "count": 54
   },
   {
    "source": "naver:world:day:all",
@@ -65,7 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 434
+   "count": 0
   }
  ],
  "stocks": [
@@ -336,7 +336,7 @@
   },
   {
    "symbol": "KRW-ENA",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
