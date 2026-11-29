@@ -6,3 +6,5 @@
 {"symbol":"KRW-ENA","date":"2026-10-14","close":265,"method":"gnm-paper-v1","recordedAt":"2026-10-15T14:08:36.528Z","follower":"analyst:volume_flow","label":"거래량·수급 분석가","position":0,"basis":"중립"}
 {"symbol":"KRW-ENA","date":"2026-10-14","close":265,"method":"gnm-paper-v1","recordedAt":"2026-10-15T14:08:36.528Z","follower":"analyst:fundamental","label":"실적·밸류에이션 분석가","position":0,"basis":"중립"}
 {"symbol":"KRW-ENA","date":"2026-10-14","close":265,"method":"gnm-paper-v1","recordedAt":"2026-10-15T14:08:36.528Z","follower":"analyst:event_catalyst","label":"이벤트·뉴스 분석가","position":0,"basis":"중립"}
+{"symbol":"KRW-ENA","date":"2026-11-29","close":133,"method":"gnm-paper-v1","recordedAt":"2026-11-29T09:30:41.212Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-ENA","date":"2026-11-29","close":133,"method":"gnm-paper-v1","recordedAt":"2026-11-29T09:30:41.212Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"추세 추종"}
