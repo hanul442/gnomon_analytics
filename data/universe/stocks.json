@@ -6090,6 +6090,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "065660",
+  "name": "안트로젠",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "065680",
   "name": "우주일렉트로",
   "market": "KOSDAQ"
@@ -7787,11 +7792,6 @@
  {
   "symbol": "101330",
   "name": "모베이스",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "101360",
-  "name": "에코앤드림",
   "market": "KOSDAQ"
  },
  {

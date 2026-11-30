@@ -110,3 +110,4 @@
 {"symbol":"247540","date":"2026-11-26","foreignNet":-109176,"institutionNet":26952,"individualNet":80949,"foreignHoldRatio":13.94,"close":82200,"volume":322239,"source":"naver:m-stock:trend","retrievedAt":"2026-11-27T09:30:47.585Z"}
 {"symbol":"247540","date":"2026-11-27","foreignNet":36327,"institutionNet":226585,"individualNet":-265791,"foreignHoldRatio":13.97,"close":91900,"volume":560931,"source":"naver:m-stock:trend","retrievedAt":"2026-11-27T19:08:29.744Z"}
 {"symbol":"247540","date":"2026-11-27","foreignNet":36327,"institutionNet":226585,"individualNet":-265791,"foreignHoldRatio":14.11,"close":91900,"volume":560931,"source":"naver:m-stock:trend","retrievedAt":"2026-11-30T09:30:49.601Z"}
+{"symbol":"247540","date":"2026-11-30","foreignNet":-42938,"institutionNet":47256,"individualNet":-4238,"foreignHoldRatio":14.07,"close":95300,"volume":475787,"source":"naver:m-stock:trend","retrievedAt":"2026-11-30T22:51:00.715Z"}
