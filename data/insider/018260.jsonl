@@ -72,3 +72,4 @@
 {"symbol":"018260","receiptNo":"20260825000495","date":"2026-08-26","reporter":"배순민","position":"상무","isExec":true,"isMajor":false,"shares":300,"delta":100,"ratio":0,"retrievedAt":"2026-10-30T16:10:34.877Z"}
 {"symbol":"018260","receiptNo":"20261127000168","date":"2026-11-27","reporter":"강남이","position":"상무","isExec":true,"isMajor":false,"shares":10,"delta":10,"ratio":0,"retrievedAt":"2026-11-27T09:30:47.585Z"}
 {"symbol":"018260","receiptNo":"20261127001374","date":"2026-11-27","reporter":"조원혁","position":"상무","isExec":true,"isMajor":false,"shares":110,"delta":110,"ratio":0,"retrievedAt":"2026-11-27T09:30:47.585Z"}
+{"symbol":"018260","receiptNo":"20261130001715","date":"2026-11-30","reporter":"우형택","position":"상무","isExec":true,"isMajor":false,"shares":50,"delta":50,"ratio":0,"retrievedAt":"2026-11-30T09:30:49.601Z"}

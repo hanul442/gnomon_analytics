@@ -3200,6 +3200,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "0175C0",
+  "name": "유캐스트",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "017650",
   "name": "대림제지",
   "market": "KOSDAQ"
@@ -6085,11 +6090,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "065660",
-  "name": "안트로젠",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "065680",
   "name": "우주일렉트로",
   "market": "KOSDAQ"
@@ -7787,6 +7787,11 @@
  {
   "symbol": "101330",
   "name": "모베이스",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "101360",
+  "name": "에코앤드림",
   "market": "KOSDAQ"
  },
  {
@@ -9556,7 +9561,7 @@
  },
  {
   "symbol": "205500",
-  "name": "넥써쓰",
+  "name": "원",
   "market": "KOSDAQ"
  },
  {
