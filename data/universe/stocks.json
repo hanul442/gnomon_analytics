@@ -645,11 +645,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "001790",
-  "name": "대한제당",
-  "market": "KOSPI"
- },
- {
   "symbol": "001795",
   "name": "대한제당우",
   "market": "KOSPI"
@@ -4695,6 +4690,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "039310",
+  "name": "세중",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "039340",
   "name": "한국경제TV",
   "market": "KOSDAQ"
@@ -4962,11 +4962,6 @@
  {
   "symbol": "043650",
   "name": "국순당",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "043710",
-  "name": "코스리거글로벌",
   "market": "KOSDAQ"
  },
  {
@@ -6615,6 +6610,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "077500",
+  "name": "유니퀘스트",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "077970",
   "name": "STX엔진",
   "market": "KOSPI"
@@ -6642,11 +6642,6 @@
  {
   "symbol": "078140",
   "name": "대봉엘에스",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "078150",
-  "name": "HB테크놀러지",
   "market": "KOSDAQ"
  },
  {
@@ -7862,6 +7857,11 @@
  {
   "symbol": "102710",
   "name": "이엔에프테크놀로지",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "102940",
+  "name": "코오롱생명과학",
   "market": "KOSDAQ"
  },
  {
@@ -11160,6 +11160,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "302550",
+  "name": "리메드",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "303030",
   "name": "지니틱스",
   "market": "KOSDAQ"
@@ -12555,11 +12560,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "403490",
-  "name": "우듬지팜",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "403550",
   "name": "쏘카",
   "market": "KOSPI"
@@ -13397,11 +13397,6 @@
  {
   "symbol": "475230",
   "name": "엔알비",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "475250",
-  "name": "하나33호스팩",
   "market": "KOSDAQ"
  },
  {

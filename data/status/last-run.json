@@ -1,26 +1,26 @@
 {
- "at": "2026-11-30T22:51:00.715Z",
+ "at": "2026-12-01T01:53:24.287Z",
  "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2774
+   "count": 2773
   },
   {
    "source": "naver:m-stock:etf",
    "ok": true,
-   "count": 1191
+   "count": 1194
   },
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2639
+   "count": 2637
   },
   {
    "source": "naver:fchart:day:etf",
    "ok": true,
-   "count": 1191
+   "count": 1194
   },
   {
    "source": "upbit:candles:days:all",
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 39
+   "count": 41
   },
   {
    "source": "google:topic-business-ko",
@@ -50,12 +50,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 70
+   "count": 65
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 54
+   "count": 56
   },
   {
    "source": "naver:world:day:all",
@@ -65,295 +65,275 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 480
+   "count": 556
   }
  ],
  "stocks": [
   {
    "symbol": "000660",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "005930",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "402340",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "373220",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "278470",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "005380",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "012450",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "009540",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "329180",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "086520",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "018260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "222800",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "034730",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "028050",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "247540",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "006400",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "028260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "272210",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "009830",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "352820",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "277810",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "000270",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "403870",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "035720",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "180640",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "066570",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "042660",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "068270",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "105560",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "108490",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "096770",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "196170",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "010120",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "053800",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "347700",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "034020",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "035420",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "012330",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "452190",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "003490",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "439090",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "042700",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "043260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "232140",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "327260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "353200",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "490470",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-BTC",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-ETH",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-WLD",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "069500",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "207940",
-   "report": "EXISTS",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "278470",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "005380",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "012450",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009540",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "329180",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "086520",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "018260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "222800",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034730",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028050",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "247540",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "006400",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "272210",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009830",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "009150",
-   "report": "EXISTS",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "SPCX.O",
-   "report": "EXISTS",
+   "symbol": "352820",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "487240",
-   "report": "EXISTS",
+   "symbol": "277810",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "003380",
-   "report": "EXISTS",
+   "symbol": "000270",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "403870",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "035720",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "180640",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "066570",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "042660",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "068270",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "105560",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "108490",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "096770",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "196170",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "010120",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "053800",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "347700",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034020",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "035420",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "012330",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "452190",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "003490",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "439090",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "042700",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "043260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "232140",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "327260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "353200",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "490470",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-BTC",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-ETH",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-WLD",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "069500",
+   "report": "NOT_SETTLED",
    "failedSources": []
   }
  ],
- "failed": [],
- "market": {
-  "date": "2026-11-30",
-  "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChZwe4CVffhZhtnCGDBHG\"}"
- }
+ "failed": []
 }
