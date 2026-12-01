@@ -7,3 +7,6 @@
 {"symbol":"009150","receiptNo":"20260605000224","date":"2026-06-05","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":7558552,"delta":-430543,"ratio":9.74,"retrievedAt":"2026-10-06T14:38:10.382Z"}
 {"symbol":"009150","receiptNo":"20260812000559","date":"2026-08-12","reporter":"김정렬","position":"상무","isExec":true,"isMajor":false,"shares":5,"delta":5,"ratio":0,"retrievedAt":"2026-10-06T14:38:10.382Z"}
 {"symbol":"009150","receiptNo":"20260904000177","date":"2026-09-04","reporter":"김응수","position":"부사장","isExec":true,"isMajor":false,"shares":700,"delta":-800,"ratio":0,"retrievedAt":"2026-10-06T14:38:10.382Z"}
+{"symbol":"009150","receiptNo":"20261201000209","date":"2026-12-01","reporter":"강대경","position":"상무","isExec":true,"isMajor":false,"shares":27,"delta":27,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}
+{"symbol":"009150","receiptNo":"20261201000218","date":"2026-12-01","reporter":"박명준","position":"상무","isExec":true,"isMajor":false,"shares":3,"delta":3,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}
+{"symbol":"009150","receiptNo":"20261201000222","date":"2026-12-01","reporter":"신경아","position":"상무","isExec":true,"isMajor":false,"shares":35,"delta":35,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}

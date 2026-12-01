@@ -181,3 +181,8 @@
 {"date":"2026-11-30","symbol":"003380","name":"하림지주","kind":"stock","market":"KOSDAQ","tier":"deep","reason":"스크리너 '시가총액 1조 이상·점수 높음' 신호 후보"}
 {"date":"2026-11-30","symbol":"487240","name":"KODEX AI전력핵심설비","kind":"etf","market":"KOSPI","tier":"deep","reason":"거래대금 상위 ETF 후보에서 선정"}
 {"date":"2026-11-30","symbol":"SPCX.O","name":"스페이스X","kind":"stock","market":"NASDAQ","tier":"deep","reason":"미국 거래대금 상위 후보에서 선정","us":{"ticker":"SPCX","english":"Space Exploration Technologies Corp"}}
+{"date":"2026-12-01","symbol":"000270","name":"기아","kind":"stock","market":"KOSPI","tier":"deep","reason":"시가총액 상위 20종목 순서 (가장 오래된 판단부터)"}
+{"date":"2026-12-01","symbol":"105560","name":"KB금융","kind":"stock","market":"KOSPI","tier":"deep","reason":"시가총액 상위 20종목 순서 (가장 오래된 판단부터)"}
+{"date":"2026-12-01","symbol":"000140","name":"하이트진로홀딩스","kind":"stock","market":"KOSPI","tier":"deep","reason":"스크리너 '바닥권 거래량 폭발 (아직 안 오름)' 신호 후보"}
+{"date":"2026-12-01","symbol":"PLTR.O","name":"팔란티어 테크놀로지스","kind":"stock","market":"NASDAQ","tier":"deep","reason":"미국 거래대금 상위 후보에서 선정","us":{"ticker":"PLTR","english":"Palantir Technologies Inc."}}
+{"date":"2026-12-01","symbol":"KRW-EUL","name":"오일러","kind":"coin","market":"UPBIT","tier":"deep","reason":"24시간 거래대금 상위 코인 후보에서 선정"}

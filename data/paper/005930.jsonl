@@ -87,3 +87,5 @@
 {"symbol":"005930","date":"2026-11-27","close":179100,"method":"gnm-paper-v1","recordedAt":"2026-11-27T09:30:47.585Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"거래량 동반 돌파"}
 {"symbol":"005930","date":"2026-11-30","close":189700,"method":"gnm-paper-v1","recordedAt":"2026-11-30T09:30:49.601Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
 {"symbol":"005930","date":"2026-11-30","close":189700,"method":"gnm-paper-v1","recordedAt":"2026-11-30T09:30:49.601Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"거래량 동반 돌파"}
+{"symbol":"005930","date":"2026-12-01","close":193200,"method":"gnm-paper-v1","recordedAt":"2026-12-01T09:30:49.070Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"005930","date":"2026-12-01","close":193200,"method":"gnm-paper-v1","recordedAt":"2026-12-01T09:30:49.070Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"거래량 동반 돌파"}

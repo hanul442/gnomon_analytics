@@ -20,3 +20,4 @@
 {"symbol":"373220","receiptNo":"20260612000681","date":"2026-06-12","reporter":"오성환","position":"상무","isExec":true,"isMajor":false,"shares":1267,"delta":1267,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
 {"symbol":"373220","receiptNo":"20260724000026","date":"2026-07-24","reporter":"정재한","position":"전무","isExec":true,"isMajor":false,"shares":300,"delta":300,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
 {"symbol":"373220","receiptNo":"20260728000492","date":"2026-07-28","reporter":"최제원","position":"상무","isExec":true,"isMajor":false,"shares":1035,"delta":1035,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
+{"symbol":"373220","receiptNo":"20261201000270","date":"2026-12-01","reporter":"LG화학","position":"-","isExec":false,"isMajor":true,"shares":177798401,"delta":-7949124,"ratio":75.98,"retrievedAt":"2026-12-01T09:30:49.070Z"}
