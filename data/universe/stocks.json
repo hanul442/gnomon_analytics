@@ -2040,6 +2040,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "007860",
+  "name": "서연",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "007980",
   "name": "TP",
   "market": "KOSPI"
@@ -3225,11 +3230,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "017860",
-  "name": "DS단석",
-  "market": "KOSPI"
- },
- {
   "symbol": "017890",
   "name": "한국알콜",
   "market": "KOSDAQ"
@@ -4087,6 +4087,11 @@
  {
   "symbol": "032850",
   "name": "비트컴퓨터",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "032860",
+  "name": "더라미",
   "market": "KOSDAQ"
  },
  {
@@ -5715,11 +5720,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "058110",
-  "name": "멕아이씨에스",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "058400",
   "name": "KNN",
   "market": "KOSDAQ"
@@ -6117,6 +6117,11 @@
  {
   "symbol": "065950",
   "name": "웰크론",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "066130",
+  "name": "하츠",
   "market": "KOSDAQ"
  },
  {
@@ -7575,11 +7580,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "096250",
-  "name": "와이즈넛",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "096350",
   "name": "대창솔루션",
   "market": "KOSDAQ"
@@ -8008,6 +8008,11 @@
   "symbol": "108320",
   "name": "LX세미콘",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "108380",
+  "name": "대양전기공업",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "108380",
@@ -9275,6 +9280,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "189330",
+  "name": "씨이랩",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "189690",
   "name": "포시에스",
   "market": "KOSDAQ"
@@ -10392,11 +10402,6 @@
  {
   "symbol": "254490",
   "name": "미래반도체",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "255220",
-  "name": "SG",
   "market": "KOSDAQ"
  },
  {
@@ -13447,11 +13452,6 @@
  {
   "symbol": "476060",
   "name": "온코닉테라퓨틱스",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "476080",
-  "name": "M83",
   "market": "KOSDAQ"
  },
  {
