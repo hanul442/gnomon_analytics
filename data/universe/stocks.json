@@ -9975,6 +9975,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "226320",
+  "name": "잇츠한불",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "226330",
   "name": "신테카바이오",
   "market": "KOSDAQ"
@@ -13838,11 +13843,6 @@
   "symbol": "950200",
   "name": "소마젠",
   "market": "KOSDAQ"
- },
- {
-  "symbol": "950210",
-  "name": "프레스티지바이오파마",
-  "market": "KOSPI"
  },
  {
   "symbol": "950210",
