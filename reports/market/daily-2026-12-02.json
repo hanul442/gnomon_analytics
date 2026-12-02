@@ -2,7 +2,7 @@
   "schema": "curia.market-report.v4",
   "date": "2026-12-02",
   "from": "2026-12-02",
-  "generatedAt": "2026-12-02T09:30:52.907Z",
+  "generatedAt": "2026-12-02T10:46:14.043Z",
   "period": "daily",
   "groups": [
     {
@@ -10,21 +10,21 @@
       "name": "코스피",
       "temperature": {
         "date": "2026-12-02",
-        "counted": 847,
+        "counted": 846,
         "buckets": {
-          "STRONG_BULLISH": 23,
-          "BULLISH": 125,
-          "SLIGHTLY_BULLISH": 214,
-          "NEUTRAL": 156,
-          "SLIGHTLY_BEARISH": 144,
-          "BEARISH": 145,
+          "STRONG_BULLISH": 24,
+          "BULLISH": 117,
+          "SLIGHTLY_BULLISH": 199,
+          "NEUTRAL": 159,
+          "SLIGHTLY_BEARISH": 148,
+          "BEARISH": 159,
           "STRONG_BEARISH": 40,
           "WITHHELD": 0
         },
-        "bull": 362,
-        "neutral": 156,
-        "bear": 329,
-        "up20": 0.3600944510035419
+        "bull": 340,
+        "neutral": 159,
+        "bear": 347,
+        "up20": 0.35933806146572106
       },
       "source": "네이버 금융 지수 일봉 및 국내 주식 스냅샷 · 구성 종목은 시가총액 상위 30개 표본",
       "universe": 937,
@@ -182,8 +182,8 @@
           "symbol": "005935",
           "name": "삼성전자우",
           "date": "2026-12-02",
-          "close": 157200,
-          "returnPct": -1.5654351909830888,
+          "close": 156000,
+          "returnPct": -2.3168440826549785,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -431,11 +431,11 @@
           "value": null
         }
       ],
-      "snapshotDate": "2026-12-02T18:30:28+09:00",
+      "snapshotDate": "2026-12-02T19:46:20+09:00",
       "breadth": {
-        "up": 477,
-        "down": 397,
-        "flat": 63
+        "up": 433,
+        "down": 432,
+        "flat": 72
       }
     },
     {
@@ -445,19 +445,19 @@
         "date": "2026-12-02",
         "counted": 1790,
         "buckets": {
-          "STRONG_BULLISH": 43,
-          "BULLISH": 332,
-          "SLIGHTLY_BULLISH": 579,
-          "NEUTRAL": 291,
-          "SLIGHTLY_BEARISH": 237,
-          "BEARISH": 226,
-          "STRONG_BEARISH": 63,
+          "STRONG_BULLISH": 44,
+          "BULLISH": 325,
+          "SLIGHTLY_BULLISH": 538,
+          "NEUTRAL": 318,
+          "SLIGHTLY_BEARISH": 234,
+          "BEARISH": 248,
+          "STRONG_BEARISH": 64,
           "WITHHELD": 19
         },
-        "bull": 954,
-        "neutral": 291,
-        "bear": 526,
-        "up20": 0.4127611518915867
+        "bull": 907,
+        "neutral": 318,
+        "bear": 546,
+        "up20": 0.40372670807453415
       },
       "source": "네이버 금융 지수 일봉 및 국내 주식 스냅샷 · 구성 종목은 시가총액 상위 30개 표본",
       "universe": 1836,
@@ -612,20 +612,20 @@
           "value": null
         },
         {
-          "symbol": "086520",
-          "name": "에코프로",
-          "date": "2026-12-02",
-          "close": 72500,
-          "returnPct": -1.8944519621109657,
-          "baseline": "2026-12-01",
-          "value": null
-        },
-        {
           "symbol": "247540",
           "name": "에코프로비엠",
           "date": "2026-12-02",
           "close": 91400,
           "returnPct": -1.931330472102999,
+          "baseline": "2026-12-01",
+          "value": null
+        },
+        {
+          "symbol": "086520",
+          "name": "에코프로",
+          "date": "2026-12-02",
+          "close": 72500,
+          "returnPct": -1.8944519621109657,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -678,8 +678,8 @@
           "symbol": "039030",
           "name": "이오테크닉스",
           "date": "2026-12-02",
-          "close": 320500,
-          "returnPct": -1.8376722817764146,
+          "close": 320000,
+          "returnPct": -1.9908116385911168,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -696,8 +696,8 @@
           "symbol": "240810",
           "name": "원익IPS",
           "date": "2026-12-02",
-          "close": 73200,
-          "returnPct": -2.2696929238985364,
+          "close": 72500,
+          "returnPct": -3.204272363150873,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -714,8 +714,8 @@
           "symbol": "031980",
           "name": "피에스케이홀딩스",
           "date": "2026-12-02",
-          "close": 145500,
-          "returnPct": -4.652686762778502,
+          "close": 145200,
+          "returnPct": -4.849279161205766,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -723,8 +723,8 @@
           "symbol": "095340",
           "name": "ISC",
           "date": "2026-12-02",
-          "close": 134100,
-          "returnPct": -1.9736842105263164,
+          "close": 132500,
+          "returnPct": -3.14327485380117,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -741,8 +741,8 @@
           "symbol": "310210",
           "name": "보로노이",
           "date": "2026-12-02",
-          "close": 142300,
-          "returnPct": -2.9331514324693053,
+          "close": 141800,
+          "returnPct": -3.2742155525238736,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -750,8 +750,8 @@
           "symbol": "298380",
           "name": "에이비엘바이오",
           "date": "2026-12-02",
-          "close": 46600,
-          "returnPct": -4.508196721311474,
+          "close": 46350,
+          "returnPct": -5.020491803278693,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -759,26 +759,8 @@
           "symbol": "319660",
           "name": "피에스케이",
           "date": "2026-12-02",
-          "close": 89300,
-          "returnPct": 0.3370786516853963,
-          "baseline": "2026-12-01",
-          "value": null
-        },
-        {
-          "symbol": "226950",
-          "name": "올릭스",
-          "date": "2026-12-02",
-          "close": 110100,
-          "returnPct": -1.5205724508050134,
-          "baseline": "2026-12-01",
-          "value": null
-        },
-        {
-          "symbol": "141080",
-          "name": "리가켐바이오",
-          "date": "2026-12-02",
-          "close": 67900,
-          "returnPct": 0.2954209748892156,
+          "close": 88200,
+          "returnPct": -0.8988764044943864,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -786,8 +768,26 @@
           "symbol": "145020",
           "name": "휴젤",
           "date": "2026-12-02",
-          "close": 204500,
-          "returnPct": -0.48661800486617945,
+          "close": 205000,
+          "returnPct": -0.24330900243308973,
+          "baseline": "2026-12-01",
+          "value": null
+        },
+        {
+          "symbol": "226950",
+          "name": "올릭스",
+          "date": "2026-12-02",
+          "close": 109400,
+          "returnPct": -2.146690518783545,
+          "baseline": "2026-12-01",
+          "value": null
+        },
+        {
+          "symbol": "141080",
+          "name": "리가켐바이오",
+          "date": "2026-12-02",
+          "close": 67400,
+          "returnPct": -0.4431314623338234,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -795,8 +795,8 @@
           "symbol": "030530",
           "name": "원익홀딩스",
           "date": "2026-12-02",
-          "close": 30450,
-          "returnPct": -9.104477611940299,
+          "close": 30200,
+          "returnPct": -9.850746268656717,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -828,20 +828,20 @@
           "value": null
         },
         {
-          "symbol": "437730",
-          "name": "삼현",
+          "symbol": "058610",
+          "name": "에스피지",
           "date": "2026-12-02",
-          "close": 66700,
-          "returnPct": -3.7518037518037506,
+          "close": 96300,
+          "returnPct": -4.935834155972363,
           "baseline": "2026-12-01",
           "value": null
         },
         {
-          "symbol": "058610",
-          "name": "에스피지",
+          "symbol": "437730",
+          "name": "삼현",
           "date": "2026-12-02",
-          "close": 96500,
-          "returnPct": -4.738400789733466,
+          "close": 66000,
+          "returnPct": -4.761904761904767,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -858,17 +858,17 @@
           "symbol": "319400",
           "name": "현대무벡스",
           "date": "2026-12-02",
-          "close": 18910,
-          "returnPct": -2.8263103802672163,
+          "close": 18660,
+          "returnPct": -4.110996916752308,
           "baseline": "2026-12-01",
           "value": null
         }
       ],
-      "snapshotDate": "2026-12-02T18:30:51+09:00",
+      "snapshotDate": "2026-12-02T19:46:25+09:00",
       "breadth": {
-        "up": 910,
-        "down": 761,
-        "flat": 165
+        "up": 807,
+        "down": 860,
+        "flat": 169
       }
     },
     {
@@ -879,17 +879,17 @@
         "counted": 301,
         "buckets": {
           "STRONG_BULLISH": 1,
-          "BULLISH": 9,
-          "SLIGHTLY_BULLISH": 32,
-          "NEUTRAL": 42,
-          "SLIGHTLY_BEARISH": 66,
-          "BEARISH": 144,
-          "STRONG_BEARISH": 6,
+          "BULLISH": 8,
+          "SLIGHTLY_BULLISH": 27,
+          "NEUTRAL": 27,
+          "SLIGHTLY_BEARISH": 58,
+          "BEARISH": 172,
+          "STRONG_BEARISH": 7,
           "WITHHELD": 1
         },
-        "bull": 42,
-        "neutral": 42,
-        "bear": 216,
+        "bull": 36,
+        "neutral": 27,
+        "bear": 237,
         "up20": 0.07357859531772576
       },
       "source": "업비트 원화마켓 일봉 · 09:00 KST 경계 · 스냅샷 등락은 전일 종가(09:00 KST) 대비 · 거래대금만 24시간 기준",
@@ -899,10 +899,10 @@
           "symbol": "KRW-USDT",
           "name": "테더",
           "date": "2026-12-02",
-          "close": 1345,
-          "returnPct": 0.07440476190476719,
+          "close": 1347,
+          "returnPct": 0.22321428571427937,
           "baseline": "2026-12-01",
-          "value": 824,
+          "value": 834,
           "spark": [
             [
               "2026-11-03",
@@ -1022,7 +1022,7 @@
             ],
             [
               "2026-12-02",
-              1345
+              1347
             ]
           ]
         },
@@ -1030,143 +1030,143 @@
           "symbol": "KRW-TRUMP",
           "name": "오피셜트럼프",
           "date": "2026-12-02",
-          "close": 1087,
-          "returnPct": -1.895306859205781,
+          "close": 1061,
+          "returnPct": -4.241877256317695,
           "baseline": "2026-12-01",
-          "value": 796
-        },
-        {
-          "symbol": "KRW-BTC",
-          "name": "비트코인",
-          "date": "2026-12-02",
-          "close": 80395000,
-          "returnPct": 0.11082609020496292,
-          "baseline": "2026-12-01",
-          "value": 717
+          "value": 805
         },
         {
           "symbol": "KRW-VANA",
           "name": "바나",
           "date": "2026-12-02",
-          "close": 1016,
-          "returnPct": 1.4985014985015033,
+          "close": 974,
+          "returnPct": -2.697302697302695,
           "baseline": "2026-12-01",
-          "value": 710
+          "value": 724
         },
         {
-          "symbol": "KRW-EUL",
-          "name": "오일러",
+          "symbol": "KRW-BTC",
+          "name": "비트코인",
           "date": "2026-12-02",
-          "close": 1498,
-          "returnPct": -9.267110841913995,
+          "close": 80300000,
+          "returnPct": -0.007471421811566792,
           "baseline": "2026-12-01",
-          "value": 670
+          "value": 701
         },
         {
           "symbol": "KRW-XRP",
           "name": "엑스알피(리플)",
           "date": "2026-12-02",
-          "close": 1267,
-          "returnPct": -0.5494505494505475,
+          "close": 1265,
+          "returnPct": -0.7064364207221341,
           "baseline": "2026-12-01",
-          "value": 623
+          "value": 642
+        },
+        {
+          "symbol": "KRW-EUL",
+          "name": "오일러",
+          "date": "2026-12-02",
+          "close": 1451,
+          "returnPct": -12.113870381586922,
+          "baseline": "2026-12-01",
+          "value": 626
         },
         {
           "symbol": "KRW-WLFI",
           "name": "월드리버티파이낸셜",
           "date": "2026-12-02",
-          "close": 18.8,
-          "returnPct": -2.083333333333326,
+          "close": 18.3,
+          "returnPct": -4.687499999999989,
           "baseline": "2026-12-01",
-          "value": 540
-        },
-        {
-          "symbol": "KRW-PIEVERSE",
-          "name": "파이버스",
-          "date": "2026-12-02",
-          "close": 4149,
-          "returnPct": 8.21596244131455,
-          "baseline": "2026-12-01",
-          "value": 425
-        },
-        {
-          "symbol": "KRW-ETH",
-          "name": "이더리움",
-          "date": "2026-12-02",
-          "close": 2249000,
-          "returnPct": 0.49151027703306926,
-          "baseline": "2026-12-01",
-          "value": 415
-        },
-        {
-          "symbol": "KRW-SANC",
-          "name": "생텀",
-          "date": "2026-12-02",
-          "close": 73.2,
-          "returnPct": -10.294117647058808,
-          "baseline": "2026-12-01",
-          "value": 402
+          "value": 541
         },
         {
           "symbol": "KRW-POD",
           "name": "돌핀",
           "date": "2026-12-02",
-          "close": 591,
-          "returnPct": 34.01360544217687,
+          "close": 571,
+          "returnPct": 29.478458049886626,
           "baseline": "2026-12-01",
-          "value": 373
+          "value": 482
         },
         {
-          "symbol": "KRW-BERA",
-          "name": "베라체인",
+          "symbol": "KRW-PIEVERSE",
+          "name": "파이버스",
           "date": "2026-12-02",
-          "close": 109,
-          "returnPct": 0.92592592592593,
+          "close": 4191,
+          "returnPct": 9.311424100156485,
           "baseline": "2026-12-01",
-          "value": 201
+          "value": 458
         },
         {
-          "symbol": "KRW-QTUM",
-          "name": "퀀텀",
+          "symbol": "KRW-ETH",
+          "name": "이더리움",
           "date": "2026-12-02",
-          "close": 903,
-          "returnPct": -1.7410228509249226,
+          "close": 2244000,
+          "returnPct": 0.2680965147453085,
           "baseline": "2026-12-01",
-          "value": 170
+          "value": 394
         },
         {
-          "symbol": "KRW-SOL",
-          "name": "솔라나",
+          "symbol": "KRW-SANC",
+          "name": "생텀",
           "date": "2026-12-02",
-          "close": 97400,
-          "returnPct": -0.2049180327868827,
+          "close": 71.5,
+          "returnPct": -12.377450980392146,
           "baseline": "2026-12-01",
-          "value": 168
+          "value": 350
         },
         {
           "symbol": "KRW-BLEND",
           "name": "플루언트",
           "date": "2026-12-02",
-          "close": 66.2,
-          "returnPct": 9.421487603305788,
+          "close": 61.4,
+          "returnPct": 1.4876033057851235,
           "baseline": "2026-12-01",
-          "value": 166
+          "value": 199
         },
         {
-          "symbol": "KRW-NEAR",
-          "name": "니어프로토콜",
+          "symbol": "KRW-QTUM",
+          "name": "퀀텀",
           "date": "2026-12-02",
-          "close": 4151,
-          "returnPct": -2.0066100094428663,
+          "close": 926,
+          "returnPct": 0.7616974972796564,
           "baseline": "2026-12-01",
-          "value": 154
+          "value": 177
+        },
+        {
+          "symbol": "KRW-SOL",
+          "name": "솔라나",
+          "date": "2026-12-02",
+          "close": 97350,
+          "returnPct": -0.2561475409836089,
+          "baseline": "2026-12-01",
+          "value": 165
         },
         {
           "symbol": "KRW-FOLD",
           "name": "인터폴드",
           "date": "2026-12-02",
-          "close": 41.5,
-          "returnPct": 7.792207792207795,
+          "close": 40.9,
+          "returnPct": 6.233766233766236,
+          "baseline": "2026-12-01",
+          "value": 155
+        },
+        {
+          "symbol": "KRW-NEAR",
+          "name": "니어프로토콜",
+          "date": "2026-12-02",
+          "close": 4130,
+          "returnPct": -2.5023607176581697,
+          "baseline": "2026-12-01",
+          "value": 154
+        },
+        {
+          "symbol": "KRW-BARD",
+          "name": "롬바드",
+          "date": "2026-12-02",
+          "close": 105,
+          "returnPct": 11.583421891604683,
           "baseline": "2026-12-01",
           "value": 142
         },
@@ -1174,163 +1174,145 @@
           "symbol": "KRW-USDS",
           "name": "유에스디에스",
           "date": "2026-12-02",
-          "close": 3967,
-          "returnPct": -14.577950043066323,
+          "close": 3749,
+          "returnPct": -19.272179155900083,
           "baseline": "2026-12-01",
-          "value": 135
-        },
-        {
-          "symbol": "KRW-BARD",
-          "name": "롬바드",
-          "date": "2026-12-02",
-          "close": 107,
-          "returnPct": 13.708820403825728,
-          "baseline": "2026-12-01",
-          "value": 128
+          "value": 138
         },
         {
           "symbol": "KRW-MON",
           "name": "모나드",
           "date": "2026-12-02",
-          "close": 13,
-          "returnPct": 12.068965517241391,
+          "close": 12.6,
+          "returnPct": 8.62068965517242,
           "baseline": "2026-12-01",
-          "value": 107
+          "value": 131
         },
         {
-          "symbol": "KRW-GAS",
-          "name": "가스",
+          "symbol": "KRW-BERA",
+          "name": "베라체인",
           "date": "2026-12-02",
-          "close": 1310,
-          "returnPct": -0.1524390243902385,
+          "close": 103,
+          "returnPct": -4.629629629629628,
           "baseline": "2026-12-01",
-          "value": 101
-        },
-        {
-          "symbol": "KRW-DOGE",
-          "name": "도지코인",
-          "date": "2026-12-02",
-          "close": 79.8,
-          "returnPct": 1.0126582278481067,
-          "baseline": "2026-12-01",
-          "value": 96
-        },
-        {
-          "symbol": "KRW-NIL",
-          "name": "닐리온",
-          "date": "2026-12-02",
-          "close": 58.2,
-          "returnPct": 0.5181347150259086,
-          "baseline": "2026-12-01",
-          "value": 96
-        },
-        {
-          "symbol": "KRW-ENA",
-          "name": "에테나",
-          "date": "2026-12-02",
-          "close": 143,
-          "returnPct": 1.4184397163120588,
-          "baseline": "2026-12-01",
-          "value": 94
-        },
-        {
-          "symbol": "KRW-QUID",
-          "name": "스퀴드",
-          "date": "2026-12-02",
-          "close": 55,
-          "returnPct": 3.1894934333958735,
-          "baseline": "2026-12-01",
-          "value": 91
-        },
-        {
-          "symbol": "KRW-ENSO",
-          "name": "엔소",
-          "date": "2026-12-02",
-          "close": 510,
-          "returnPct": -2.111324376199619,
-          "baseline": "2026-12-01",
-          "value": 88
-        },
-        {
-          "symbol": "KRW-ATOM",
-          "name": "코스모스",
-          "date": "2026-12-02",
-          "close": 1602,
-          "returnPct": -6.752037252619325,
-          "baseline": "2026-12-01",
-          "value": 82
-        },
-        {
-          "symbol": "KRW-RE",
-          "name": "리",
-          "date": "2026-12-02",
-          "close": 279,
-          "returnPct": -2.1052631578947323,
-          "baseline": "2026-12-01",
-          "value": 79
-        },
-        {
-          "symbol": "KRW-CT",
-          "name": "콘크리트",
-          "date": "2026-12-02",
-          "close": 192,
-          "returnPct": 6.077348066298338,
-          "baseline": "2026-12-01",
-          "value": 73
-        },
-        {
-          "symbol": "KRW-ELSA",
-          "name": "헤이엘사",
-          "date": "2026-12-02",
-          "close": 146,
-          "returnPct": 7.352941176470584,
-          "baseline": "2026-12-01",
-          "value": 73
-        },
-        {
-          "symbol": "KRW-ONDO",
-          "name": "온도파이낸스",
-          "date": "2026-12-02",
-          "close": 378,
-          "returnPct": 0,
-          "baseline": "2026-12-01",
-          "value": 70
-        },
-        {
-          "symbol": "KRW-UP2",
-          "name": "슈퍼폼",
-          "date": "2026-12-02",
-          "close": 51.8,
-          "returnPct": -3.7174721189591087,
-          "baseline": "2026-12-01",
-          "value": 69
+          "value": 129
         },
         {
           "symbol": "KRW-CASHCAT",
           "name": "캐시캣",
           "date": "2026-12-02",
-          "close": 75.6,
-          "returnPct": 4.564315352697101,
+          "close": 77.8,
+          "returnPct": 7.607192254495154,
           "baseline": "2026-12-01",
-          "value": 63
+          "value": 98
+        },
+        {
+          "symbol": "KRW-DOGE",
+          "name": "도지코인",
+          "date": "2026-12-02",
+          "close": 79.2,
+          "returnPct": 0.25316455696202667,
+          "baseline": "2026-12-01",
+          "value": 95
+        },
+        {
+          "symbol": "KRW-ENA",
+          "name": "에테나",
+          "date": "2026-12-02",
+          "close": 141,
+          "returnPct": 0,
+          "baseline": "2026-12-01",
+          "value": 93
+        },
+        {
+          "symbol": "KRW-QUID",
+          "name": "스퀴드",
+          "date": "2026-12-02",
+          "close": 54.3,
+          "returnPct": 1.8761726078799335,
+          "baseline": "2026-12-01",
+          "value": 92
+        },
+        {
+          "symbol": "KRW-ENSO",
+          "name": "엔소",
+          "date": "2026-12-02",
+          "close": 500,
+          "returnPct": -4.0307101727447225,
+          "baseline": "2026-12-01",
+          "value": 85
+        },
+        {
+          "symbol": "KRW-CT",
+          "name": "콘크리트",
+          "date": "2026-12-02",
+          "close": 187,
+          "returnPct": 3.3149171270718147,
+          "baseline": "2026-12-01",
+          "value": 81
+        },
+        {
+          "symbol": "KRW-RE",
+          "name": "리",
+          "date": "2026-12-02",
+          "close": 273,
+          "returnPct": -4.210526315789476,
+          "baseline": "2026-12-01",
+          "value": 76
+        },
+        {
+          "symbol": "KRW-ATOM",
+          "name": "코스모스",
+          "date": "2026-12-02",
+          "close": 1591,
+          "returnPct": -7.392316647264263,
+          "baseline": "2026-12-01",
+          "value": 69
+        },
+        {
+          "symbol": "KRW-ONDO",
+          "name": "온도파이낸스",
+          "date": "2026-12-02",
+          "close": 377,
+          "returnPct": -0.2645502645502673,
+          "baseline": "2026-12-01",
+          "value": 69
+        },
+        {
+          "symbol": "KRW-ELSA",
+          "name": "헤이엘사",
+          "date": "2026-12-02",
+          "close": 142,
+          "returnPct": 4.4117647058823595,
+          "baseline": "2026-12-01",
+          "value": 66
+        },
+        {
+          "symbol": "KRW-GAS",
+          "name": "가스",
+          "date": "2026-12-02",
+          "close": 1300,
+          "returnPct": -0.9146341463414642,
+          "baseline": "2026-12-01",
+          "value": 66
         },
         {
           "symbol": "KRW-XLM",
           "name": "스텔라루멘",
           "date": "2026-12-02",
-          "close": 166,
-          "returnPct": -0.5988023952095856,
+          "close": 165,
+          "returnPct": -1.19760479041916,
           "baseline": "2026-12-01",
-          "value": 63
+          "value": 58
         },
         {
-          "symbol": "KRW-O",
-          "name": "오원익스체인지",
+          "symbol": "KRW-LINK",
+          "name": "체인링크",
           "date": "2026-12-02",
-          "close": 752,
-          "returnPct": -3.713188220230479,
+          "close": 11990,
+          "returnPct": -0.08333333333333526,
           "baseline": "2026-12-01",
-          "value": 54
+          "value": 52
         },
         {
           "symbol": "KRW-DATA",
@@ -1339,68 +1321,95 @@
           "close": 101,
           "returnPct": 0,
           "baseline": "2026-12-01",
-          "value": 51
-        },
-        {
-          "symbol": "KRW-LINK",
-          "name": "체인링크",
-          "date": "2026-12-02",
-          "close": 12010,
-          "returnPct": 0.08333333333332416,
-          "baseline": "2026-12-01",
           "value": 50
         },
         {
-          "symbol": "KRW-ON",
-          "name": "오로치네트워크",
+          "symbol": "KRW-O",
+          "name": "오원익스체인지",
           "date": "2026-12-02",
-          "close": 147,
-          "returnPct": 2.7972027972027913,
+          "close": 742,
+          "returnPct": -4.99359795134443,
           "baseline": "2026-12-01",
-          "value": 43
+          "value": 49
         },
         {
           "symbol": "KRW-SUI",
           "name": "수이",
           "date": "2026-12-02",
-          "close": 900,
-          "returnPct": 0.22271714922048602,
+          "close": 896,
+          "returnPct": -0.22271714922048602,
           "baseline": "2026-12-01",
           "value": 43
-        },
-        {
-          "symbol": "KRW-WLD",
-          "name": "월드코인",
-          "date": "2026-12-02",
-          "close": 325,
-          "returnPct": -0.9146341463414642,
-          "baseline": "2026-12-01",
-          "value": 40
-        },
-        {
-          "symbol": "KRW-PEPE",
-          "name": "페페",
-          "date": "2026-12-02",
-          "close": 0.00464,
-          "returnPct": -0.42918454935622075,
-          "baseline": "2026-12-01",
-          "value": 39
         },
         {
           "symbol": "KRW-HAEDAL",
           "name": "해달프로토콜",
           "date": "2026-12-02",
-          "close": 24,
-          "returnPct": 1.6949152542372836,
+          "close": 23.9,
+          "returnPct": 1.2711864406779627,
+          "baseline": "2026-12-01",
+          "value": 42
+        },
+        {
+          "symbol": "KRW-WLD",
+          "name": "월드코인",
+          "date": "2026-12-02",
+          "close": 322,
+          "returnPct": -1.8292682926829285,
+          "baseline": "2026-12-01",
+          "value": 41
+        },
+        {
+          "symbol": "KRW-UP2",
+          "name": "슈퍼폼",
+          "date": "2026-12-02",
+          "close": 51.1,
+          "returnPct": -5.018587360594784,
           "baseline": "2026-12-01",
           "value": 37
+        },
+        {
+          "symbol": "KRW-PEPE",
+          "name": "페페",
+          "date": "2026-12-02",
+          "close": 0.00463,
+          "returnPct": -0.6437768240343478,
+          "baseline": "2026-12-01",
+          "value": 37
+        },
+        {
+          "symbol": "KRW-NIL",
+          "name": "닐리온",
+          "date": "2026-12-02",
+          "close": 57,
+          "returnPct": -1.5544041450777146,
+          "baseline": "2026-12-01",
+          "value": 37
+        },
+        {
+          "symbol": "KRW-ON",
+          "name": "오로치네트워크",
+          "date": "2026-12-02",
+          "close": 140,
+          "returnPct": -2.0979020979020935,
+          "baseline": "2026-12-01",
+          "value": 37
+        },
+        {
+          "symbol": "KRW-CTC",
+          "name": "크레딧코인",
+          "date": "2026-12-02",
+          "close": 83.5,
+          "returnPct": 0.11990407673860837,
+          "baseline": "2026-12-01",
+          "value": 36
         },
         {
           "symbol": "KRW-MMT",
           "name": "모멘텀",
           "date": "2026-12-02",
-          "close": 157,
-          "returnPct": -2.4844720496894457,
+          "close": 153,
+          "returnPct": -4.968944099378881,
           "baseline": "2026-12-01",
           "value": 36
         },
@@ -1408,19 +1417,10 @@
           "symbol": "KRW-CFG",
           "name": "센트리퓨즈",
           "date": "2026-12-02",
-          "close": 68.9,
-          "returnPct": -0.14492753623187582,
+          "close": 68.3,
+          "returnPct": -1.0144927536231974,
           "baseline": "2026-12-01",
           "value": 35
-        },
-        {
-          "symbol": "KRW-CTC",
-          "name": "크레딧코인",
-          "date": "2026-12-02",
-          "close": 86,
-          "returnPct": 3.1175059952038398,
-          "baseline": "2026-12-01",
-          "value": 34
         },
         {
           "symbol": "KRW-SHIB",
@@ -1429,14 +1429,23 @@
           "close": 0.00489,
           "returnPct": 0,
           "baseline": "2026-12-01",
-          "value": 31
+          "value": 32
         },
         {
           "symbol": "KRW-VIRTUAL",
           "name": "버추얼프로토콜",
           "date": "2026-12-02",
-          "close": 477,
-          "returnPct": 0.21008403361344463,
+          "close": 475,
+          "returnPct": -0.21008403361344463,
+          "baseline": "2026-12-01",
+          "value": 32
+        },
+        {
+          "symbol": "KRW-MPLX",
+          "name": "메타플렉스",
+          "date": "2026-12-02",
+          "close": 69.5,
+          "returnPct": -2.9329608938547413,
           "baseline": "2026-12-01",
           "value": 31
         },
@@ -1444,17 +1453,8 @@
           "symbol": "KRW-ME",
           "name": "매직에덴",
           "date": "2026-12-02",
-          "close": 44.9,
-          "returnPct": -0.22222222222222365,
-          "baseline": "2026-12-01",
-          "value": 30
-        },
-        {
-          "symbol": "KRW-MPLX",
-          "name": "메타플렉스",
-          "date": "2026-12-02",
-          "close": 69.3,
-          "returnPct": -3.2122905027932913,
+          "close": 44.6,
+          "returnPct": -0.8888888888888835,
           "baseline": "2026-12-01",
           "value": 30
         },
@@ -1462,26 +1462,17 @@
           "symbol": "KRW-IRYS",
           "name": "아이리스",
           "date": "2026-12-02",
-          "close": 19.6,
-          "returnPct": 1.030927835051565,
-          "baseline": "2026-12-01",
-          "value": 29
-        },
-        {
-          "symbol": "KRW-SYRUP",
-          "name": "메이플파이낸스",
-          "date": "2026-12-02",
-          "close": 101,
+          "close": 19.4,
           "returnPct": 0,
           "baseline": "2026-12-01",
-          "value": 28
+          "value": 29
         },
         {
           "symbol": "KRW-HYPE",
           "name": "하이퍼리퀴드",
           "date": "2026-12-02",
-          "close": 89250,
-          "returnPct": -2.1917808219178103,
+          "close": 89300,
+          "returnPct": -2.1369863013698587,
           "baseline": "2026-12-01",
           "value": 27
         },
@@ -1489,8 +1480,8 @@
           "symbol": "KRW-PONS",
           "name": "폰즈",
           "date": "2026-12-02",
-          "close": 163,
-          "returnPct": 5.161290322580636,
+          "close": 159,
+          "returnPct": 2.580645161290329,
           "baseline": "2026-12-01",
           "value": 27
         },
@@ -1498,8 +1489,8 @@
           "symbol": "KRW-BIGTIME",
           "name": "빅타임",
           "date": "2026-12-02",
-          "close": 5.58,
-          "returnPct": -3.9586919104991347,
+          "close": 5.52,
+          "returnPct": -4.991394148020656,
           "baseline": "2026-12-01",
           "value": 27
         },
@@ -1507,35 +1498,44 @@
           "symbol": "KRW-DRV",
           "name": "디라이브",
           "date": "2026-12-02",
-          "close": 555,
-          "returnPct": -1.0695187165775444,
+          "close": 545,
+          "returnPct": -2.8520499108734443,
           "baseline": "2026-12-01",
           "value": 27
-        },
-        {
-          "symbol": "KRW-STX",
-          "name": "스택스",
-          "date": "2026-12-02",
-          "close": 358,
-          "returnPct": -0.278551532033422,
-          "baseline": "2026-12-01",
-          "value": 27
-        },
-        {
-          "symbol": "KRW-ADA",
-          "name": "에이다",
-          "date": "2026-12-02",
-          "close": 200,
-          "returnPct": 0.5025125628140614,
-          "baseline": "2026-12-01",
-          "value": 25
         },
         {
           "symbol": "KRW-ID",
           "name": "스페이스아이디",
           "date": "2026-12-02",
-          "close": 27.3,
-          "returnPct": 4.597701149425282,
+          "close": 26.3,
+          "returnPct": 0.766283524904221,
+          "baseline": "2026-12-01",
+          "value": 26
+        },
+        {
+          "symbol": "KRW-ADA",
+          "name": "에이다",
+          "date": "2026-12-02",
+          "close": 199,
+          "returnPct": 0,
+          "baseline": "2026-12-01",
+          "value": 25
+        },
+        {
+          "symbol": "KRW-STX",
+          "name": "스택스",
+          "date": "2026-12-02",
+          "close": 355,
+          "returnPct": -1.1142061281337101,
+          "baseline": "2026-12-01",
+          "value": 25
+        },
+        {
+          "symbol": "KRW-SLX",
+          "name": "솔스티스",
+          "date": "2026-12-02",
+          "close": 37.4,
+          "returnPct": -4.10256410256411,
           "baseline": "2026-12-01",
           "value": 23
         },
@@ -1543,8 +1543,8 @@
           "symbol": "KRW-HBAR",
           "name": "헤데라",
           "date": "2026-12-02",
-          "close": 68.7,
-          "returnPct": -0.2902757619738794,
+          "close": 68.5,
+          "returnPct": -0.5805515239477588,
           "baseline": "2026-12-01",
           "value": 22
         },
@@ -1552,8 +1552,17 @@
           "symbol": "KRW-AXIS",
           "name": "액시스로보틱스",
           "date": "2026-12-02",
-          "close": 93.9,
-          "returnPct": -1.2618296529968376,
+          "close": 92.4,
+          "returnPct": -2.8391167192428957,
+          "baseline": "2026-12-01",
+          "value": 22
+        },
+        {
+          "symbol": "KRW-SYRUP",
+          "name": "메이플파이낸스",
+          "date": "2026-12-02",
+          "close": 99.7,
+          "returnPct": -1.2871287128712883,
           "baseline": "2026-12-01",
           "value": 22
         },
@@ -1561,28 +1570,64 @@
           "symbol": "KRW-DOS",
           "name": "댑오에스",
           "date": "2026-12-02",
-          "close": 95.5,
-          "returnPct": -1.0362694300518172,
+          "close": 94.6,
+          "returnPct": -1.9689119170984481,
           "baseline": "2026-12-01",
-          "value": 22
-        },
-        {
-          "symbol": "KRW-SLX",
-          "name": "솔스티스",
-          "date": "2026-12-02",
-          "close": 37.5,
-          "returnPct": -3.8461538461538436,
-          "baseline": "2026-12-01",
-          "value": 22
+          "value": 20
         },
         {
           "symbol": "KRW-UNI",
           "name": "유니스왑",
           "date": "2026-12-02",
-          "close": 6480,
-          "returnPct": 0,
+          "close": 6490,
+          "returnPct": 0.15432098765431057,
           "baseline": "2026-12-01",
           "value": 19
+        },
+        {
+          "symbol": "KRW-CP",
+          "name": "클러스터프로토콜",
+          "date": "2026-12-02",
+          "close": 7.54,
+          "returnPct": 1.8918918918918948,
+          "baseline": "2026-12-01",
+          "value": 18
+        },
+        {
+          "symbol": "KRW-CAP",
+          "name": "캡",
+          "date": "2026-12-02",
+          "close": 125,
+          "returnPct": -0.7936507936507908,
+          "baseline": "2026-12-01",
+          "value": 18
+        },
+        {
+          "symbol": "KRW-TRX",
+          "name": "트론",
+          "date": "2026-12-02",
+          "close": 396,
+          "returnPct": 2.0618556701030855,
+          "baseline": "2026-12-01",
+          "value": 17
+        },
+        {
+          "symbol": "KRW-XPL",
+          "name": "플라즈마",
+          "date": "2026-12-02",
+          "close": 62.5,
+          "returnPct": -1.7295597484276781,
+          "baseline": "2026-12-01",
+          "value": 17
+        },
+        {
+          "symbol": "KRW-AVAX",
+          "name": "아발란체",
+          "date": "2026-12-02",
+          "close": 8700,
+          "returnPct": -0.6849315068493178,
+          "baseline": "2026-12-01",
+          "value": 16
         },
         {
           "symbol": "KRW-CHIP",
@@ -1591,77 +1636,50 @@
           "close": 39.6,
           "returnPct": -3.4146341463414553,
           "baseline": "2026-12-01",
-          "value": 19
-        },
-        {
-          "symbol": "KRW-TRX",
-          "name": "트론",
-          "date": "2026-12-02",
-          "close": 394,
-          "returnPct": 1.546391752577314,
-          "baseline": "2026-12-01",
-          "value": 17
-        },
-        {
-          "symbol": "KRW-CAP",
-          "name": "캡",
-          "date": "2026-12-02",
-          "close": 127,
-          "returnPct": 0.7936507936507908,
-          "baseline": "2026-12-01",
-          "value": 17
-        },
-        {
-          "symbol": "KRW-XPL",
-          "name": "플라즈마",
-          "date": "2026-12-02",
-          "close": 62.8,
-          "returnPct": -1.2578616352201366,
-          "baseline": "2026-12-01",
-          "value": 17
-        },
-        {
-          "symbol": "KRW-CP",
-          "name": "클러스터프로토콜",
-          "date": "2026-12-02",
-          "close": 7.58,
-          "returnPct": 2.43243243243243,
-          "baseline": "2026-12-01",
-          "value": 16
-        },
-        {
-          "symbol": "KRW-AVAX",
-          "name": "아발란체",
-          "date": "2026-12-02",
-          "close": 8730,
-          "returnPct": -0.3424657534246589,
-          "baseline": "2026-12-01",
           "value": 16
         },
         {
           "symbol": "KRW-FLOCK",
           "name": "플록",
           "date": "2026-12-02",
-          "close": 38.8,
-          "returnPct": 1.5706806282722363,
+          "close": 38.5,
+          "returnPct": 0.785340314136107,
           "baseline": "2026-12-01",
           "value": 16
+        },
+        {
+          "symbol": "KRW-PROS",
+          "name": "파로스",
+          "date": "2026-12-02",
+          "close": 905,
+          "returnPct": 3.9035591274397152,
+          "baseline": "2026-12-01",
+          "value": 15
         },
         {
           "symbol": "KRW-SKY",
           "name": "스카이프로토콜",
           "date": "2026-12-02",
-          "close": 75.6,
-          "returnPct": -10.107015457788348,
+          "close": 73.9,
+          "returnPct": -12.128418549346009,
           "baseline": "2026-12-01",
           "value": 15
         },
         {
-          "symbol": "KRW-VVV",
-          "name": "베니스토큰",
+          "symbol": "KRW-EGLD",
+          "name": "멀티버스엑스",
           "date": "2026-12-02",
-          "close": 33470,
-          "returnPct": -0.6235154394299336,
+          "close": 3676,
+          "returnPct": -11.143340584964957,
+          "baseline": "2026-12-01",
+          "value": 15
+        },
+        {
+          "symbol": "KRW-PRL",
+          "name": "펄",
+          "date": "2026-12-02",
+          "close": 91,
+          "returnPct": 0.998890122086582,
           "baseline": "2026-12-01",
           "value": 15
         },
@@ -1669,8 +1687,8 @@
           "symbol": "KRW-ARB",
           "name": "아비트럼",
           "date": "2026-12-02",
-          "close": 158,
-          "returnPct": 0.6369426751592355,
+          "close": 157,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 15
         },
@@ -1678,8 +1696,8 @@
           "symbol": "KRW-SAHARA",
           "name": "사하라에이아이",
           "date": "2026-12-02",
-          "close": 6.04,
-          "returnPct": -0.983606557377048,
+          "close": 5.97,
+          "returnPct": -2.1311475409836023,
           "baseline": "2026-12-01",
           "value": 15
         },
@@ -1687,8 +1705,17 @@
           "symbol": "KRW-BCH",
           "name": "비트코인캐시",
           "date": "2026-12-02",
-          "close": 286000,
-          "returnPct": 0.06997900629810427,
+          "close": 285100,
+          "returnPct": -0.24492652204338716,
+          "baseline": "2026-12-01",
+          "value": 14
+        },
+        {
+          "symbol": "KRW-GTC",
+          "name": "깃코인",
+          "date": "2026-12-02",
+          "close": 168,
+          "returnPct": 3.0674846625766916,
           "baseline": "2026-12-01",
           "value": 14
         },
@@ -1696,26 +1723,26 @@
           "symbol": "KRW-B3",
           "name": "비쓰리",
           "date": "2026-12-02",
-          "close": 0.557,
-          "returnPct": -4.786324786324769,
+          "close": 0.553,
+          "returnPct": -5.470085470085461,
           "baseline": "2026-12-01",
-          "value": 14
+          "value": 13
         },
         {
-          "symbol": "KRW-PRL",
-          "name": "펄",
+          "symbol": "KRW-CVC",
+          "name": "시빅",
           "date": "2026-12-02",
-          "close": 92.4,
-          "returnPct": 2.5527192008879096,
+          "close": 21.1,
+          "returnPct": -5.803571428571419,
           "baseline": "2026-12-01",
-          "value": 14
+          "value": 13
         },
         {
-          "symbol": "KRW-EGLD",
-          "name": "멀티버스엑스",
+          "symbol": "KRW-ZRO",
+          "name": "레이어제로",
           "date": "2026-12-02",
-          "close": 3817,
-          "returnPct": -7.735073724921437,
+          "close": 1440,
+          "returnPct": -3.2258064516129004,
           "baseline": "2026-12-01",
           "value": 13
         },
@@ -1723,17 +1750,8 @@
           "symbol": "KRW-MOVE",
           "name": "무브먼트",
           "date": "2026-12-02",
-          "close": 6,
-          "returnPct": 0.16694490818029983,
-          "baseline": "2026-12-01",
-          "value": 12
-        },
-        {
-          "symbol": "KRW-2Z",
-          "name": "더블제로",
-          "date": "2026-12-02",
-          "close": 22.5,
-          "returnPct": 1.8099547511312153,
+          "close": 5.94,
+          "returnPct": -0.8347245409014992,
           "baseline": "2026-12-01",
           "value": 12
         },
@@ -1741,8 +1759,8 @@
           "symbol": "KRW-ERA",
           "name": "칼데라",
           "date": "2026-12-02",
-          "close": 81.7,
-          "returnPct": 1.2391573729863659,
+          "close": 79.9,
+          "returnPct": -0.9913258983890949,
           "baseline": "2026-12-01",
           "value": 12
         },
@@ -1750,17 +1768,8 @@
           "symbol": "KRW-NCT",
           "name": "폴리스웜",
           "date": "2026-12-02",
-          "close": 9.38,
-          "returnPct": -2.087682672233815,
-          "baseline": "2026-12-01",
-          "value": 12
-        },
-        {
-          "symbol": "KRW-CVC",
-          "name": "시빅",
-          "date": "2026-12-02",
-          "close": 21.3,
-          "returnPct": -4.910714285714279,
+          "close": 9.33,
+          "returnPct": -2.609603340292277,
           "baseline": "2026-12-01",
           "value": 12
         },
@@ -1768,35 +1777,26 @@
           "symbol": "KRW-PUFFER",
           "name": "퍼퍼",
           "date": "2026-12-02",
-          "close": 24.8,
-          "returnPct": 0.8130081300812941,
+          "close": 24.5,
+          "returnPct": -0.40650406504065817,
           "baseline": "2026-12-01",
           "value": 12
         },
         {
-          "symbol": "KRW-GTC",
-          "name": "깃코인",
+          "symbol": "KRW-BMT",
+          "name": "버블맵스",
           "date": "2026-12-02",
-          "close": 171,
-          "returnPct": 4.907975460122693,
+          "close": 22.2,
+          "returnPct": -1.333333333333342,
           "baseline": "2026-12-01",
           "value": 12
         },
         {
-          "symbol": "KRW-ZRO",
-          "name": "레이어제로",
+          "symbol": "KRW-MEGA",
+          "name": "메가이더",
           "date": "2026-12-02",
-          "close": 1444,
-          "returnPct": -2.9569892473118253,
-          "baseline": "2026-12-01",
-          "value": 12
-        },
-        {
-          "symbol": "KRW-ONG",
-          "name": "온톨로지가스",
-          "date": "2026-12-02",
-          "close": 70.3,
-          "returnPct": 0.14245014245013454,
+          "close": 52.4,
+          "returnPct": 0.5758157389635254,
           "baseline": "2026-12-01",
           "value": 12
         },
@@ -1804,17 +1804,17 @@
           "symbol": "KRW-BEAM",
           "name": "빔",
           "date": "2026-12-02",
-          "close": 4.64,
-          "returnPct": 1.7543859649122862,
+          "close": 4.63,
+          "returnPct": 1.5350877192982448,
           "baseline": "2026-12-01",
           "value": 11
         },
         {
-          "symbol": "KRW-TRUST",
-          "name": "인튜이션",
+          "symbol": "KRW-2Z",
+          "name": "더블제로",
           "date": "2026-12-02",
-          "close": 73.7,
-          "returnPct": -2.770448548812654,
+          "close": 22.3,
+          "returnPct": 0.9049773755656076,
           "baseline": "2026-12-01",
           "value": 11
         },
@@ -1822,35 +1822,17 @@
           "symbol": "KRW-CPOOL",
           "name": "클리어풀",
           "date": "2026-12-02",
-          "close": 27.2,
-          "returnPct": -1.449275362318847,
+          "close": 27,
+          "returnPct": -2.1739130434782705,
           "baseline": "2026-12-01",
           "value": 11
         },
         {
-          "symbol": "KRW-BMT",
-          "name": "버블맵스",
+          "symbol": "KRW-ONG",
+          "name": "온톨로지가스",
           "date": "2026-12-02",
-          "close": 22.7,
-          "returnPct": 0.8888888888888946,
-          "baseline": "2026-12-01",
-          "value": 11
-        },
-        {
-          "symbol": "KRW-MEGA",
-          "name": "메가이더",
-          "date": "2026-12-02",
-          "close": 52.6,
-          "returnPct": 0.9596928982725572,
-          "baseline": "2026-12-01",
-          "value": 11
-        },
-        {
-          "symbol": "KRW-HOLO",
-          "name": "홀로월드에이아이",
-          "date": "2026-12-02",
-          "close": 55.5,
-          "returnPct": 0.18050541516245744,
+          "close": 69.4,
+          "returnPct": -1.1396011396011319,
           "baseline": "2026-12-01",
           "value": 11
         },
@@ -1858,26 +1840,17 @@
           "symbol": "KRW-BIRB",
           "name": "문버드",
           "date": "2026-12-02",
-          "close": 74.8,
-          "returnPct": -1.0582010582010581,
+          "close": 74.3,
+          "returnPct": -1.7195767195767209,
           "baseline": "2026-12-01",
           "value": 11
-        },
-        {
-          "symbol": "KRW-PROS",
-          "name": "파로스",
-          "date": "2026-12-02",
-          "close": 913,
-          "returnPct": 4.822043628013772,
-          "baseline": "2026-12-01",
-          "value": 10
         },
         {
           "symbol": "KRW-PENGU",
           "name": "펏지펭귄",
           "date": "2026-12-02",
-          "close": 5.97,
-          "returnPct": 0.1677852348993314,
+          "close": 5.93,
+          "returnPct": -0.5033557046979942,
           "baseline": "2026-12-01",
           "value": 10
         },
@@ -1894,35 +1867,17 @@
           "symbol": "KRW-CC",
           "name": "캔톤",
           "date": "2026-12-02",
-          "close": 103,
-          "returnPct": 3.0000000000000027,
+          "close": 102,
+          "returnPct": 2.0000000000000018,
           "baseline": "2026-12-01",
           "value": 10
         },
         {
-          "symbol": "KRW-NEO",
-          "name": "네오",
+          "symbol": "KRW-TREE",
+          "name": "트리하우스",
           "date": "2026-12-02",
-          "close": 2073,
-          "returnPct": 0.14492753623187582,
-          "baseline": "2026-12-01",
-          "value": 10
-        },
-        {
-          "symbol": "KRW-PROM",
-          "name": "프롬",
-          "date": "2026-12-02",
-          "close": 5810,
-          "returnPct": -2.352941176470591,
-          "baseline": "2026-12-01",
-          "value": 9
-        },
-        {
-          "symbol": "KRW-SEI",
-          "name": "세이",
-          "date": "2026-12-02",
-          "close": 49.1,
-          "returnPct": 0.6147540983606703,
+          "close": 34.7,
+          "returnPct": -7.21925133689838,
           "baseline": "2026-12-01",
           "value": 9
         },
@@ -1930,8 +1885,8 @@
           "symbol": "KRW-AAVE",
           "name": "에이브",
           "date": "2026-12-02",
-          "close": 130300,
-          "returnPct": -0.15325670498084198,
+          "close": 130000,
+          "returnPct": -0.3831417624521105,
           "baseline": "2026-12-01",
           "value": 9
         },
@@ -1939,8 +1894,17 @@
           "symbol": "KRW-APT",
           "name": "앱토스",
           "date": "2026-12-02",
-          "close": 514,
-          "returnPct": 0.19493177387914784,
+          "close": 510,
+          "returnPct": -0.5847953216374324,
+          "baseline": "2026-12-01",
+          "value": 9
+        },
+        {
+          "symbol": "KRW-NEO",
+          "name": "네오",
+          "date": "2026-12-02",
+          "close": 2076,
+          "returnPct": 0.28985507246377384,
           "baseline": "2026-12-01",
           "value": 9
         },
@@ -1948,17 +1912,8 @@
           "symbol": "KRW-TAO",
           "name": "비트텐서",
           "date": "2026-12-02",
-          "close": 244300,
-          "returnPct": -0.1634654679198988,
-          "baseline": "2026-12-01",
-          "value": 9
-        },
-        {
-          "symbol": "KRW-PUMP",
-          "name": "펌프펀",
-          "date": "2026-12-02",
-          "close": 3.92,
-          "returnPct": 0.7712082262210762,
+          "close": 243700,
+          "returnPct": -0.4086636697997581,
           "baseline": "2026-12-01",
           "value": 9
         },
@@ -1966,44 +1921,8 @@
           "symbol": "KRW-GEOD",
           "name": "지오드넷",
           "date": "2026-12-02",
-          "close": 262,
-          "returnPct": -4.029304029304026,
-          "baseline": "2026-12-01",
-          "value": 8
-        },
-        {
-          "symbol": "KRW-JST",
-          "name": "저스트",
-          "date": "2026-12-02",
-          "close": 216,
-          "returnPct": 4.347826086956519,
-          "baseline": "2026-12-01",
-          "value": 8
-        },
-        {
-          "symbol": "KRW-POL",
-          "name": "폴리곤에코시스템토큰",
-          "date": "2026-12-02",
-          "close": 101,
-          "returnPct": 0,
-          "baseline": "2026-12-01",
-          "value": 8
-        },
-        {
-          "symbol": "KRW-KITE",
-          "name": "카이트",
-          "date": "2026-12-02",
-          "close": 152,
-          "returnPct": -1.9354838709677469,
-          "baseline": "2026-12-01",
-          "value": 8
-        },
-        {
-          "symbol": "KRW-GRVT",
-          "name": "그래비티토큰",
-          "date": "2026-12-02",
-          "close": 148,
-          "returnPct": 2.0689655172413834,
+          "close": 261,
+          "returnPct": -4.395604395604391,
           "baseline": "2026-12-01",
           "value": 8
         },
@@ -2013,6 +1932,60 @@
           "date": "2026-12-02",
           "close": 3381,
           "returnPct": -4.003407155025551,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-SEI",
+          "name": "세이",
+          "date": "2026-12-02",
+          "close": 48.7,
+          "returnPct": -0.2049180327868716,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-JST",
+          "name": "저스트",
+          "date": "2026-12-02",
+          "close": 215,
+          "returnPct": 3.864734299516903,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-VVV",
+          "name": "베니스토큰",
+          "date": "2026-12-02",
+          "close": 33500,
+          "returnPct": -0.5344418052256494,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-TRUST",
+          "name": "인튜이션",
+          "date": "2026-12-02",
+          "close": 73.4,
+          "returnPct": -3.166226912928749,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-PUMP",
+          "name": "펌프펀",
+          "date": "2026-12-02",
+          "close": 3.9,
+          "returnPct": 0.25706940874035134,
+          "baseline": "2026-12-01",
+          "value": 8
+        },
+        {
+          "symbol": "KRW-PROM",
+          "name": "프롬",
+          "date": "2026-12-02",
+          "close": 5765,
+          "returnPct": -3.1092436974789917,
           "baseline": "2026-12-01",
           "value": 7
         },
@@ -2029,8 +2002,8 @@
           "symbol": "KRW-AI",
           "name": "젠신",
           "date": "2026-12-02",
-          "close": 20,
-          "returnPct": 0,
+          "close": 19.7,
+          "returnPct": -1.5000000000000013,
           "baseline": "2026-12-01",
           "value": 7
         },
@@ -2038,8 +2011,8 @@
           "symbol": "KRW-FF",
           "name": "팔콘파이낸스",
           "date": "2026-12-02",
-          "close": 120,
-          "returnPct": -0.8264462809917328,
+          "close": 119,
+          "returnPct": -1.6528925619834656,
           "baseline": "2026-12-01",
           "value": 7
         },
@@ -2047,8 +2020,8 @@
           "symbol": "KRW-ETC",
           "name": "이더리움클래식",
           "date": "2026-12-02",
-          "close": 7600,
-          "returnPct": -1.041666666666663,
+          "close": 7530,
+          "returnPct": -1.953125,
           "baseline": "2026-12-01",
           "value": 7
         },
@@ -2056,8 +2029,17 @@
           "symbol": "KRW-AXS",
           "name": "엑시인피니티",
           "date": "2026-12-02",
-          "close": 867,
-          "returnPct": 0.11547344110853786,
+          "close": 863,
+          "returnPct": -0.34642032332563577,
+          "baseline": "2026-12-01",
+          "value": 7
+        },
+        {
+          "symbol": "KRW-POL",
+          "name": "폴리곤에코시스템토큰",
+          "date": "2026-12-02",
+          "close": 101,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 7
         },
@@ -2071,20 +2053,38 @@
           "value": 7
         },
         {
+          "symbol": "KRW-KAVA",
+          "name": "카바",
+          "date": "2026-12-02",
+          "close": 42.2,
+          "returnPct": -7.048458149779724,
+          "baseline": "2026-12-01",
+          "value": 7
+        },
+        {
+          "symbol": "KRW-KITE",
+          "name": "카이트",
+          "date": "2026-12-02",
+          "close": 150,
+          "returnPct": -3.2258064516129004,
+          "baseline": "2026-12-01",
+          "value": 7
+        },
+        {
+          "symbol": "KRW-GRVT",
+          "name": "그래비티토큰",
+          "date": "2026-12-02",
+          "close": 149,
+          "returnPct": 2.758620689655178,
+          "baseline": "2026-12-01",
+          "value": 7
+        },
+        {
           "symbol": "KRW-0G",
           "name": "제로지",
           "date": "2026-12-02",
-          "close": 145,
-          "returnPct": -6.451612903225811,
-          "baseline": "2026-12-01",
-          "value": 6
-        },
-        {
-          "symbol": "KRW-TREE",
-          "name": "트리하우스",
-          "date": "2026-12-02",
-          "close": 35.4,
-          "returnPct": -5.3475935828877,
+          "close": 147,
+          "returnPct": -5.161290322580648,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2092,8 +2092,8 @@
           "symbol": "KRW-JTO",
           "name": "지토",
           "date": "2026-12-02",
-          "close": 311,
-          "returnPct": -1.2698412698412653,
+          "close": 309,
+          "returnPct": -1.904761904761909,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2101,8 +2101,8 @@
           "symbol": "KRW-AERO",
           "name": "에어로드롬파이낸스",
           "date": "2026-12-02",
-          "close": 534,
-          "returnPct": 0.5649717514124353,
+          "close": 530,
+          "returnPct": -0.18832391713747842,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2110,8 +2110,8 @@
           "symbol": "KRW-AKT",
           "name": "아카시네트워크",
           "date": "2026-12-02",
-          "close": 641,
-          "returnPct": -0.15576323987538387,
+          "close": 637,
+          "returnPct": -0.7788161993769416,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2119,8 +2119,8 @@
           "symbol": "KRW-SAND",
           "name": "샌드박스",
           "date": "2026-12-02",
-          "close": 45.6,
-          "returnPct": -0.8695652173912993,
+          "close": 45.4,
+          "returnPct": -1.30434782608696,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2128,8 +2128,8 @@
           "symbol": "KRW-PYTH",
           "name": "피스네트워크",
           "date": "2026-12-02",
-          "close": 66.9,
-          "returnPct": 0.45045045045046805,
+          "close": 66.6,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2137,26 +2137,17 @@
           "symbol": "KRW-ENS",
           "name": "이더리움네임서비스",
           "date": "2026-12-02",
-          "close": 4569,
-          "returnPct": 0.08762322015334334,
+          "close": 4540,
+          "returnPct": -0.5476451259583737,
           "baseline": "2026-12-01",
           "value": 6
         },
         {
-          "symbol": "KRW-KAVA",
-          "name": "카바",
+          "symbol": "KRW-ORCA",
+          "name": "오르카",
           "date": "2026-12-02",
-          "close": 42.9,
-          "returnPct": -5.5066079295154164,
-          "baseline": "2026-12-01",
-          "value": 6
-        },
-        {
-          "symbol": "KRW-FLUID",
-          "name": "플루이드",
-          "date": "2026-12-02",
-          "close": 2030,
-          "returnPct": -0.3436426116838476,
+          "close": 1668,
+          "returnPct": 0.9074410163339319,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2164,17 +2155,8 @@
           "symbol": "KRW-QKC",
           "name": "쿼크체인",
           "date": "2026-12-02",
-          "close": 2.61,
-          "returnPct": 1.1627906976744207,
-          "baseline": "2026-12-01",
-          "value": 6
-        },
-        {
-          "symbol": "KRW-BABY",
-          "name": "바빌론",
-          "date": "2026-12-02",
-          "close": 11.4,
-          "returnPct": 0,
+          "close": 2.59,
+          "returnPct": 0.3875968992248069,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2182,8 +2164,8 @@
           "symbol": "KRW-MIRA",
           "name": "미라네트워크",
           "date": "2026-12-02",
-          "close": 42.3,
-          "returnPct": 2.1739130434782483,
+          "close": 42.2,
+          "returnPct": 1.9323671497584627,
           "baseline": "2026-12-01",
           "value": 6
         },
@@ -2191,8 +2173,17 @@
           "symbol": "KRW-FIL",
           "name": "파일코인",
           "date": "2026-12-02",
-          "close": 703,
-          "returnPct": 0.8608321377331363,
+          "close": 699,
+          "returnPct": 0.2869440459110528,
+          "baseline": "2026-12-01",
+          "value": 5
+        },
+        {
+          "symbol": "KRW-ETHFI",
+          "name": "이더파이",
+          "date": "2026-12-02",
+          "close": 626,
+          "returnPct": 2.791461412151075,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2200,8 +2191,8 @@
           "symbol": "KRW-JUP",
           "name": "주피터",
           "date": "2026-12-02",
-          "close": 322,
-          "returnPct": 0.31152647975076775,
+          "close": 323,
+          "returnPct": 0.6230529595015577,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2209,8 +2200,8 @@
           "symbol": "KRW-LAYER",
           "name": "솔레이어",
           "date": "2026-12-02",
-          "close": 55.8,
-          "returnPct": -0.8880994671403242,
+          "close": 55.2,
+          "returnPct": -1.9538188277086976,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2236,8 +2227,8 @@
           "symbol": "KRW-LIT",
           "name": "라이터",
           "date": "2026-12-02",
-          "close": 3846,
-          "returnPct": -0.4915912031047909,
+          "close": 3822,
+          "returnPct": -1.1125485122897794,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2245,35 +2236,8 @@
           "symbol": "KRW-SENT",
           "name": "센티언트",
           "date": "2026-12-02",
-          "close": 34.8,
-          "returnPct": 0.28818443804032867,
-          "baseline": "2026-12-01",
-          "value": 5
-        },
-        {
-          "symbol": "KRW-XTZ",
-          "name": "테조스",
-          "date": "2026-12-02",
-          "close": 307,
-          "returnPct": 0.9868421052631637,
-          "baseline": "2026-12-01",
-          "value": 5
-        },
-        {
-          "symbol": "KRW-AZTEC",
-          "name": "아즈텍",
-          "date": "2026-12-02",
-          "close": 11.3,
-          "returnPct": -2.5862068965517127,
-          "baseline": "2026-12-01",
-          "value": 5
-        },
-        {
-          "symbol": "KRW-ORCA",
-          "name": "오르카",
-          "date": "2026-12-02",
-          "close": 1677,
-          "returnPct": 1.4519056261343088,
+          "close": 35,
+          "returnPct": 0.8645533141210304,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2281,17 +2245,17 @@
           "symbol": "KRW-DOT",
           "name": "폴카닷",
           "date": "2026-12-02",
-          "close": 892,
-          "returnPct": -0.7786429365962189,
+          "close": 890,
+          "returnPct": -1.0011123470522798,
           "baseline": "2026-12-01",
           "value": 5
         },
         {
-          "symbol": "KRW-XCN",
-          "name": "오닉스코인",
+          "symbol": "KRW-FLUID",
+          "name": "플루이드",
           "date": "2026-12-02",
-          "close": 3.94,
-          "returnPct": 0.2544529262086481,
+          "close": 2021,
+          "returnPct": -0.7854688267059373,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2299,8 +2263,17 @@
           "symbol": "KRW-ZORA",
           "name": "조라",
           "date": "2026-12-02",
-          "close": 5.73,
-          "returnPct": -0.17421602787456303,
+          "close": 5.61,
+          "returnPct": -2.2648083623693416,
+          "baseline": "2026-12-01",
+          "value": 5
+        },
+        {
+          "symbol": "KRW-BABY",
+          "name": "바빌론",
+          "date": "2026-12-02",
+          "close": 11.3,
+          "returnPct": -0.877192982456132,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2308,8 +2281,8 @@
           "symbol": "KRW-KAIA",
           "name": "카이아",
           "date": "2026-12-02",
-          "close": 37.7,
-          "returnPct": 0,
+          "close": 37.4,
+          "returnPct": -0.7957559681697757,
           "baseline": "2026-12-01",
           "value": 5
         },
@@ -2317,26 +2290,35 @@
           "symbol": "KRW-OPG",
           "name": "오픈그라디언트",
           "date": "2026-12-02",
-          "close": 209,
-          "returnPct": -3.240740740740744,
+          "close": 211,
+          "returnPct": -2.314814814814814,
           "baseline": "2026-12-01",
           "value": 5
+        },
+        {
+          "symbol": "KRW-LSK",
+          "name": "리스크",
+          "date": "2026-12-02",
+          "close": 179,
+          "returnPct": 0,
+          "baseline": "2026-12-01",
+          "value": 4
+        },
+        {
+          "symbol": "KRW-DOOD",
+          "name": "두들즈",
+          "date": "2026-12-02",
+          "close": 1.84,
+          "returnPct": 2.2222222222222143,
+          "baseline": "2026-12-01",
+          "value": 4
         },
         {
           "symbol": "KRW-WAVES",
           "name": "웨이브",
           "date": "2026-12-02",
-          "close": 210,
-          "returnPct": -3.669724770642202,
-          "baseline": "2026-12-01",
-          "value": 4
-        },
-        {
-          "symbol": "KRW-ETHFI",
-          "name": "이더파이",
-          "date": "2026-12-02",
-          "close": 631,
-          "returnPct": 3.6124794745484357,
+          "close": 206,
+          "returnPct": -5.5045871559633035,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2344,8 +2326,8 @@
           "symbol": "KRW-A",
           "name": "볼타",
           "date": "2026-12-02",
-          "close": 85.7,
-          "returnPct": 1.1806375442739103,
+          "close": 85.2,
+          "returnPct": 0.5903187721369552,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2353,8 +2335,8 @@
           "symbol": "KRW-PLUME",
           "name": "플룸",
           "date": "2026-12-02",
-          "close": 14.1,
-          "returnPct": -2.083333333333337,
+          "close": 14,
+          "returnPct": -2.777777777777779,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2371,17 +2353,8 @@
           "symbol": "KRW-ARX",
           "name": "아르키움",
           "date": "2026-12-02",
-          "close": 248,
-          "returnPct": 0.8130081300812941,
-          "baseline": "2026-12-01",
-          "value": 4
-        },
-        {
-          "symbol": "KRW-ATH",
-          "name": "에이셔",
-          "date": "2026-12-02",
-          "close": 4.8,
-          "returnPct": -1.2345679012345734,
+          "close": 247,
+          "returnPct": 0.40650406504065817,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2389,8 +2362,17 @@
           "symbol": "KRW-INJ",
           "name": "인젝티브",
           "date": "2026-12-02",
-          "close": 8080,
-          "returnPct": -1.2224938875305624,
+          "close": 8065,
+          "returnPct": -1.4058679706601462,
+          "baseline": "2026-12-01",
+          "value": 4
+        },
+        {
+          "symbol": "KRW-XTZ",
+          "name": "테조스",
+          "date": "2026-12-02",
+          "close": 303,
+          "returnPct": -0.3289473684210509,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2398,8 +2380,17 @@
           "symbol": "KRW-RAY",
           "name": "레이디움",
           "date": "2026-12-02",
-          "close": 1818,
-          "returnPct": 1.9629837352776125,
+          "close": 1834,
+          "returnPct": 2.8603477285473966,
+          "baseline": "2026-12-01",
+          "value": 4
+        },
+        {
+          "symbol": "KRW-TFUEL",
+          "name": "쎄타퓨엘",
+          "date": "2026-12-02",
+          "close": 8.6,
+          "returnPct": -1.6018306636155666,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2407,8 +2398,17 @@
           "symbol": "KRW-GMT",
           "name": "스테픈",
           "date": "2026-12-02",
-          "close": 7.01,
-          "returnPct": 0.28612303290413976,
+          "close": 6.95,
+          "returnPct": -0.5722460658083017,
+          "baseline": "2026-12-01",
+          "value": 4
+        },
+        {
+          "symbol": "KRW-AZTEC",
+          "name": "아즈텍",
+          "date": "2026-12-02",
+          "close": 11.2,
+          "returnPct": -3.4482758620689724,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2416,8 +2416,8 @@
           "symbol": "KRW-SOON",
           "name": "쑨",
           "date": "2026-12-02",
-          "close": 355,
-          "returnPct": -1.388888888888884,
+          "close": 353,
+          "returnPct": -1.9444444444444486,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2425,8 +2425,8 @@
           "symbol": "KRW-SPK",
           "name": "스파크",
           "date": "2026-12-02",
-          "close": 17.7,
-          "returnPct": -0.5617977528090012,
+          "close": 17.6,
+          "returnPct": -1.1235955056179692,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2434,17 +2434,17 @@
           "symbol": "KRW-KAT",
           "name": "카타나",
           "date": "2026-12-02",
-          "close": 3.95,
-          "returnPct": -0.7537688442211032,
+          "close": 3.93,
+          "returnPct": -1.2562814070351758,
           "baseline": "2026-12-01",
           "value": 4
         },
         {
-          "symbol": "KRW-MET2",
-          "name": "메테오라",
+          "symbol": "KRW-XCN",
+          "name": "오닉스코인",
           "date": "2026-12-02",
-          "close": 238,
-          "returnPct": 0.8474576271186418,
+          "close": 3.91,
+          "returnPct": -0.5089058524173073,
           "baseline": "2026-12-01",
           "value": 4
         },
@@ -2452,35 +2452,17 @@
           "symbol": "KRW-BREV",
           "name": "브레비스",
           "date": "2026-12-02",
-          "close": 73.9,
-          "returnPct": -0.40431266846361336,
+          "close": 73,
+          "returnPct": -1.6172506738544534,
           "baseline": "2026-12-01",
           "value": 4
-        },
-        {
-          "symbol": "KRW-LSK",
-          "name": "리스크",
-          "date": "2026-12-02",
-          "close": 180,
-          "returnPct": 0.5586592178770999,
-          "baseline": "2026-12-01",
-          "value": 3
         },
         {
           "symbol": "KRW-BAT",
           "name": "베이직어텐션토큰",
           "date": "2026-12-02",
-          "close": 98.7,
-          "returnPct": 0.20304568527920175,
-          "baseline": "2026-12-01",
-          "value": 3
-        },
-        {
-          "symbol": "KRW-DOOD",
-          "name": "두들즈",
-          "date": "2026-12-02",
-          "close": 1.82,
-          "returnPct": 1.1111111111111072,
+          "close": 97.5,
+          "returnPct": -1.0152284263959421,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2488,8 +2470,8 @@
           "symbol": "KRW-LPT",
           "name": "라이브피어",
           "date": "2026-12-02",
-          "close": 1420,
-          "returnPct": -0.2808988764044895,
+          "close": 1419,
+          "returnPct": -0.3511235955056202,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2497,8 +2479,8 @@
           "symbol": "KRW-CYBER",
           "name": "사이버",
           "date": "2026-12-02",
-          "close": 263,
-          "returnPct": -4.710144927536231,
+          "close": 264,
+          "returnPct": -4.347826086956519,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2506,8 +2488,8 @@
           "symbol": "KRW-G",
           "name": "그래비티",
           "date": "2026-12-02",
-          "close": 3.86,
-          "returnPct": -0.5154639175257714,
+          "close": 3.85,
+          "returnPct": -0.773195876288657,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2524,8 +2506,17 @@
           "symbol": "KRW-WCT",
           "name": "월렛커넥트",
           "date": "2026-12-02",
-          "close": 38.3,
-          "returnPct": 0,
+          "close": 38.2,
+          "returnPct": -0.26109660574411553,
+          "baseline": "2026-12-01",
+          "value": 3
+        },
+        {
+          "symbol": "KRW-ARK",
+          "name": "아크",
+          "date": "2026-12-02",
+          "close": 164,
+          "returnPct": 0.6134969325153339,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2533,8 +2524,8 @@
           "symbol": "KRW-AVNT",
           "name": "베란타",
           "date": "2026-12-02",
-          "close": 82,
-          "returnPct": 0.24449877750611915,
+          "close": 81.4,
+          "returnPct": -0.4889975550122161,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2542,8 +2533,17 @@
           "symbol": "KRW-LA",
           "name": "라그랑주",
           "date": "2026-12-02",
-          "close": 52.9,
-          "returnPct": 0,
+          "close": 52.3,
+          "returnPct": -1.1342155009451793,
+          "baseline": "2026-12-01",
+          "value": 3
+        },
+        {
+          "symbol": "KRW-ATH",
+          "name": "에이셔",
+          "date": "2026-12-02",
+          "close": 4.8,
+          "returnPct": -1.2345679012345734,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2551,8 +2551,8 @@
           "symbol": "KRW-TAIKO",
           "name": "타이코",
           "date": "2026-12-02",
-          "close": 76.6,
-          "returnPct": -2.7918781725888353,
+          "close": 75,
+          "returnPct": -4.822335025380708,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2560,8 +2560,8 @@
           "symbol": "KRW-OP",
           "name": "옵티미즘",
           "date": "2026-12-02",
-          "close": 97.7,
-          "returnPct": 0.41109969167523186,
+          "close": 97.6,
+          "returnPct": 0.30832476875641834,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2569,8 +2569,8 @@
           "symbol": "KRW-ORDER",
           "name": "오덜리",
           "date": "2026-12-02",
-          "close": 34.6,
-          "returnPct": 1.4662756598240456,
+          "close": 34.5,
+          "returnPct": 1.1730205278592365,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2578,8 +2578,8 @@
           "symbol": "KRW-VET",
           "name": "비체인",
           "date": "2026-12-02",
-          "close": 6.24,
-          "returnPct": 0.9708737864077666,
+          "close": 6.23,
+          "returnPct": 0.8090614886731462,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2587,26 +2587,17 @@
           "symbol": "KRW-ZK",
           "name": "지케이싱크",
           "date": "2026-12-02",
-          "close": 8.15,
-          "returnPct": 0.6172839506172867,
+          "close": 8.09,
+          "returnPct": -0.12345679012345512,
           "baseline": "2026-12-01",
           "value": 3
         },
         {
-          "symbol": "KRW-TFUEL",
-          "name": "쎄타퓨엘",
+          "symbol": "KRW-ELF",
+          "name": "엘프",
           "date": "2026-12-02",
-          "close": 8.55,
-          "returnPct": -2.1739130434782594,
-          "baseline": "2026-12-01",
-          "value": 3
-        },
-        {
-          "symbol": "KRW-1INCH",
-          "name": "1인치네트워크",
-          "date": "2026-12-02",
-          "close": 74.3,
-          "returnPct": -0.40214477211796273,
+          "close": 57.2,
+          "returnPct": -2.7210884353741416,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2614,8 +2605,17 @@
           "symbol": "KRW-RENDER",
           "name": "렌더토큰",
           "date": "2026-12-02",
-          "close": 1728,
-          "returnPct": -0.2309468822170868,
+          "close": 1721,
+          "returnPct": -0.6351039260970026,
+          "baseline": "2026-12-01",
+          "value": 3
+        },
+        {
+          "symbol": "KRW-SIGN",
+          "name": "사인",
+          "date": "2026-12-02",
+          "close": 12.1,
+          "returnPct": 2.5423728813559254,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2623,8 +2623,26 @@
           "symbol": "KRW-EDGE",
           "name": "디피니티브",
           "date": "2026-12-02",
-          "close": 96.5,
-          "returnPct": -1.025641025641022,
+          "close": 97.1,
+          "returnPct": -0.41025641025641546,
+          "baseline": "2026-12-01",
+          "value": 3
+        },
+        {
+          "symbol": "KRW-MET2",
+          "name": "메테오라",
+          "date": "2026-12-02",
+          "close": 238,
+          "returnPct": 0.8474576271186418,
+          "baseline": "2026-12-01",
+          "value": 3
+        },
+        {
+          "symbol": "KRW-HOLO",
+          "name": "홀로월드에이아이",
+          "date": "2026-12-02",
+          "close": 55,
+          "returnPct": -0.7220216606498187,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2632,8 +2650,8 @@
           "symbol": "KRW-ONT",
           "name": "온톨로지",
           "date": "2026-12-02",
-          "close": 46,
-          "returnPct": -1.0752688172043001,
+          "close": 45.8,
+          "returnPct": -1.505376344086029,
           "baseline": "2026-12-01",
           "value": 3
         },
@@ -2641,8 +2659,8 @@
           "symbol": "KRW-CARV",
           "name": "카브",
           "date": "2026-12-02",
-          "close": 31.6,
-          "returnPct": 0,
+          "close": 31.4,
+          "returnPct": -0.6329113924050778,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2659,8 +2677,8 @@
           "symbol": "KRW-KAITO",
           "name": "카이토",
           "date": "2026-12-02",
-          "close": 213,
-          "returnPct": 0.9478672985782088,
+          "close": 211,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2674,11 +2692,20 @@
           "value": 2
         },
         {
+          "symbol": "KRW-NEWT",
+          "name": "뉴턴프로토콜",
+          "date": "2026-12-02",
+          "close": 46.4,
+          "returnPct": -2.3157894736842155,
+          "baseline": "2026-12-01",
+          "value": 2
+        },
+        {
           "symbol": "KRW-ALT",
           "name": "알트레이어",
           "date": "2026-12-02",
-          "close": 5.85,
-          "returnPct": -1.0152284263959421,
+          "close": 5.84,
+          "returnPct": -1.1844331641285955,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2692,11 +2719,20 @@
           "value": 2
         },
         {
+          "symbol": "KRW-ANIME",
+          "name": "애니메코인",
+          "date": "2026-12-02",
+          "close": 3.07,
+          "returnPct": 1.9933554817275656,
+          "baseline": "2026-12-01",
+          "value": 2
+        },
+        {
           "symbol": "KRW-MOCA",
           "name": "모카네트워크",
           "date": "2026-12-02",
-          "close": 7.58,
-          "returnPct": -0.6553079947575369,
+          "close": 7.56,
+          "returnPct": -0.9174311926605561,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2704,17 +2740,8 @@
           "symbol": "KRW-ESP",
           "name": "에스프레소",
           "date": "2026-12-02",
-          "close": 109,
-          "returnPct": 1.869158878504673,
-          "baseline": "2026-12-01",
-          "value": 2
-        },
-        {
-          "symbol": "KRW-IOTA",
-          "name": "아이오타",
-          "date": "2026-12-02",
-          "close": 41.8,
-          "returnPct": 0.23980815347719453,
+          "close": 110,
+          "returnPct": 2.8037383177569986,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2722,8 +2749,17 @@
           "symbol": "KRW-IOST",
           "name": "아이오에스티",
           "date": "2026-12-02",
-          "close": 0.786,
-          "returnPct": -0.5063291139240533,
+          "close": 0.788,
+          "returnPct": -0.25316455696202667,
+          "baseline": "2026-12-01",
+          "value": 2
+        },
+        {
+          "symbol": "KRW-IOTA",
+          "name": "아이오타",
+          "date": "2026-12-02",
+          "close": 41.5,
+          "returnPct": -0.47961630695444457,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2731,8 +2767,17 @@
           "symbol": "KRW-PENDLE",
           "name": "펜들",
           "date": "2026-12-02",
-          "close": 1607,
-          "returnPct": -0.062189054726369264,
+          "close": 1587,
+          "returnPct": -1.3059701492537323,
+          "baseline": "2026-12-01",
+          "value": 2
+        },
+        {
+          "symbol": "KRW-HP",
+          "name": "히포프로토콜",
+          "date": "2026-12-02",
+          "close": 8.08,
+          "returnPct": -2.415458937198056,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2740,17 +2785,17 @@
           "symbol": "KRW-ARDR",
           "name": "아더",
           "date": "2026-12-02",
-          "close": 26.3,
-          "returnPct": -1.4981273408239626,
+          "close": 26.2,
+          "returnPct": -1.8726591760299671,
           "baseline": "2026-12-01",
           "value": 2
         },
         {
-          "symbol": "KRW-SONIC",
-          "name": "소닉SVM",
+          "symbol": "KRW-CARDS",
+          "name": "콜렉터크립트",
           "date": "2026-12-02",
-          "close": 24.2,
-          "returnPct": 0.8333333333333304,
+          "close": 222,
+          "returnPct": -1.3333333333333308,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2764,20 +2809,11 @@
           "value": 2
         },
         {
-          "symbol": "KRW-ARK",
-          "name": "아크",
-          "date": "2026-12-02",
-          "close": 166,
-          "returnPct": 1.8404907975460016,
-          "baseline": "2026-12-01",
-          "value": 2
-        },
-        {
           "symbol": "KRW-XAUT",
           "name": "테더골드",
           "date": "2026-12-02",
-          "close": 4870000,
-          "returnPct": 0.7238883143743546,
+          "close": 4884000,
+          "returnPct": 1.013443640124101,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2785,8 +2821,8 @@
           "symbol": "KRW-SC",
           "name": "시아코인",
           "date": "2026-12-02",
-          "close": 0.789,
-          "returnPct": -1.6209476309226978,
+          "close": 0.785,
+          "returnPct": -2.1197007481296826,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2794,8 +2830,8 @@
           "symbol": "KRW-HIVE",
           "name": "하이브",
           "date": "2026-12-02",
-          "close": 46.4,
-          "returnPct": -0.42918454935623185,
+          "close": 46,
+          "returnPct": -1.2875536480686733,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2803,8 +2839,8 @@
           "symbol": "KRW-SAFE",
           "name": "세이프",
           "date": "2026-12-02",
-          "close": 111,
-          "returnPct": 1.83486238532109,
+          "close": 109,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2812,8 +2848,8 @@
           "symbol": "KRW-LINEA",
           "name": "리네아",
           "date": "2026-12-02",
-          "close": 2.34,
-          "returnPct": 0.8620689655172376,
+          "close": 2.33,
+          "returnPct": 0.4310344827586299,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2821,8 +2857,8 @@
           "symbol": "KRW-ZKC",
           "name": "바운드리스",
           "date": "2026-12-02",
-          "close": 28.7,
-          "returnPct": -0.692041522491349,
+          "close": 28.4,
+          "returnPct": -1.730103806228378,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2830,8 +2866,8 @@
           "symbol": "KRW-ZKP",
           "name": "지케이패스",
           "date": "2026-12-02",
-          "close": 36.7,
-          "returnPct": -0.27173913043476716,
+          "close": 36.2,
+          "returnPct": -1.6304347826086807,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2848,8 +2884,8 @@
           "symbol": "KRW-OPEN",
           "name": "오픈렛저",
           "date": "2026-12-02",
-          "close": 105,
-          "returnPct": 0.9615384615384581,
+          "close": 104,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2857,8 +2893,8 @@
           "symbol": "KRW-GRT",
           "name": "더그래프",
           "date": "2026-12-02",
-          "close": 22,
-          "returnPct": 0.4566210045662267,
+          "close": 21.9,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2872,11 +2908,20 @@
           "value": 2
         },
         {
+          "symbol": "KRW-TOSHI",
+          "name": "토시",
+          "date": "2026-12-02",
+          "close": 0.105,
+          "returnPct": 0,
+          "baseline": "2026-12-01",
+          "value": 2
+        },
+        {
           "symbol": "KRW-ZAMA",
           "name": "자마",
           "date": "2026-12-02",
-          "close": 72.7,
-          "returnPct": -1.3568521031207648,
+          "close": 72.4,
+          "returnPct": -1.7639077340569798,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2884,8 +2929,8 @@
           "symbol": "KRW-RED",
           "name": "레드스톤",
           "date": "2026-12-02",
-          "close": 136,
-          "returnPct": -0.7299270072992692,
+          "close": 135,
+          "returnPct": -1.4598540145985384,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2893,35 +2938,26 @@
           "symbol": "KRW-ZETA",
           "name": "제타체인",
           "date": "2026-12-02",
-          "close": 37.8,
-          "returnPct": 0.5319148936170137,
+          "close": 37.5,
+          "returnPct": -0.26595744680851796,
           "baseline": "2026-12-01",
           "value": 2
         },
         {
-          "symbol": "KRW-ELF",
-          "name": "엘프",
+          "symbol": "KRW-1INCH",
+          "name": "1인치네트워크",
           "date": "2026-12-02",
-          "close": 58.2,
-          "returnPct": -1.0204081632652962,
+          "close": 74,
+          "returnPct": -0.8042895442359144,
           "baseline": "2026-12-01",
           "value": 2
         },
         {
-          "symbol": "KRW-ORBS",
-          "name": "오브스",
+          "symbol": "KRW-MEW",
+          "name": "캣인어독스월드",
           "date": "2026-12-02",
-          "close": 8.5,
-          "returnPct": -0.4683840749414414,
-          "baseline": "2026-12-01",
-          "value": 2
-        },
-        {
-          "symbol": "KRW-SIGN",
-          "name": "사인",
-          "date": "2026-12-02",
-          "close": 12.2,
-          "returnPct": 3.3898305084745672,
+          "close": 0.412,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2938,8 +2974,8 @@
           "symbol": "KRW-MNT",
           "name": "맨틀",
           "date": "2026-12-02",
-          "close": 522,
-          "returnPct": 0.38461538461538325,
+          "close": 523,
+          "returnPct": 0.5769230769230749,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2947,17 +2983,8 @@
           "symbol": "KRW-MOODENG",
           "name": "무뎅",
           "date": "2026-12-02",
-          "close": 39.2,
-          "returnPct": -1.754385964912275,
-          "baseline": "2026-12-01",
-          "value": 2
-        },
-        {
-          "symbol": "KRW-PROVE",
-          "name": "서싱트",
-          "date": "2026-12-02",
-          "close": 178,
-          "returnPct": -0.5586592178770999,
+          "close": 39.6,
+          "returnPct": -0.7518796992481147,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2965,8 +2992,8 @@
           "symbol": "KRW-ZBT",
           "name": "제로베이스",
           "date": "2026-12-02",
-          "close": 71.1,
-          "returnPct": 0.282087447108581,
+          "close": 70.7,
+          "returnPct": -0.28208744710860323,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -2974,8 +3001,8 @@
           "symbol": "KRW-HOME",
           "name": "디파이앱",
           "date": "2026-12-02",
-          "close": 5.92,
-          "returnPct": 1.1965811965811923,
+          "close": 5.86,
+          "returnPct": 0.17094017094019254,
           "baseline": "2026-12-01",
           "value": 2
         },
@@ -3010,8 +3037,8 @@
           "symbol": "KRW-USD1",
           "name": "월드리버티파이낸셜유에스디",
           "date": "2026-12-02",
-          "close": 1343,
-          "returnPct": -0.14869888475836923,
+          "close": 1347,
+          "returnPct": 0.14869888475836923,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3019,8 +3046,8 @@
           "symbol": "KRW-HUNT",
           "name": "헌트",
           "date": "2026-12-02",
-          "close": 100,
-          "returnPct": -0.990099009900991,
+          "close": 99.1,
+          "returnPct": -1.8811881188118829,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3028,8 +3055,8 @@
           "symbol": "KRW-WET",
           "name": "휴미디파이",
           "date": "2026-12-02",
-          "close": 49.1,
-          "returnPct": 0,
+          "close": 49,
+          "returnPct": -0.20366598778004397,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3037,8 +3064,8 @@
           "symbol": "KRW-ANKR",
           "name": "앵커",
           "date": "2026-12-02",
-          "close": 4.19,
-          "returnPct": 0,
+          "close": 4.18,
+          "returnPct": -0.23866348448688957,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3064,17 +3091,8 @@
           "symbol": "KRW-SKR",
           "name": "시커",
           "date": "2026-12-02",
-          "close": 12.7,
-          "returnPct": 0,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
-          "symbol": "KRW-NEWT",
-          "name": "뉴턴프로토콜",
-          "date": "2026-12-02",
-          "close": 46.9,
-          "returnPct": -1.2631578947368438,
+          "close": 12.5,
+          "returnPct": -1.5748031496062964,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3091,8 +3109,8 @@
           "symbol": "KRW-BFC",
           "name": "바이프로스트",
           "date": "2026-12-02",
-          "close": 22,
-          "returnPct": -1.3452914798206317,
+          "close": 21.9,
+          "returnPct": -1.7937219730941756,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3100,8 +3118,8 @@
           "symbol": "KRW-ARKM",
           "name": "아캄",
           "date": "2026-12-02",
-          "close": 94.6,
-          "returnPct": 0,
+          "close": 94.2,
+          "returnPct": -0.42283298097250954,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3118,8 +3136,8 @@
           "symbol": "KRW-F",
           "name": "신퓨처스",
           "date": "2026-12-02",
-          "close": 2.93,
-          "returnPct": 0,
+          "close": 2.92,
+          "returnPct": -0.34129692832765013,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3127,17 +3145,8 @@
           "symbol": "KRW-CELO",
           "name": "셀로",
           "date": "2026-12-02",
-          "close": 78.5,
-          "returnPct": 0.25542784163474774,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
-          "symbol": "KRW-ANIME",
-          "name": "애니메코인",
-          "date": "2026-12-02",
-          "close": 3.03,
-          "returnPct": 0.6644518272425293,
+          "close": 78.1,
+          "returnPct": -0.25542784163473664,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3145,8 +3154,8 @@
           "symbol": "KRW-API3",
           "name": "에이피아이쓰리",
           "date": "2026-12-02",
-          "close": 238,
-          "returnPct": 1.7094017094017033,
+          "close": 236,
+          "returnPct": 0.8547008547008517,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3154,8 +3163,8 @@
           "symbol": "KRW-RLUSD",
           "name": "리플유에스디",
           "date": "2026-12-02",
-          "close": 1342,
-          "returnPct": -0.2971768202080227,
+          "close": 1343,
+          "returnPct": -0.22288261515601704,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3163,8 +3172,8 @@
           "symbol": "KRW-IQ",
           "name": "아이큐",
           "date": "2026-12-02",
-          "close": 0.811,
-          "returnPct": -0.12315270935960854,
+          "close": 0.807,
+          "returnPct": -0.6157635467980316,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3181,8 +3190,8 @@
           "symbol": "KRW-WAL",
           "name": "월러스",
           "date": "2026-12-02",
-          "close": 30.2,
-          "returnPct": 0.6666666666666599,
+          "close": 30.1,
+          "returnPct": 0.33333333333334103,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3190,17 +3199,8 @@
           "symbol": "KRW-AWE",
           "name": "에이더블유이",
           "date": "2026-12-02",
-          "close": 67.1,
-          "returnPct": 0,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
-          "symbol": "KRW-THETA",
-          "name": "쎄타토큰",
-          "date": "2026-12-02",
-          "close": 180,
-          "returnPct": 0,
+          "close": 66.7,
+          "returnPct": -0.5961251862891093,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3208,26 +3208,26 @@
           "symbol": "KRW-AXL",
           "name": "엑셀라",
           "date": "2026-12-02",
-          "close": 42.7,
-          "returnPct": 0.70754716981134,
+          "close": 42.6,
+          "returnPct": 0.4716981132075526,
           "baseline": "2026-12-01",
           "value": 1
         },
         {
-          "symbol": "KRW-HP",
-          "name": "히포프로토콜",
+          "symbol": "KRW-THETA",
+          "name": "쎄타토큰",
           "date": "2026-12-02",
-          "close": 8.13,
-          "returnPct": -1.8115942028985366,
+          "close": 179,
+          "returnPct": -0.5555555555555536,
           "baseline": "2026-12-01",
           "value": 1
         },
         {
-          "symbol": "KRW-CARDS",
-          "name": "콜렉터크립트",
+          "symbol": "KRW-SONIC",
+          "name": "소닉SVM",
           "date": "2026-12-02",
-          "close": 223,
-          "returnPct": -0.8888888888888835,
+          "close": 24.1,
+          "returnPct": 0.4166666666666652,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3235,8 +3235,8 @@
           "symbol": "KRW-RSR",
           "name": "리저브라이트",
           "date": "2026-12-02",
-          "close": 1.66,
-          "returnPct": 0.60606060606061,
+          "close": 1.64,
+          "returnPct": -0.60606060606061,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3244,8 +3244,8 @@
           "symbol": "KRW-T",
           "name": "쓰레스홀드",
           "date": "2026-12-02",
-          "close": 5.19,
-          "returnPct": 0,
+          "close": 5.15,
+          "returnPct": -0.770712909441229,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3253,8 +3253,8 @@
           "symbol": "KRW-HYPER",
           "name": "하이퍼레인",
           "date": "2026-12-02",
-          "close": 52.8,
-          "returnPct": 0.1897533206830948,
+          "close": 52.3,
+          "returnPct": -0.7590132827324569,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3262,8 +3262,8 @@
           "symbol": "KRW-NMR",
           "name": "뉴메레르",
           "date": "2026-12-02",
-          "close": 9595,
-          "returnPct": -1.5897435897435863,
+          "close": 9515,
+          "returnPct": -2.410256410256406,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3271,16 +3271,7 @@
           "symbol": "KRW-IMX",
           "name": "이뮤터블엑스",
           "date": "2026-12-02",
-          "close": 124,
-          "returnPct": 0.8130081300812941,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
-          "symbol": "KRW-SUPER",
-          "name": "슈퍼버스",
-          "date": "2026-12-02",
-          "close": 154,
+          "close": 123,
           "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 1
@@ -3295,11 +3286,20 @@
           "value": 1
         },
         {
+          "symbol": "KRW-SUPER",
+          "name": "슈퍼버스",
+          "date": "2026-12-02",
+          "close": 154,
+          "returnPct": 0,
+          "baseline": "2026-12-01",
+          "value": 1
+        },
+        {
           "symbol": "KRW-KERNEL",
           "name": "커널다오",
           "date": "2026-12-02",
-          "close": 56.6,
-          "returnPct": 0.7117437722419906,
+          "close": 56,
+          "returnPct": -0.3558718861210064,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3316,8 +3316,8 @@
           "symbol": "KRW-AUCTION",
           "name": "바운스토큰",
           "date": "2026-12-02",
-          "close": 3416,
-          "returnPct": -0.6976744186046546,
+          "close": 3418,
+          "returnPct": -0.6395348837209269,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3325,8 +3325,8 @@
           "symbol": "KRW-FCT2",
           "name": "피르마체인",
           "date": "2026-12-02",
-          "close": 7.28,
-          "returnPct": -1.6216216216216273,
+          "close": 7.26,
+          "returnPct": -1.8918918918918948,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3334,8 +3334,8 @@
           "symbol": "KRW-MTL",
           "name": "메탈",
           "date": "2026-12-02",
-          "close": 275,
-          "returnPct": -0.7220216606498187,
+          "close": 274,
+          "returnPct": -1.0830324909747335,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3343,17 +3343,8 @@
           "symbol": "KRW-MANA",
           "name": "디센트럴랜드",
           "date": "2026-12-02",
-          "close": 74.8,
-          "returnPct": -1.1889035667107084,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
-          "symbol": "KRW-TOSHI",
-          "name": "토시",
-          "date": "2026-12-02",
-          "close": 0.105,
-          "returnPct": 0,
+          "close": 74.5,
+          "returnPct": -1.5852047556142668,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3370,8 +3361,8 @@
           "symbol": "KRW-MASK",
           "name": "마스크네트워크",
           "date": "2026-12-02",
-          "close": 359,
-          "returnPct": -0.2777777777777768,
+          "close": 356,
+          "returnPct": -1.1111111111111072,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3379,8 +3370,8 @@
           "symbol": "KRW-COMP",
           "name": "컴파운드",
           "date": "2026-12-02",
-          "close": 24280,
-          "returnPct": -2.136235388956065,
+          "close": 24290,
+          "returnPct": -2.095929060862556,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3388,8 +3379,8 @@
           "symbol": "KRW-TIA",
           "name": "셀레스티아",
           "date": "2026-12-02",
-          "close": 444,
-          "returnPct": -0.8928571428571397,
+          "close": 441,
+          "returnPct": -1.5625,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3397,17 +3388,17 @@
           "symbol": "KRW-STEEM",
           "name": "스팀",
           "date": "2026-12-02",
-          "close": 59.2,
-          "returnPct": 0.3389830508474523,
+          "close": 59,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 1
         },
         {
-          "symbol": "KRW-MEW",
-          "name": "캣인어독스월드",
+          "symbol": "KRW-ORBS",
+          "name": "오브스",
           "date": "2026-12-02",
-          "close": 0.41,
-          "returnPct": -0.4854368932038833,
+          "close": 8.5,
+          "returnPct": -0.4683840749414414,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3415,8 +3406,8 @@
           "symbol": "KRW-MBL",
           "name": "무비블록",
           "date": "2026-12-02",
-          "close": 0.763,
-          "returnPct": 0.92592592592593,
+          "close": 0.764,
+          "returnPct": 1.0582010582010692,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3430,15 +3421,6 @@
           "value": 1
         },
         {
-          "symbol": "KRW-VTHO",
-          "name": "비토르토큰",
-          "date": "2026-12-02",
-          "close": 0.548,
-          "returnPct": -0.5444646098003658,
-          "baseline": "2026-12-01",
-          "value": 1
-        },
-        {
           "symbol": "KRW-MLK",
           "name": "밀크",
           "date": "2026-12-02",
@@ -3448,11 +3430,20 @@
           "value": 1
         },
         {
+          "symbol": "KRW-VTHO",
+          "name": "비토르토큰",
+          "date": "2026-12-02",
+          "close": 0.546,
+          "returnPct": -0.907441016333943,
+          "baseline": "2026-12-01",
+          "value": 1
+        },
+        {
           "symbol": "KRW-MINA",
           "name": "미나",
           "date": "2026-12-02",
-          "close": 55.6,
-          "returnPct": 0.5424954792043524,
+          "close": 55.2,
+          "returnPct": -0.1808318264014397,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3469,8 +3460,8 @@
           "symbol": "KRW-MORPHO",
           "name": "모포",
           "date": "2026-12-02",
-          "close": 2125,
-          "returnPct": 0.7586533902323334,
+          "close": 2101,
+          "returnPct": -0.3793266951161667,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3478,8 +3469,17 @@
           "symbol": "KRW-BSB",
           "name": "블록스트리트",
           "date": "2026-12-02",
-          "close": 97.5,
-          "returnPct": 0.10266940451744144,
+          "close": 97.8,
+          "returnPct": 0.4106776180698102,
+          "baseline": "2026-12-01",
+          "value": 1
+        },
+        {
+          "symbol": "KRW-PROVE",
+          "name": "서싱트",
+          "date": "2026-12-02",
+          "close": 179,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3487,8 +3487,8 @@
           "symbol": "KRW-BSV",
           "name": "비트코인에스브이",
           "date": "2026-12-02",
-          "close": 18930,
-          "returnPct": -1.0971786833855801,
+          "close": 18810,
+          "returnPct": -1.7241379310344862,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3496,8 +3496,8 @@
           "symbol": "KRW-BTT",
           "name": "비트토렌트",
           "date": "2026-12-02",
-          "close": 0.000411,
-          "returnPct": 0.24390243902439046,
+          "close": 0.000409,
+          "returnPct": -0.24390243902437936,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3505,8 +3505,8 @@
           "symbol": "KRW-SOMI",
           "name": "솜니아",
           "date": "2026-12-02",
-          "close": 150,
-          "returnPct": -1.9607843137254943,
+          "close": 148,
+          "returnPct": -3.26797385620915,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3514,8 +3514,8 @@
           "symbol": "KRW-STRAX",
           "name": "저트라",
           "date": "2026-12-02",
-          "close": 9.69,
-          "returnPct": -0.6153846153846176,
+          "close": 9.67,
+          "returnPct": -0.8205128205128198,
           "baseline": "2026-12-01",
           "value": 1
         },
@@ -3541,8 +3541,8 @@
           "symbol": "KRW-USDE",
           "name": "유에스디이",
           "date": "2026-12-02",
-          "close": 1341,
-          "returnPct": -0.14892032762472418,
+          "close": 1346,
+          "returnPct": 0.22338049143708627,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3559,8 +3559,8 @@
           "symbol": "KRW-BOUNTY",
           "name": "체인바운티",
           "date": "2026-12-02",
-          "close": 13.8,
-          "returnPct": -1.4285714285714235,
+          "close": 13.7,
+          "returnPct": -2.1428571428571463,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3568,8 +3568,8 @@
           "symbol": "KRW-KMNO",
           "name": "카미노파이낸스",
           "date": "2026-12-02",
-          "close": 31.1,
-          "returnPct": -0.9554140127388422,
+          "close": 31,
+          "returnPct": -1.273885350318471,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3577,8 +3577,8 @@
           "symbol": "KRW-CRV",
           "name": "커브",
           "date": "2026-12-02",
-          "close": 233,
-          "returnPct": 0.4310344827586299,
+          "close": 231,
+          "returnPct": -0.4310344827586188,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3595,8 +3595,8 @@
           "symbol": "KRW-IO",
           "name": "아이오넷",
           "date": "2026-12-02",
-          "close": 127,
-          "returnPct": -0.78125,
+          "close": 126,
+          "returnPct": -1.5625,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3613,8 +3613,8 @@
           "symbol": "KRW-YGG",
           "name": "일드길드게임즈",
           "date": "2026-12-02",
-          "close": 28.4,
-          "returnPct": -0.35087719298245723,
+          "close": 28.7,
+          "returnPct": 0.7017543859649145,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3640,8 +3640,8 @@
           "symbol": "KRW-ASTR",
           "name": "아스타",
           "date": "2026-12-02",
-          "close": 5.86,
-          "returnPct": -0.5093378607809784,
+          "close": 5.83,
+          "returnPct": -1.018675721561968,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3649,8 +3649,8 @@
           "symbol": "KRW-CFX",
           "name": "콘플럭스",
           "date": "2026-12-02",
-          "close": 44.6,
-          "returnPct": -0.6681514476614692,
+          "close": 44.4,
+          "returnPct": -1.1135857461024523,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3658,8 +3658,8 @@
           "symbol": "KRW-EURC",
           "name": "이유알코인",
           "date": "2026-12-02",
-          "close": 1459,
-          "returnPct": -0.20519835841312783,
+          "close": 1460,
+          "returnPct": -0.1367989056087593,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3667,8 +3667,8 @@
           "symbol": "KRW-SPX",
           "name": "에스피엑스6900",
           "date": "2026-12-02",
-          "close": 376,
-          "returnPct": 1.3477088948786964,
+          "close": 373,
+          "returnPct": 0.5390835579514919,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3676,8 +3676,8 @@
           "symbol": "KRW-MED",
           "name": "메디블록",
           "date": "2026-12-02",
-          "close": 1.68,
-          "returnPct": 0.5988023952095745,
+          "close": 1.67,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3685,8 +3685,8 @@
           "symbol": "KRW-MOC",
           "name": "모스코인",
           "date": "2026-12-02",
-          "close": 22.3,
-          "returnPct": 0.9049773755656076,
+          "close": 22.1,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3703,8 +3703,8 @@
           "symbol": "KRW-SUN",
           "name": "썬",
           "date": "2026-12-02",
-          "close": 18.8,
-          "returnPct": 0.5347593582887722,
+          "close": 18.9,
+          "returnPct": 1.0695187165775444,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3712,8 +3712,8 @@
           "symbol": "KRW-DEEP",
           "name": "딥북",
           "date": "2026-12-02",
-          "close": 16.1,
-          "returnPct": 0.6250000000000089,
+          "close": 16,
+          "returnPct": 0,
           "baseline": "2026-12-01",
           "value": 0
         },
@@ -3721,17 +3721,17 @@
           "symbol": "KRW-ICP",
           "name": "인터넷컴퓨터",
           "date": "2026-12-02",
-          "close": 2637,
-          "returnPct": 0.7642338555597927,
+          "close": 2614,
+          "returnPct": -0.11463507833396891,
           "baseline": "2026-12-01",
           "value": 0
         }
       ],
-      "snapshotDate": "2026-12-02T09:30:52.907Z",
+      "snapshotDate": "2026-12-02T10:46:14.043Z",
       "breadth": {
-        "up": 121,
-        "down": 150,
-        "flat": 30
+        "up": 73,
+        "down": 197,
+        "flat": 31
       }
     },
     {
@@ -12281,8 +12281,8 @@
           "symbol": "475260",
           "name": "ACE 2월만기자동연장회사채AA-이상액티브",
           "date": "2026-12-02",
-          "close": 10410,
-          "returnPct": 0,
+          "close": 10415,
+          "returnPct": 0.04803073967338811,
           "baseline": "2026-12-01",
           "value": null
         },
@@ -14627,11 +14627,11 @@
           "value": 0
         }
       ],
-      "snapshotDate": "2026-12-02T09:30:52.907Z",
+      "snapshotDate": "2026-12-02T10:46:14.043Z",
       "breadth": {
-        "up": 667,
+        "up": 668,
         "down": 407,
-        "flat": 120
+        "flat": 119
       }
     },
     {
@@ -20843,7 +20843,7 @@
           "value": 0
         }
       ],
-      "snapshotDate": "2026-12-02T09:30:52.907Z",
+      "snapshotDate": "2026-12-02T10:46:14.043Z",
       "breadth": {
         "up": 378,
         "down": 270,
@@ -21374,7 +21374,7 @@
     }
   ],
   "world": {
-    "generatedAt": "2026-12-02T09:30:52.907Z",
+    "generatedAt": "2026-12-02T10:46:14.043Z",
     "indices": [
       {
         "key": "KOSPI",
@@ -21502,11 +21502,11 @@
         "country": "인도",
         "iso": "IN",
         "region": "아시아",
-        "value": 83443.85,
-        "change": -1039.23,
-        "changePct": -1.23,
-        "at": "2026-12-02T14:58:23+05:30",
-        "open": true
+        "value": 83630.69,
+        "change": -852.39,
+        "changePct": -1.01,
+        "at": "2026-12-02T15:40:00+05:30",
+        "open": false
       },
       {
         "key": ".VNI",
@@ -21526,10 +21526,10 @@
         "country": "영국",
         "iso": "GB",
         "region": "유럽",
-        "value": 10799.92,
-        "change": 14.53,
-        "changePct": 0.13,
-        "at": "2026-12-02T09:28:24Z",
+        "value": 10837.67,
+        "change": 52.28,
+        "changePct": 0.48,
+        "at": "2026-12-02T10:38:58Z",
         "open": true
       },
       {
@@ -21538,10 +21538,10 @@
         "country": "독일",
         "iso": "DE",
         "region": "유럽",
-        "value": 25569.27,
-        "change": 10.47,
-        "changePct": 0.04,
-        "at": "2026-12-02T10:28:24+01:00",
+        "value": 25642.74,
+        "change": 83.94,
+        "changePct": 0.33,
+        "at": "2026-12-02T11:38:59+01:00",
         "open": true
       },
       {
@@ -21550,10 +21550,10 @@
         "country": "프랑스",
         "iso": "FR",
         "region": "유럽",
-        "value": 8275.9,
-        "change": 58.21,
-        "changePct": 0.71,
-        "at": "2026-12-02T10:28:25+01:00",
+        "value": 8288.17,
+        "change": 70.48,
+        "changePct": 0.86,
+        "at": "2026-12-02T11:38:59+01:00",
         "open": true
       },
       {
@@ -21562,10 +21562,10 @@
         "country": "유로존",
         "iso": "EU",
         "region": "유럽",
-        "value": 6164.48,
-        "change": 27.12,
-        "changePct": 0.44,
-        "at": "2026-12-02T10:28:25+01:00",
+        "value": 6173.65,
+        "change": 36.29,
+        "changePct": 0.59,
+        "at": "2026-12-02T11:38:59+01:00",
         "open": true
       },
       {
@@ -21587,10 +21587,10 @@
         "name": "미국",
         "group": "bond",
         "unit": "%",
-        "value": 5.062,
-        "change": 0.0082,
-        "changePct": 0.16,
-        "at": "2026-12-02T04:38:45-05:00",
+        "value": 5.052,
+        "change": -0.0019,
+        "changePct": -0.04,
+        "at": "2026-12-02T05:49:58-05:00",
         "open": true,
         "series": [
           [
@@ -21711,7 +21711,7 @@
           ],
           [
             "2026-12-02",
-            5.062
+            5.052
           ]
         ]
       },
@@ -21721,10 +21721,10 @@
         "group": "fx",
         "unit": "원",
         "hint": "1달러에 원",
-        "value": 1329,
-        "change": 0,
-        "changePct": 0,
-        "at": "2026-12-02T18:41:43+09:00",
+        "value": 1328.6,
+        "change": -0.4,
+        "changePct": -0.03,
+        "at": "2026-12-02T19:48:23+09:00",
         "open": true,
         "series": [
           [
@@ -21845,7 +21845,7 @@
           ],
           [
             "2026-12-02",
-            1329
+            1328.6
           ]
         ]
       },
@@ -21855,10 +21855,10 @@
         "group": "fx",
         "unit": "",
         "hint": "주요 6개 통화 대비 달러 힘",
-        "value": 104.73,
-        "change": 0.01,
-        "changePct": 0.01,
-        "at": "2026-12-02T04:33:04-05:00",
+        "value": 104.77,
+        "change": 0.05,
+        "changePct": 0.04,
+        "at": "2026-12-02T05:43:09-05:00",
         "open": true,
         "series": [
           [
@@ -21979,7 +21979,7 @@
           ],
           [
             "2026-12-02",
-            104.73
+            104.77
           ]
         ]
       },
@@ -21989,10 +21989,10 @@
         "group": "fear",
         "unit": "",
         "hint": "미국 증시 공포 지수",
-        "value": 19.84,
-        "change": 0.58,
-        "changePct": 3.01,
-        "at": "2026-12-02T04:28:27-05:00",
+        "value": 19.72,
+        "change": 0.46,
+        "changePct": 2.39,
+        "at": "2026-12-02T05:39:01-05:00",
         "open": true,
         "series": [
           [
@@ -22113,7 +22113,7 @@
           ],
           [
             "2026-12-02",
-            19.84
+            19.72
           ]
         ]
       },
@@ -22122,10 +22122,10 @@
         "name": "WTI 유가",
         "group": "energy",
         "unit": "$",
-        "value": 87.11,
-        "change": 0.7,
-        "changePct": 0.81,
-        "at": "2026-12-02T03:33:00-06:00",
+        "value": 87.58,
+        "change": 1.17,
+        "changePct": 1.35,
+        "at": "2026-12-02T04:43:08-06:00",
         "open": true,
         "series": [
           [
@@ -22246,7 +22246,7 @@
           ],
           [
             "2026-12-02",
-            87.11
+            87.58
           ]
         ]
       },
@@ -22258,7 +22258,7 @@
         "value": 3592.7,
         "change": -7.7,
         "changePct": -0.21,
-        "at": "2026-12-02T03:33:08-06:00",
+        "at": "2026-12-02T04:43:09-06:00",
         "open": true,
         "series": [
           [
@@ -22388,92 +22388,92 @@
   "news": [
     {
       "id": "N1",
+      "title": "코스피 5,348.86 마감, 5거래일째 상승 행진…코스닥도 강보합",
+      "publisher": "شبكة تواصل الإخبارية",
+      "publishedAt": "2026-12-02T10:39:04.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5wVUp0RkxYaTRiaENkYmlRSXJMb0ZFNHNKODVfb0RJak1qbkdncXdhZkJTeEJTRFhZTVNnd1gwWVR0Rno3Z291bmpGZXVmX1FlcVRv?oc=5"
+    },
+    {
+      "id": "N2",
+      "title": "외국인 떠난 증시 지킨 기업들…기타법인 80조 샀다",
+      "publisher": "شبكة تواصل الإخبارية",
+      "publishedAt": "2026-12-02T10:24:59.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DTGFzQXo2UGJ1bGc4Mms0YU4zcWFOWENRTy0zQVFuaTZULWRKVUo4WUNmcXpxYlUwb2xLM2tpSmppa1FnZ0tVeHQtcGx1NG01TnhZ?oc=5"
+    },
+    {
+      "id": "N3",
+      "title": "소액으로 미국 3대 지수 투자…미래에셋운용, 도심 오피스 현장 이벤트 실시",
+      "publisher": "열린뉴스통신",
+      "publishedAt": "2026-12-02T10:17:52.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBTTllEVmstZUVCdThxWm9HNkU5QWtyaFhwLXRTamJjWlVzVVgwUllleXhIaVAyRVRuTnBRZmJ0VjQ1OVlMOXMyMEV5OXlXY2ZraTZ5UmFDUXlzVV9DZEx2RU83ZFVQZw?oc=5"
+    },
+    {
+      "id": "N4",
+      "title": "미래에셋증권 런던법인 자회사, 영국 개인투자자 ETF 시장조성자 합류",
+      "publisher": "우먼타임스",
+      "publishedAt": "2026-12-02T10:09:13.000Z",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1R3BfVmZVZlBLbGc4bTFKYlRvU0Fic1hGU3BycFRMMklTRS1xbTVoQXFLODZvdGZ0elNyandUUFVJbTZlR2tOS1gyVkM3Qk9GLVFmQmxJVnZtREVvWk14dkZmbF9nbFo5STFvZEFXQW_SAXRBVV95cUxQbzVEbkZSZUFQSk9WWUE0dGQzd3BQNEpFc2VGeWt6b1VxaUVrMVg2WFBpRzlkbU83RzJzVUhKSDlLSkZvdEx1SV9ZV1JQTEJGcXlRWU1aSmJGVnRCUERNUFZ0RXJPRC1BWEFkNmFaYXVMeEtrMg?oc=5"
+    },
+    {
+      "id": "N5",
+      "title": "신한투자증권 \"K뷰티 ETF 뉴욕 상장…코스맥스·한국콜마 월가 자금 유입 기대\"",
+      "publisher": "핀포인트뉴스",
+      "publishedAt": "2026-12-02T09:43:15.000Z",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE14WEY0TkMycmZ4cjdheFh6QVBlMDZDdTNYTlhSRktjcFBUaWt5b3g3TnBmbEhkZXUyazNWRUtDdEEtblhxV19tZEhwa2JOMmxCT0g4QXZxc3JkYW9YbWJ6OEZnZzZTQzQ4LWF3MXVxRTFra0k?oc=5"
+    },
+    {
+      "id": "N6",
       "title": "미래에셋증권 런던 자회사, 영국 개인투자자 ETF 시장조성자 합류",
       "publisher": "데일리팝",
       "publishedAt": "2026-12-02T09:26:00.000Z",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nUWFFdlJHWkNMeWZFRjJkUThkNzNuT2dCbS1HYnpnSFBNQVFMZ3dWZElyZGJnUHYwaDlSb3FqSTFUcDlaNGVLWFUwMlFZUWdGZFZiUjEyQjEyNGlDMDg1RzRUU3pYU3JJ?oc=5"
     },
     {
-      "id": "N2",
+      "id": "N7",
       "title": "코스피, 외국인 매수세에 5거래일 연속 상승…5,300선 회복",
       "publisher": "프리진경제",
       "publishedAt": "2026-12-02T09:20:24.000Z",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Ydk1PWFh2NURNdTFRanVicDhTZkQtOFpyczlvRElMdy1UaVdkQ19IRjRNX3dGRmc4SnpJX2RFcjVQbDlCMzBCZUlwQ09aUmMxcUlUM2FzTFNPRmFIZENjdUVBX0hob3luaGtQYg?oc=5"
     },
     {
-      "id": "N3",
+      "id": "N8",
       "title": "[KDF 시황] 코스피 1.22% 상승 마감… 5거래일 연속 올라 5300선 회복",
       "publisher": "한국면세뉴스",
       "publishedAt": "2026-12-02T09:05:59.000Z",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5LX3VTNEhySW9yaVRHalVsR2FqUFZXaG1nLWdYeXhDSThfRllQX09IZko4UTczV3o5MVQ0bWNOcWNsajBCWS1ycHhqdzV0WDlGMENxVkFlRzhzeXVROFBtbTA0d3ljMDVaTUE?oc=5"
     },
     {
-      "id": "N4",
+      "id": "N9",
       "title": "코스피 5거래일 연속 상승…외국인 매수에 '5300선' 회복",
       "publisher": "코리아리포트",
       "publishedAt": "2026-12-02T09:04:46.000Z",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLR0JESWlZVERJd2xFRDVOZjJFRVhQOXgzNTZ3aTZlNFZOVlB0RG5sT0QzWGN6R3lfQVh5MXU4OWNRbzRodmFZRXdQNm8xVURLTlRKUUZSaU9GR0JILU51MTRmMWl6UDJPLU9pNF9LSjM?oc=5"
     },
     {
-      "id": "N5",
+      "id": "N10",
+      "title": "삼성전기 주가 11%대 상승 마감…코스피 5200선 회복 속 1일 향방은?",
+      "publisher": "CBC뉴스",
+      "publishedAt": "2026-12-02T09:01:36.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1lcVpkTW5ZRm52dl9Ta1BzOHhnQldNaHc3cEpybFZ0dGUtRWtoSlp6bU9HMkdzR1puVV9BWWhGdTB5bktLY2hCSGJmV3AwaWdBWnRTa1Y0cUEwQ0gwTXpzV3ZhUVUxajZz?oc=5"
+    },
+    {
+      "id": "N11",
       "title": "코스피 5,300선 되찾았다…외국인 매수에 5거래일째 상승",
       "publisher": "شبكة تواصل الإخبارية",
       "publishedAt": "2026-12-02T08:59:03.000Z",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DMno4akJwQUtSZzk1SUlLblkwRW5TeHZya3RpVHFnWV9UUklRRlA2cU5NYWFfYThJMFVQdTBUckFUWU95ckZ5bDRTVE5HWkttbTk0?oc=5"
     },
     {
-      "id": "N6",
+      "id": "N12",
       "title": "[취재후일담] 개발보다 베끼기가 유리한 ETF 시장…투자자 실익은 뒷전",
       "publisher": "아시아투데이",
       "publishedAt": "2026-12-02T08:57:51.000Z",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Ni0wWTR0QzdyeTZMZEVuOVdhekx0TnRpMURvNGxpY2ppTkx5dmx1aDBsMXVPTS1TU0VPcVBlZmFLc0UyTFNyTzFiYldjbDRTMl9QREJCdGJKTFVoTVc4eDRtZjVDUUh4Y2hsMDhB?oc=5"
-    },
-    {
-      "id": "N7",
-      "title": "외국인 ‘귀환’에 코스피 5일째 상승…삼전·하이닉스 20만·130만 고지 눈앞",
-      "publisher": "뉴스인사이드",
-      "publishedAt": "2026-12-02T08:54:02.000Z",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1tSks5UUxxcWpfVXJpOVk1MXRoTjc4Z05HZmRZcGxSN0ZWMmRwcjJYU3UtNTFPMTNVZENWeFJlR2Q1NDlCbG1OdTlhNlJlYS1Pbl96QndQVEJMcFE1RnlqNExIRnVGaDYxSzdMZHpR?oc=5"
-    },
-    {
-      "id": "N8",
-      "title": "[마감시황] 코스피, 외국인 매수에 5거래일 연속 상승…5340선 회복",
-      "publisher": "뉴스핌",
-      "publishedAt": "2026-12-02T08:52:00.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB6ckZLRVE0OUphTVphUF9XUFV0LWRyejF4T0tydEdCd1FiQ1JZT3FaQWZMaVNKZlMwLUI1THdRel8zcGRhZnp5ZUI0LW9ld0RnZmwwMDVPVk55ZHha?oc=5"
-    },
-    {
-      "id": "N9",
-      "title": "대원전선, 2.42% 오른 8480원 마감…코스피 상승률 웃돌아",
-      "publisher": "CBC뉴스",
-      "publishedAt": "2026-12-02T08:47:26.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91b1JIQVU0U05wVUVlVUJoaE9tR2ZxNEc3aGdYdDZJelJfYVNIZm5qNGZ2WkEtYWVKRW95U21uUzdDeDlJNThjcUZIU3ZGU2RvM2hpRm5qQ2N2WlZqTDNLb2t1am9HbzJV?oc=5"
-    },
-    {
-      "id": "N10",
-      "title": "미래에셋증권 영국 개인투자자 ETF 거래시장 진출, 런던 자회사 통해 유동성 공급",
-      "publisher": "비즈니스포스트",
-      "publishedAt": "2026-12-02T08:43:27.000Z",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1oLUtVc0JZZFl5N2RJblBZdUh3d3dVT2UwTEcwTDVMSnRfUjZmNklZNTMxRlBOcmhBRkxSOVUxd3hMcno3ODZJREF3NW8yMXhBRThNS2VfVlViZGtVT2JLckk0UHhrNGpTdTZSS2pLT1Rodk0?oc=5"
-    },
-    {
-      "id": "N11",
-      "title": "코스피, 5거래일째 상승 마감…코스닥은 보합",
-      "publisher": "MTN 머니투데이방송",
-      "publishedAt": "2026-12-02T08:41:01.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DcjA5TDBOZkt5czl6WW9LaFh6Z2ptUWxUSk42a0wyd01PMC1qUWNqNTdmSEgzU0l2UjFjaU56a052STZoWUMzWDNOOFhTUFFGclFuTzdsSFQ2Q21FZ3B3?oc=5"
-    },
-    {
-      "id": "N12",
-      "title": "첫 투자 금액은 114달러 … 1600억달러로 불린 버핏",
-      "publisher": "매일경제",
-      "publishedAt": "2026-12-02T08:37:49.000Z",
-      "url": "https://www.mk.co.kr/news/stock/12224254"
     }
   ],
   "ai": {
     "status": "FAILED",
-    "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chcggu7tuaFFgNJqEcKvc\"}"
+    "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chcn4v48kgnGvYX827g6Z\"}"
   },
-  "tries": 3
+  "tries": 4
 }

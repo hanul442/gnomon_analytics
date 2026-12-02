@@ -1132,3 +1132,4 @@
 {"symbol":"232140","date":"2026-12-01","open":15250,"high":15320,"low":14560,"close":14680,"volume":1528029,"source":"naver:fchart:day","retrievedAt":"2026-12-02T07:11:16.359Z"}
 {"symbol":"232140","date":"2026-12-02","open":15000,"high":15250,"low":14430,"close":14600,"volume":1056911,"source":"naver:fchart:day","retrievedAt":"2026-12-02T07:11:16.359Z"}
 {"symbol":"232140","date":"2026-12-02","open":15000,"high":15250,"low":14380,"close":14600,"volume":1101046,"source":"naver:fchart:day","retrievedAt":"2026-12-02T09:30:52.907Z"}
+{"symbol":"232140","date":"2026-12-02","open":15000,"high":15250,"low":14080,"close":14600,"volume":1149343,"source":"naver:fchart:day","retrievedAt":"2026-12-02T10:46:14.043Z"}
