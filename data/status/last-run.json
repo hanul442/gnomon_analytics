@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T09:30:44.339Z",
+ "at": "2026-12-03T11:57:19.069Z",
  "selected": null,
  "universe": [
   {
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2637
+   "count": 2636
   },
   {
    "source": "naver:fchart:day:etf",
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 55
+   "count": 52
   },
   {
    "source": "google:topic-business-ko",
@@ -50,7 +50,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 68
+   "count": 70
   },
   {
    "source": "rss:bbc-business",
@@ -65,12 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 989
-  },
-  {
-   "source": "naver:themes",
-   "ok": true,
-   "count": 265
+   "count": 630
   }
  ],
  "stocks": [
@@ -331,27 +326,27 @@
   },
   {
    "symbol": "005930",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "329180",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "JPM",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "KRW-HYPE",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "000670",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
@@ -359,6 +354,6 @@
  "market": {
   "date": "2026-12-03",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea6BjbZPZSzHWDedEFQ\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChemKnQ5BAgt5z6jCUyji\"}"
  }
 }
