@@ -999,3 +999,4 @@
 {"symbol":"JPM","date":"2026-12-01","open":324.94,"high":326.1,"low":322.95,"close":324.11,"volume":5735172,"source":"naver:world:day","retrievedAt":"2026-12-03T09:30:44.339Z"}
 {"symbol":"JPM","date":"2026-12-02","open":326.23,"high":329.91,"low":324.7201,"close":325.1,"volume":5494609,"source":"naver:world:day","retrievedAt":"2026-12-03T09:30:44.339Z"}
 {"symbol":"JPM","date":"2026-12-03","open":317.8,"high":320.98,"low":317.25,"close":319.915,"volume":898280,"source":"naver:world:day","retrievedAt":"2026-12-03T15:00:45.383Z"}
+{"symbol":"JPM","date":"2026-12-03","open":317.8,"high":322.23,"low":317.25,"close":321.64,"volume":2073248,"source":"naver:world:day","retrievedAt":"2026-12-03T16:51:36.968Z"}

@@ -395,3 +395,4 @@
 {"symbol":"KRW-HYPE","date":"2026-12-03","open":86800,"high":87500,"low":81800,"close":82300,"volume":40527.73726539,"source":"upbit:candles:days","retrievedAt":"2026-12-03T09:30:44.339Z"}
 {"symbol":"KRW-HYPE","date":"2026-12-03","open":86800,"high":87500,"low":79900,"close":79900,"volume":62403.40545882,"source":"upbit:candles:days","retrievedAt":"2026-12-03T11:57:19.069Z"}
 {"symbol":"KRW-HYPE","date":"2026-12-03","open":86800,"high":87700,"low":78350,"close":86850,"volume":117436.61506709,"source":"upbit:candles:days","retrievedAt":"2026-12-03T15:00:45.383Z"}
+{"symbol":"KRW-HYPE","date":"2026-12-03","open":86800,"high":90300,"low":78350,"close":89100,"volume":127932.74429897,"source":"upbit:candles:days","retrievedAt":"2026-12-03T16:51:36.968Z"}
