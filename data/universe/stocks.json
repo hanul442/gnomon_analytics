@@ -3535,6 +3535,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "0231Y0",
+  "name": "신영스팩12호",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "023350",
   "name": "한국종합기술",
   "market": "KOSPI"

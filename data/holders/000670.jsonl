@@ -1,0 +1,5 @@
+{"symbol":"000670","receiptNo":"20260327001096","date":"2026-03-27","reporter":"영풍개발","shares":10057800,"delta":-28070,"ratio":55.64,"ratioDelta":2.86,"reason":"특별관계자의 보유주식 수 변동, \n보유주식 등의 계약변경","retrievedAt":"2026-12-03T09:30:44.339Z"}
+{"symbol":"000670","receiptNo":"20260401002250","date":"2026-04-01","reporter":"국민연금공단","shares":905579,"delta":6924,"ratio":5.01,"ratioDelta":0.04,"reason":"단순추가취득/처분","retrievedAt":"2026-12-03T09:30:44.339Z"}
+{"symbol":"000670","receiptNo":"20260527000474","date":"2026-05-27","reporter":"영풍개발","shares":10364057,"delta":306257,"ratio":56.29,"ratioDelta":0.65,"reason":"특별관계자 추가, 특별관계자의 보유주식 수 변동,","retrievedAt":"2026-12-03T09:30:44.339Z"}
+{"symbol":"000670","receiptNo":"20260703000536","date":"2026-07-03","reporter":"KZ정밀","shares":2799959,"delta":117349,"ratio":15.21,"ratioDelta":1.17,"reason":"- 주식배당\n- 상속","retrievedAt":"2026-12-03T09:30:44.339Z"}
+{"symbol":"000670","receiptNo":"20261203000018","date":"2026-12-03","reporter":"영풍개발","shares":10387237,"delta":23180,"ratio":56.42,"ratioDelta":0.13,"reason":"특별관계자 제외","retrievedAt":"2026-12-03T09:30:44.339Z"}

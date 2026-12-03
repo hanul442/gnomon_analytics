@@ -443,3 +443,4 @@
 {"series":"DFF","date":"2026-11-28","value":3.88,"source":"fred:csv","retrievedAt":"2026-12-02T07:11:16.359Z"}
 {"series":"DFF","date":"2026-11-29","value":3.88,"source":"fred:csv","retrievedAt":"2026-12-02T07:11:16.359Z"}
 {"series":"DFF","date":"2026-11-30","value":3.89,"source":"fred:csv","retrievedAt":"2026-12-02T07:11:16.359Z"}
+{"series":"DFF","date":"2026-12-01","value":3.89,"source":"fred:csv","retrievedAt":"2026-12-03T09:30:44.339Z"}
