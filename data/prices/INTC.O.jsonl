@@ -998,3 +998,4 @@
 {"symbol":"INTC.O","date":"2026-12-01","open":60.02,"high":63.085,"low":59.64,"close":62.54,"volume":103151974,"source":"naver:world:day","retrievedAt":"2026-12-04T09:30:45.436Z"}
 {"symbol":"INTC.O","date":"2026-12-02","open":60.815,"high":61.74,"low":58.82,"close":60.5,"volume":92942772,"source":"naver:world:day","retrievedAt":"2026-12-04T09:30:45.436Z"}
 {"symbol":"INTC.O","date":"2026-12-03","open":60.905,"high":63.92,"low":60.86,"close":63.06,"volume":101198590,"source":"naver:world:day","retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"INTC.O","date":"2026-12-04","open":59.72,"high":59.99,"low":57.6832,"close":59.7055,"volume":64553216,"source":"naver:world:day","retrievedAt":"2026-12-04T18:17:00.071Z"}
