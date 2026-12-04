@@ -5,3 +5,4 @@
 {"symbol":"281820","receiptNo":"20260401004901","date":"2026-04-01","reporter":"고석태","shares":11163147,"delta":0,"ratio":53.95,"ratioDelta":0,"reason":"주식담보제공 계약","retrievedAt":"2026-11-19T09:30:39.055Z"}
 {"symbol":"281820","receiptNo":"20260417000665","date":"2026-04-17","reporter":"삼성전자","shares":1022216,"delta":1022216,"ratio":5.16,"ratioDelta":5.16,"reason":"주식소각으로 인한 보유비율 변동","retrievedAt":"2026-11-19T09:30:39.055Z"}
 {"symbol":"281820","receiptNo":"20261002000154","date":"2026-10-02","reporter":"국민연금공단","shares":803254,"delta":-134295,"ratio":4.06,"ratioDelta":-0.68,"reason":"단순추가취득/처분","retrievedAt":"2026-11-19T09:30:39.055Z"}
+{"symbol":"281820","receiptNo":"20261127001785","date":"2026-11-27","reporter":"미래에셋자산운용","shares":1010148,"delta":55488,"ratio":5.1,"ratioDelta":0.28,"reason":"신규","retrievedAt":"2026-12-04T09:30:45.436Z"}

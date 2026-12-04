@@ -2800,3 +2800,4 @@
 {"symbol":"005930","receiptNo":"20261202000449","date":"2026-12-03","reporter":"허련","position":"상무","isExec":true,"isMajor":false,"shares":253,"delta":253,"ratio":0,"retrievedAt":"2026-12-03T09:30:44.339Z"}
 {"symbol":"005930","receiptNo":"20261203000080","date":"2026-12-03","reporter":"박충신","position":"부사장","isExec":true,"isMajor":false,"shares":1713,"delta":-1355,"ratio":0,"retrievedAt":"2026-12-03T09:30:44.339Z"}
 {"symbol":"005930","receiptNo":"20261203000318","date":"2026-12-03","reporter":"황승훈","position":"상무","isExec":true,"isMajor":false,"shares":277,"delta":277,"ratio":0,"retrievedAt":"2026-12-03T09:30:44.339Z"}
+{"symbol":"005930","receiptNo":"20261204000176","date":"2026-12-04","reporter":"김태영","position":"상무","isExec":true,"isMajor":false,"shares":95,"delta":95,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}

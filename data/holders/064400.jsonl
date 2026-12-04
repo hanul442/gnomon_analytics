@@ -1,0 +1,4 @@
+{"symbol":"064400","receiptNo":"20260128000310","date":"2026-01-28","reporter":"크리스탈코리아","shares":0,"delta":-8026799,"ratio":0,"ratioDelta":-8.28,"reason":"- 시간외대량매매에 따른 보유지분율 1% 이상 변동\n- 보유주식에 관한 담보계약 변경","retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"064400","receiptNo":"20260403002616","date":"2026-04-03","reporter":"LG","shares":44532318,"delta":2500,"ratio":45.96,"ratioDelta":0,"reason":"특별관계자 추가","retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"064400","receiptNo":"20260701000341","date":"2026-07-01","reporter":"국민연금공단","shares":5901726,"delta":1012934,"ratio":6.09,"ratioDelta":1.04,"reason":"단순추가취득/처분","retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"064400","receiptNo":"20261002000386","date":"2026-10-02","reporter":"국민연금공단","shares":7014974,"delta":1113248,"ratio":7.24,"ratioDelta":1.15,"reason":"단순추가취득/처분","retrievedAt":"2026-12-04T09:30:45.436Z"}

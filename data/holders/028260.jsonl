@@ -6,3 +6,4 @@
 {"symbol":"028260","receiptNo":"20260109000688","date":"2026-01-09","reporter":"이재용","shares":61745178,"delta":-8014,"ratio":36.33,"ratioDelta":0,"reason":"보유주식수 변동,\n주식 증여 및 수증","retrievedAt":"2026-10-09T09:41:01.762Z"}
 {"symbol":"028260","receiptNo":"20260508001038","date":"2026-05-08","reporter":"이재용","shares":61727954,"delta":-17224,"ratio":38.06,"ratioDelta":1.73,"reason":"특별관계자 및 보유주식수 변동,\n보유주식등에 관한 계약의 변경","retrievedAt":"2026-10-09T09:41:01.762Z"}
 {"symbol":"028260","receiptNo":"20260522000567","date":"2026-05-22","reporter":"이재용","shares":61741216,"delta":13262,"ratio":38.07,"ratioDelta":0.01,"reason":"보유주식수 변동 및\n보유주식등에 관한 계약의 변경","retrievedAt":"2026-10-09T09:41:01.762Z"}
+{"symbol":"028260","receiptNo":"20261204000627","date":"2026-12-04","reporter":"이재용","shares":61725087,"delta":-16129,"ratio":38.06,"ratioDelta":-0.01,"reason":"보유주식수 변동 및\n보유주식등에 관한 계약의 변경","retrievedAt":"2026-12-04T09:30:45.436Z"}

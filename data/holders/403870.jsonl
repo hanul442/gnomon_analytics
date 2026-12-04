@@ -11,3 +11,4 @@
 {"symbol":"403870","receiptNo":"20260706000300","date":"2026-07-06","reporter":"삼성자산운용","shares":6115616,"delta":447449,"ratio":7.43,"ratioDelta":0.68,"reason":"매매로 인한 변동보고의무 발생","retrievedAt":"2026-10-06T14:38:10.382Z"}
 {"symbol":"403870","receiptNo":"20260803000368","date":"2026-08-03","reporter":"미래에셋자산운용","shares":2984655,"delta":-3822652,"ratio":3.63,"ratioDelta":-4.64,"reason":"지분율 변동","retrievedAt":"2026-10-06T14:38:10.382Z"}
 {"symbol":"403870","receiptNo":"20261007000291","date":"2026-10-07","reporter":"삼성자산운용","shares":8176959,"delta":2061343,"ratio":9.94,"ratioDelta":2.51,"reason":"매매로 인한 변동보고의무 발생(삼성액티브자산운용의 위탁운용분 포함)","retrievedAt":"2026-10-07T07:04:46.736Z"}
+{"symbol":"403870","receiptNo":"20261204000579","date":"2026-12-04","reporter":"히트2025홀딩스","shares":16894550,"delta":-450,"ratio":20.53,"ratioDelta":0.42,"reason":"- 특별관계자의 주식 변동\n- 보유주식에 관한 주요계약 체결\n- 특별관계자 변동","retrievedAt":"2026-12-04T09:30:45.436Z"}

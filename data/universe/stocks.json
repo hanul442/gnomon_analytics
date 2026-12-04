@@ -5490,6 +5490,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "053080",
+  "name": "케이엔솔",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "053160",
   "name": "프리엠스",
   "market": "KOSDAQ"
@@ -6507,11 +6512,6 @@
  {
   "symbol": "072870",
   "name": "메가스터디",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "072950",
-  "name": "빛샘전자",
   "market": "KOSDAQ"
  },
  {

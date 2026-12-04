@@ -4,3 +4,5 @@
 {"symbol":"032830","receiptNo":"20251201000598","date":"2025-12-01","reporter":"이주경","position":"부사장","isExec":true,"isMajor":false,"shares":0,"delta":-500,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
 {"symbol":"032830","receiptNo":"20251202000323","date":"2025-12-02","reporter":"박훈민","position":"상무","isExec":true,"isMajor":false,"shares":1203,"delta":1203,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
 {"symbol":"032830","receiptNo":"20260907000110","date":"2026-09-07","reporter":"이원재","position":"상무","isExec":true,"isMajor":false,"shares":20,"delta":20,"ratio":0,"retrievedAt":"2026-10-09T09:08:50.767Z"}
+{"symbol":"032830","receiptNo":"20261201000140","date":"2026-12-01","reporter":"이호선","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-100,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"032830","receiptNo":"20261201000146","date":"2026-12-01","reporter":"송상진","position":"부사장","isExec":true,"isMajor":false,"shares":0,"delta":-100,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}

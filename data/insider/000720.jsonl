@@ -59,3 +59,7 @@
 {"symbol":"000720","receiptNo":"20261030000359","date":"2026-10-30","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":11167926,"delta":-704459,"ratio":9.93,"retrievedAt":"2026-10-30T16:10:34.877Z"}
 {"symbol":"000720","receiptNo":"20261102000100","date":"2026-11-02","reporter":"이한우","position":"부사장","isExec":true,"isMajor":false,"shares":4001,"delta":300,"ratio":0,"retrievedAt":"2026-11-02T19:42:06.315Z"}
 {"symbol":"000720","receiptNo":"20261103000077","date":"2026-11-03","reporter":"이형석","position":"전무","isExec":true,"isMajor":false,"shares":3350,"delta":120,"ratio":0,"retrievedAt":"2026-11-03T17:15:02.628Z"}
+{"symbol":"000720","receiptNo":"20261125000007","date":"2026-11-25","reporter":"이형석","position":"전무","isExec":true,"isMajor":false,"shares":3540,"delta":190,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"000720","receiptNo":"20261125000190","date":"2026-11-25","reporter":"이한우","position":"부사장","isExec":true,"isMajor":false,"shares":4301,"delta":300,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"000720","receiptNo":"20261201000061","date":"2026-12-01","reporter":"김우진","position":"상무","isExec":true,"isMajor":false,"shares":201,"delta":100,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"000720","receiptNo":"20261204000115","date":"2026-12-04","reporter":"김재영","position":"원장","isExec":true,"isMajor":false,"shares":1290,"delta":130,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}

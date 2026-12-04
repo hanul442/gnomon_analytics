@@ -1,0 +1,3 @@
+{"symbol":"006360","receiptNo":"20260107000332","date":"2026-01-07","reporter":"진영민","position":"상무","isExec":true,"isMajor":false,"shares":750,"delta":750,"ratio":0,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"006360","receiptNo":"20260810000527","date":"2026-08-10","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":8576383,"delta":8576383,"ratio":10.02,"retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"006360","receiptNo":"20261006000164","date":"2026-10-06","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":11025428,"delta":2449045,"ratio":12.88,"retrievedAt":"2026-12-04T09:30:45.436Z"}
