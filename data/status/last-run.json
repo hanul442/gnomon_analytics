@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T09:30:49.262Z",
+ "at": "2026-12-06T18:07:58.379Z",
  "selected": null,
  "universe": [
   {
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 45
+   "count": 38
   },
   {
    "source": "google:topic-business-ko",
@@ -50,12 +50,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 55
+   "count": 70
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 55
+   "count": 54
   },
   {
    "source": "naver:world:day:all",
@@ -65,7 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 384
+   "count": 0
   }
  ],
  "stocks": [
@@ -336,7 +336,7 @@
   },
   {
    "symbol": "KRW-CT",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
