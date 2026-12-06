@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T22:00:11.500Z",
+ "at": "2026-12-06T09:30:49.262Z",
  "selected": null,
  "universe": [
   {
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 47
+   "count": 45
   },
   {
    "source": "google:topic-business-ko",
@@ -50,12 +50,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 61
+   "count": 55
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 54
+   "count": 55
   },
   {
    "source": "naver:world:day:all",
@@ -207,22 +207,12 @@
   {
    "symbol": "064400",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "rss:mk-economy",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "042660",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "rss:mk-economy",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "006360",
@@ -242,12 +232,7 @@
   {
    "symbol": "034230",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "rss:mk-economy",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "028260",
@@ -307,12 +292,7 @@
   {
    "symbol": "232140",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "rss:mk-economy",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "327260",
@@ -355,14 +335,14 @@
    "failedSources": []
   },
   {
-   "symbol": "KRW-ALGO",
-   "report": "EXISTS",
+   "symbol": "KRW-CT",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "status": "NO_DATA"
  }
 }

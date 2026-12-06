@@ -6,3 +6,4 @@
 {"symbol":"KRW-CT","date":"2026-10-31","close":191,"method":"gnm-paper-v1","recordedAt":"2026-10-31T15:29:16.833Z","follower":"analyst:fundamental","label":"실적·밸류에이션 분석가","position":0,"basis":"약세"}
 {"symbol":"KRW-CT","date":"2026-10-31","close":191,"method":"gnm-paper-v1","recordedAt":"2026-10-31T15:29:16.833Z","follower":"analyst:event_catalyst","label":"이벤트·뉴스 분석가","position":0,"basis":"약세"}
 {"symbol":"KRW-CT","date":"2026-10-31","close":191,"method":"gnm-paper-v1","recordedAt":"2026-10-31T15:29:16.833Z","follower":"analyst:sector_expert","label":"가상자산 전문위원","position":0,"basis":"약세"}
+{"symbol":"KRW-CT","date":"2026-12-06","close":189,"method":"gnm-paper-v1","recordedAt":"2026-12-06T09:30:49.262Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
