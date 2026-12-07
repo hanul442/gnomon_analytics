@@ -1,26 +1,26 @@
 {
- "at": "2026-12-07T09:30:47.116Z",
+ "at": "2026-12-07T23:11:51.527Z",
  "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2774
+   "count": 2772
   },
   {
    "source": "naver:m-stock:etf",
    "ok": true,
-   "count": 1194
+   "count": 1192
   },
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2633
+   "count": 2630
   },
   {
    "source": "naver:fchart:day:etf",
    "ok": true,
-   "count": 1194
+   "count": 1192
   },
   {
    "source": "upbit:candles:days:all",
@@ -36,7 +36,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "source": "google:topic-business-ko",
@@ -51,12 +51,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 70
+   "count": 49
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 47
+   "count": 51
   },
   {
    "source": "naver:world:day:all",
@@ -66,295 +66,275 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 370
+   "count": 374
   }
  ],
  "stocks": [
   {
    "symbol": "000660",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "005930",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "402340",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "373220",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "009150",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "010120",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "000270",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "005380",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "034730",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "034020",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "180640",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "028050",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "012450",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "105560",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "055550",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "033780",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "010140",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "062040",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "298040",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "012330",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "267260",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "006260",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "079550",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "018260",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "272210",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "032830",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "009540",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "064400",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "042660",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "006360",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "043260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "034230",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "028260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "003490",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "000720",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "035720",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "281820",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "017670",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "452190",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "439090",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "009830",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "042700",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "232140",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "327260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "353200",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "403870",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "490470",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-BTC",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-ETH",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-WLD",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "069500",
-   "report": "SKIPPED",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "005490",
-   "report": "WRITTEN",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034230",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "003490",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "000720",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
    "symbol": "086790",
-   "report": "WRITTEN",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "MRVL.O",
-   "report": "WRITTEN",
+   "symbol": "035720",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "0117V0",
-   "report": "WRITTEN",
+   "symbol": "281820",
+   "report": "NOT_SETTLED",
    "failedSources": []
   },
   {
-   "symbol": "090430",
-   "report": "WRITTEN",
+   "symbol": "017670",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "452190",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "439090",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009830",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "042700",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "232140",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "327260",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "353200",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "403870",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "490470",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-BTC",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-ETH",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "KRW-WLD",
+   "report": "NOT_SETTLED",
+   "failedSources": []
+  },
+  {
+   "symbol": "069500",
+   "report": "NOT_SETTLED",
    "failedSources": []
   }
  ],
- "failed": [],
- "market": {
-  "date": "2026-12-07",
-  "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chn9HkJrAHXU8tmQq2H6A\"}"
- }
+ "failed": []
 }
