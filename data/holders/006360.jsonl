@@ -3,3 +3,4 @@
 {"symbol":"006360","receiptNo":"20260415000659","date":"2026-04-15","reporter":"허창수","shares":19699787,"delta":-25000,"ratio":23.02,"ratioDelta":-0.03,"reason":"보유주식 수 변동에 따른 특별관계자 변동 보고","retrievedAt":"2026-12-04T09:30:45.436Z"}
 {"symbol":"006360","receiptNo":"20260701000369","date":"2026-07-01","reporter":"국민연금공단","shares":6693347,"delta":758855,"ratio":7.82,"ratioDelta":0.89,"reason":"단순추가취득/처분","retrievedAt":"2026-12-04T09:30:45.436Z"}
 {"symbol":"006360","receiptNo":"20261002000448","date":"2026-10-02","reporter":"국민연금공단","shares":10484352,"delta":3791005,"ratio":12.25,"ratioDelta":4.43,"reason":"단순추가취득/처분","retrievedAt":"2026-12-04T09:30:45.436Z"}
+{"symbol":"006360","receiptNo":"20261207000325","date":"2026-12-07","reporter":"허창수","shares":19450422,"delta":-249365,"ratio":22.73,"ratioDelta":-0.29,"reason":"특별관계자의 보유주식 일부 처분에 따른 보유주식 수 \n및 보유비율 변동","retrievedAt":"2026-12-07T09:30:47.116Z"}

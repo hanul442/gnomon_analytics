@@ -10,3 +10,4 @@
 {"symbol":"009150","receiptNo":"20261201000209","date":"2026-12-01","reporter":"강대경","position":"상무","isExec":true,"isMajor":false,"shares":27,"delta":27,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}
 {"symbol":"009150","receiptNo":"20261201000218","date":"2026-12-01","reporter":"박명준","position":"상무","isExec":true,"isMajor":false,"shares":3,"delta":3,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}
 {"symbol":"009150","receiptNo":"20261201000222","date":"2026-12-01","reporter":"신경아","position":"상무","isExec":true,"isMajor":false,"shares":35,"delta":35,"ratio":0,"retrievedAt":"2026-12-01T09:30:49.070Z"}
+{"symbol":"009150","receiptNo":"20261207000156","date":"2026-12-07","reporter":"김종한","position":"부사장","isExec":true,"isMajor":false,"shares":38,"delta":38,"ratio":0,"retrievedAt":"2026-12-07T09:30:47.116Z"}

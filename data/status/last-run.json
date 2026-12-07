@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T22:03:50.293Z",
+ "at": "2026-12-07T09:30:47.116Z",
  "selected": null,
  "universe": [
   {
@@ -11,11 +11,6 @@
    "source": "naver:m-stock:etf",
    "ok": true,
    "count": 1194
-  },
-  {
-   "source": "opendart:corpCode",
-   "ok": true,
-   "count": 4024
   },
   {
    "source": "naver:fchart:day:all",
@@ -30,7 +25,8 @@
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 304
+   "count": 304,
+   "error": "1 failed "
   },
   {
    "source": "naver:global",
@@ -40,7 +36,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 33
+   "count": 39
   },
   {
    "source": "google:topic-business-ko",
@@ -60,7 +56,7 @@
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 54
+   "count": 47
   },
   {
    "source": "naver:world:day:all",
@@ -70,7 +66,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 0
+   "count": 370
   }
  ],
  "stocks": [
@@ -230,11 +226,6 @@
    "failedSources": []
   },
   {
-   "symbol": "005490",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
    "symbol": "034230",
    "report": "SKIPPED",
    "failedSources": []
@@ -251,11 +242,6 @@
   },
   {
    "symbol": "000720",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "086790",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -340,14 +326,35 @@
    "failedSources": []
   },
   {
-   "symbol": "KRW-CT",
-   "report": "EXISTS",
+   "symbol": "005490",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "086790",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "MRVL.O",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "0117V0",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "090430",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-06",
-  "status": "NO_DATA"
+  "date": "2026-12-07",
+  "status": "FAILED",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chn9HkJrAHXU8tmQq2H6A\"}"
  }
 }
