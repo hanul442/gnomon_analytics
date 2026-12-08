@@ -4,3 +4,4 @@
 {"symbol":"079550","receiptNo":"20260410000873","date":"2026-04-10","reporter":"ArtisanPartnersLimitedPartnership","shares":960551,"delta":-836232,"ratio":4.37,"ratioDelta":-3.8,"reason":"- 투자자금 회수목적으로 장내에서 주식 매도","retrievedAt":"2026-10-23T09:23:18.074Z"}
 {"symbol":"079550","receiptNo":"20260828001248","date":"2026-08-28","reporter":"엘아이지","shares":8407165,"delta":0,"ratio":38.21,"ratioDelta":0,"reason":"기존 담보계약 변경, 신규 담보계약","retrievedAt":"2026-10-23T09:23:18.074Z"}
 {"symbol":"079550","receiptNo":"20261002000439","date":"2026-10-02","reporter":"국민연금공단","shares":2362195,"delta":234921,"ratio":10.74,"ratioDelta":1.07,"reason":"단순추가취득/처분","retrievedAt":"2026-10-23T09:23:18.074Z"}
+{"symbol":"079550","receiptNo":"20261208000035","date":"2026-12-08","reporter":"엘아이지","shares":8407165,"delta":0,"ratio":38.21,"ratioDelta":0,"reason":"기존 주식담보계약의 내용 변경","retrievedAt":"2026-12-08T01:54:31.008Z"}

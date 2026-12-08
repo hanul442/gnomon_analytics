@@ -2800,6 +2800,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "013310",
+  "name": "아진산업",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "013360",
   "name": "일성건설",
   "market": "KOSPI"
@@ -3728,6 +3733,11 @@
   "symbol": "025550",
   "name": "한국선재",
   "market": "KOSDAQ"
+ },
+ {
+  "symbol": "025560",
+  "name": "미래산업",
+  "market": "KOSPI"
  },
  {
   "symbol": "025560",
@@ -4752,11 +4762,6 @@
  {
   "symbol": "039860",
   "name": "나노엔텍",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "039980",
-  "name": "폴라리스AI",
   "market": "KOSDAQ"
  },
  {
@@ -7750,6 +7755,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "100590",
+  "name": "머큐리",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "100660",
   "name": "서암기계공업",
   "market": "KOSDAQ"
@@ -7782,6 +7792,11 @@
  {
   "symbol": "101160",
   "name": "월덱스",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "101170",
+  "name": "우림피티에스",
   "market": "KOSDAQ"
  },
  {
@@ -7892,11 +7907,6 @@
  {
   "symbol": "103840",
   "name": "우양",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "104040",
-  "name": "디에스엠",
   "market": "KOSDAQ"
  },
  {
@@ -8875,13 +8885,13 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "149950",
-  "name": "아바텍",
+  "symbol": "149980",
+  "name": "하이로닉",
   "market": "KOSDAQ"
  },
  {
-  "symbol": "149980",
-  "name": "하이로닉",
+  "symbol": "150900",
+  "name": "파수AI",
   "market": "KOSDAQ"
  },
  {
@@ -9042,11 +9052,6 @@
  {
   "symbol": "170030",
   "name": "현대공업",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "170790",
-  "name": "파이오링크",
   "market": "KOSDAQ"
  },
  {
@@ -9900,6 +9905,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "221980",
+  "name": "케이디켐",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "222040",
   "name": "코스맥스엔비티",
   "market": "KOSDAQ"
@@ -10480,11 +10490,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "261200",
-  "name": "덴티스",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "261520",
   "name": "이지스",
   "market": "KOSDAQ"
@@ -10715,11 +10720,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "272550",
-  "name": "삼양패키징",
-  "market": "KOSPI"
- },
- {
   "symbol": "273060",
   "name": "와이즈버즈",
   "market": "KOSDAQ"
@@ -10752,6 +10752,11 @@
  {
   "symbol": "276730",
   "name": "한울앤제주",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "277070",
+  "name": "린드먼아시아",
   "market": "KOSDAQ"
  },
  {
@@ -11942,11 +11947,6 @@
  {
   "symbol": "356860",
   "name": "티엘비",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "356890",
-  "name": "싸이버원",
   "market": "KOSDAQ"
  },
  {
