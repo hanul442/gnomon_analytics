@@ -998,3 +998,4 @@
 {"symbol":"LLY","date":"2026-12-03","open":1413,"high":1415.85,"low":1374.1766,"close":1390.95,"volume":2650935,"source":"naver:world:day","retrievedAt":"2026-12-08T09:30:46.620Z"}
 {"symbol":"LLY","date":"2026-12-04","open":1416.07,"high":1436.99,"low":1397,"close":1424.07,"volume":2976298,"source":"naver:world:day","retrievedAt":"2026-12-08T09:30:46.620Z"}
 {"symbol":"LLY","date":"2026-12-07","open":1437,"high":1438.34,"low":1408.27,"close":1428.54,"volume":2951718,"source":"naver:world:day","retrievedAt":"2026-12-08T09:30:46.620Z"}
+{"symbol":"LLY","date":"2026-12-08","open":1429.95,"high":1451.2599,"low":1421.755,"close":1424.1,"volume":2397805,"source":"naver:world:day","retrievedAt":"2026-12-08T21:31:09.765Z"}

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T09:30:46.620Z",
+ "at": "2026-12-08T21:31:09.765Z",
  "selected": null,
  "universe": [
   {
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2630
+   "count": 2629
   },
   {
    "source": "naver:fchart:day:etf",
@@ -35,7 +35,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 45
+   "count": 40
   },
   {
    "source": "google:topic-business-ko",
@@ -50,12 +50,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 56
+   "count": 57
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 51
+   "count": 48
   },
   {
    "source": "naver:world:day:all",
@@ -65,7 +65,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 670
+   "count": 678
   }
  ],
  "stocks": [
@@ -162,12 +162,7 @@
   {
    "symbol": "298040",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "RSS_HTTP_429:google:news-rss"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "012330",
@@ -331,27 +326,27 @@
   },
   {
    "symbol": "018260",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "032830",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "LLY",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "KRW-BCH",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "006840",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
@@ -359,6 +354,6 @@
  "market": {
   "date": "2026-12-08",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chp3B39jbXiDBrPWc6naD\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChpzCKcNWDDmW5z6nnNZQ\"}"
  }
 }

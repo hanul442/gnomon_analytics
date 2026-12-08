@@ -998,3 +998,4 @@
 {"symbol":"KRW-BCH","date":"2026-12-06","open":217500,"high":251800,"low":217300,"close":246500,"volume":41837.67445054,"source":"upbit:candles:days","retrievedAt":"2026-12-08T09:30:46.620Z"}
 {"symbol":"KRW-BCH","date":"2026-12-07","open":246900,"high":257800,"low":243000,"close":251700,"volume":17676.42276674,"source":"upbit:candles:days","retrievedAt":"2026-12-08T09:30:46.620Z"}
 {"symbol":"KRW-BCH","date":"2026-12-08","open":251800,"high":261500,"low":247700,"close":260000,"volume":3758.29422769,"source":"upbit:candles:days","retrievedAt":"2026-12-08T09:30:46.620Z"}
+{"symbol":"KRW-BCH","date":"2026-12-08","open":251800,"high":261500,"low":247200,"close":253600,"volume":8120.97198262,"source":"upbit:candles:days","retrievedAt":"2026-12-08T21:31:09.765Z"}

@@ -316,3 +316,8 @@
 {"series":"VIXCLS","date":"2026-12-02","value":18.38,"source":"fred:csv","retrievedAt":"2026-12-03T15:00:45.383Z"}
 {"series":"VIXCLS","date":"2026-12-03","value":18.46,"source":"fred:csv","retrievedAt":"2026-12-04T18:17:00.071Z"}
 {"series":"VIXCLS","date":"2026-12-04","value":21.67,"source":"fred:csv","retrievedAt":"2026-12-07T23:11:51.527Z"}
+{"series":"VIXCLS","date":"2026-11-27","value":23.76,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
+{"series":"VIXCLS","date":"2026-11-30","value":21.85,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
+{"series":"VIXCLS","date":"2026-12-01","value":19.08,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
+{"series":"VIXCLS","date":"2026-12-02","value":18.21,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
+{"series":"VIXCLS","date":"2026-12-07","value":23.26,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
