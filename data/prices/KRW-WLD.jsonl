@@ -1367,3 +1367,5 @@
 {"symbol":"KRW-WLD","date":"2026-12-08","open":273,"high":280,"low":271,"close":279,"volume":3461195.57006333,"source":"upbit:candles:days","retrievedAt":"2026-12-08T09:30:46.620Z"}
 {"symbol":"KRW-WLD","date":"2026-12-08","open":273,"high":281,"low":271,"close":280,"volume":6659973.29271086,"source":"upbit:candles:days","retrievedAt":"2026-12-08T21:31:09.765Z"}
 {"symbol":"KRW-WLD","date":"2026-12-08","open":273,"high":281,"low":271,"close":277,"volume":7194695.96941885,"source":"upbit:candles:days","retrievedAt":"2026-12-08T23:30:02.147Z"}
+{"symbol":"KRW-WLD","date":"2026-12-08","open":273,"high":281,"low":271,"close":277,"volume":7261262.08352133,"source":"upbit:candles:days","retrievedAt":"2026-12-09T00:57:37.928Z"}
+{"symbol":"KRW-WLD","date":"2026-12-09","open":277,"high":280,"low":276,"close":278,"volume":466548.96540702,"source":"upbit:candles:days","retrievedAt":"2026-12-09T00:57:37.928Z"}
