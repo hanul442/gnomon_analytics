@@ -7,3 +7,5 @@
 {"symbol":"DELL.K","date":"2026-11-04","close":372.36,"method":"gnm-paper-v1","recordedAt":"2026-11-05T12:08:16.849Z","follower":"analyst:fundamental","label":"실적·밸류에이션 분석가","position":1,"basis":"강세"}
 {"symbol":"DELL.K","date":"2026-11-04","close":372.36,"method":"gnm-paper-v1","recordedAt":"2026-11-05T12:08:16.849Z","follower":"analyst:event_catalyst","label":"이벤트·뉴스 분석가","position":0,"basis":"중립"}
 {"symbol":"DELL.K","date":"2026-11-04","close":372.36,"method":"gnm-paper-v1","recordedAt":"2026-11-05T12:08:16.849Z","follower":"analyst:sector_expert","label":"미국 주식 전문위원","position":0,"basis":"중립"}
+{"symbol":"DELL.K","date":"2026-12-08","close":341.99,"method":"gnm-paper-v1","recordedAt":"2026-12-09T09:30:40.529Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"DELL.K","date":"2026-12-08","close":341.99,"method":"gnm-paper-v1","recordedAt":"2026-12-09T09:30:40.529Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"구조 돌파"}

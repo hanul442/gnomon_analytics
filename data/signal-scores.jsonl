@@ -6535,3 +6535,4 @@
 {"date":"2026-12-02","preset":"large","symbol":"326030","horizon":5,"scoredOn":"2026-12-09","returnPct":-2.58,"indexPct":-1.27,"excessPct":-1.31}
 {"date":"2026-12-02","preset":"bottomvol","symbol":"259630","horizon":5,"scoredOn":"2026-12-09","returnPct":9.07,"indexPct":-1.18,"excessPct":10.25}
 {"date":"2026-12-02","preset":"bottomvol","symbol":"0001A0","horizon":5,"scoredOn":"2026-12-09","returnPct":1.06,"indexPct":-1.18,"excessPct":2.24}
+{"date":"2026-12-02","preset":"rebound","symbol":"089790","horizon":5,"scoredOn":"2026-12-09","returnPct":2.69,"indexPct":-1.03,"excessPct":3.72}
