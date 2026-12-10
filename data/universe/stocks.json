@@ -170,11 +170,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "000480",
-  "name": "CR홀딩스",
-  "market": "KOSPI"
- },
- {
   "symbol": "000490",
   "name": "대동",
   "market": "KOSPI"
@@ -232,6 +227,11 @@
  {
   "symbol": "000670",
   "name": "영풍",
+  "market": "KOSPI"
+ },
+ {
+  "symbol": "000680",
+  "name": "LS네트웍스",
   "market": "KOSPI"
  },
  {
@@ -727,11 +727,6 @@
  {
   "symbol": "002200",
   "name": "한국수출포장",
-  "market": "KOSPI"
- },
- {
-  "symbol": "002210",
-  "name": "동성제약",
   "market": "KOSPI"
  },
  {
@@ -1825,6 +1820,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "006660",
+  "name": "삼성공조",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "006730",
   "name": "서부T&D",
   "market": "KOSDAQ"
@@ -1988,6 +1988,11 @@
   "symbol": "007660",
   "name": "이수페타시스",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "007680",
+  "name": "대원",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "007690",
@@ -3007,6 +3012,11 @@
  {
   "symbol": "0155E0",
   "name": "해치텍",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "0156T0",
+  "name": "에이치엘지노믹스",
   "market": "KOSDAQ"
  },
  {
@@ -6505,6 +6515,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "072990",
+  "name": "에이치시티",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "073010",
   "name": "케이에스피",
   "market": "KOSDAQ"
@@ -6587,11 +6602,6 @@
  {
   "symbol": "076080",
   "name": "웰크론한텍",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "076610",
-  "name": "해성옵틱스",
   "market": "KOSDAQ"
  },
  {
@@ -6728,6 +6738,11 @@
   "symbol": "079550",
   "name": "LIG디펜스앤에어로스페이스",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "079650",
+  "name": "서산",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "079650",
@@ -7497,11 +7512,6 @@
  {
   "symbol": "094860",
   "name": "네오리진",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "094940",
-  "name": "푸른로보틱스",
   "market": "KOSDAQ"
  },
  {
@@ -8440,11 +8450,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "126700",
-  "name": "하이비젼시스템",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "126720",
   "name": "수산인더스트리",
   "market": "KOSPI"
@@ -9242,6 +9247,11 @@
  {
   "symbol": "187660",
   "name": "페니트리움바이오",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "187790",
+  "name": "나노",
   "market": "KOSDAQ"
  },
  {
@@ -10975,11 +10985,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "290740",
-  "name": "액트로",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "291230",
   "name": "컴투스엔",
   "market": "KOSDAQ"
@@ -12360,6 +12365,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "38380K",
+  "name": "LX홀딩스1우",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "383930",
   "name": "디티앤씨알오",
   "market": "KOSDAQ"
@@ -12807,11 +12817,6 @@
  {
   "symbol": "429270",
   "name": "시지트로닉스",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "430690",
-  "name": "한싹",
   "market": "KOSDAQ"
  },
  {

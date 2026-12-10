@@ -6738,3 +6738,4 @@
 {"date":"2026-12-03","preset":"rebound","symbol":"001450","horizon":5,"scoredOn":"2026-12-10","returnPct":8.03,"indexPct":-1.87,"excessPct":9.9}
 {"date":"2026-12-03","preset":"rebound","symbol":"248070","horizon":5,"scoredOn":"2026-12-10","returnPct":0.57,"indexPct":-1.87,"excessPct":2.44}
 {"date":"2026-12-03","preset":"large","symbol":"004800","horizon":5,"scoredOn":"2026-12-10","returnPct":3.22,"indexPct":-1.87,"excessPct":5.09}
+{"date":"2026-11-12","preset":"value","symbol":"007680","horizon":20,"scoredOn":"2026-12-10","returnPct":31.09,"indexPct":5.05,"excessPct":26.04}
