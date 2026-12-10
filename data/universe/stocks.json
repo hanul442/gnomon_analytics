@@ -170,6 +170,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "000480",
+  "name": "CR홀딩스",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "000490",
   "name": "대동",
   "market": "KOSPI"
@@ -227,11 +232,6 @@
  {
   "symbol": "000670",
   "name": "영풍",
-  "market": "KOSPI"
- },
- {
-  "symbol": "000680",
-  "name": "LS네트웍스",
   "market": "KOSPI"
  },
  {
@@ -727,6 +727,11 @@
  {
   "symbol": "002200",
   "name": "한국수출포장",
+  "market": "KOSPI"
+ },
+ {
+  "symbol": "002210",
+  "name": "동성제약",
   "market": "KOSPI"
  },
  {
@@ -1655,6 +1660,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "005860",
+  "name": "한일사료",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "005870",
   "name": "휴니드",
   "market": "KOSPI"
@@ -1812,11 +1822,6 @@
  {
   "symbol": "006650",
   "name": "대한유화",
-  "market": "KOSPI"
- },
- {
-  "symbol": "006660",
-  "name": "삼성공조",
   "market": "KOSPI"
  },
  {
@@ -1983,11 +1988,6 @@
   "symbol": "007660",
   "name": "이수페타시스",
   "market": "KOSPI"
- },
- {
-  "symbol": "007680",
-  "name": "대원",
-  "market": "KOSDAQ"
  },
  {
   "symbol": "007690",
@@ -3007,11 +3007,6 @@
  {
   "symbol": "0155E0",
   "name": "해치텍",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "0156T0",
-  "name": "에이치엘지노믹스",
   "market": "KOSDAQ"
  },
  {
@@ -6510,11 +6505,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "072990",
-  "name": "에이치시티",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "073010",
   "name": "케이에스피",
   "market": "KOSDAQ"
@@ -6597,6 +6587,11 @@
  {
   "symbol": "076080",
   "name": "웰크론한텍",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "076610",
+  "name": "해성옵틱스",
   "market": "KOSDAQ"
  },
  {
@@ -7502,6 +7497,11 @@
  {
   "symbol": "094860",
   "name": "네오리진",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "094940",
+  "name": "푸른로보틱스",
   "market": "KOSDAQ"
  },
  {
@@ -10975,6 +10975,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "290740",
+  "name": "액트로",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "291230",
   "name": "컴투스엔",
   "market": "KOSDAQ"
@@ -12140,11 +12145,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "371950",
-  "name": "풍원정밀",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "372170",
   "name": "윤성에프앤씨",
   "market": "KOSDAQ"
@@ -12357,11 +12357,6 @@
  {
   "symbol": "383800",
   "name": "LX홀딩스",
-  "market": "KOSPI"
- },
- {
-  "symbol": "38380K",
-  "name": "LX홀딩스1우",
   "market": "KOSPI"
  },
  {
