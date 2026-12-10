@@ -250,6 +250,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "000760",
+  "name": "이화산업",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "0007C0",
   "name": "아크릴",
   "market": "KOSDAQ"
@@ -820,6 +825,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "002680",
+  "name": "한탑",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "002690",
   "name": "동일제강",
   "market": "KOSPI"
@@ -1062,6 +1072,11 @@
  {
   "symbol": "003520",
   "name": "영진약품",
+  "market": "KOSPI"
+ },
+ {
+  "symbol": "003530",
+  "name": "한화투자증권",
   "market": "KOSPI"
  },
  {
@@ -7430,11 +7445,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "093370",
-  "name": "후성",
-  "market": "KOSPI"
- },
- {
   "symbol": "093380",
   "name": "풍강",
   "market": "KOSDAQ"
@@ -13162,11 +13172,6 @@
  {
   "symbol": "459550",
   "name": "알트",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "460470",
-  "name": "아이빔테크놀로지",
   "market": "KOSDAQ"
  },
  {
