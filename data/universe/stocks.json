@@ -80,6 +80,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "000210",
+  "name": "DL",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "000215",
   "name": "DL우",
   "market": "KOSPI"
@@ -8965,11 +8970,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "160550",
-  "name": "NEW",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "160980",
   "name": "싸이맥스",
   "market": "KOSDAQ"
@@ -10142,6 +10142,11 @@
  {
   "symbol": "237880",
   "name": "클리오",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "238090",
+  "name": "앤디포스",
   "market": "KOSDAQ"
  },
  {
@@ -11538,11 +11543,6 @@
   "symbol": "330350",
   "name": "위더스제약",
   "market": "KOSDAQ"
- },
- {
-  "symbol": "330590",
-  "name": "롯데리츠",
-  "market": "KOSPI"
  },
  {
   "symbol": "330590",

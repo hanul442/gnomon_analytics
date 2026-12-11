@@ -1,0 +1,6 @@
+{"symbol":"950160","receiptNo":"20260330001323","date":"2026-03-30","reporter":"코오롱","position":"-","isExec":false,"isMajor":true,"shares":6653812,"delta":118040,"ratio":38.99,"retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"950160","receiptNo":"20260515002814","date":"2026-05-15","reporter":"코오롱","position":"-","isExec":false,"isMajor":true,"shares":6644369,"delta":-9443,"ratio":38.94,"retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"950160","receiptNo":"20260727000384","date":"2026-07-27","reporter":"김정인","position":"상무","isExec":true,"isMajor":false,"shares":157,"delta":152,"ratio":0,"retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"950160","receiptNo":"20260727000387","date":"2026-07-27","reporter":"전승호","position":"대표이사","isExec":true,"isMajor":false,"shares":1249,"delta":646,"ratio":0.01,"retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"950160","receiptNo":"20260727000396","date":"2026-07-27","reporter":"이규호","position":"사내이사","isExec":true,"isMajor":false,"shares":2632,"delta":2632,"ratio":0.02,"retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"950160","receiptNo":"20260806000446","date":"2026-08-06","reporter":"노문종","position":"CEO","isExec":true,"isMajor":false,"shares":48582,"delta":582,"ratio":0.28,"retrievedAt":"2026-12-11T09:30:47.841Z"}

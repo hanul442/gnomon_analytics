@@ -1,0 +1,3 @@
+{"symbol":"437730","receiptNo":"20260220000410","date":"2026-02-20","reporter":"황성호","shares":19980938,"delta":-1932766,"ratio":63.02,"ratioDelta":-6.09,"reason":"시간외매매, 특별관계자 보유주식수 및 보유비율 변동","retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"437730","receiptNo":"20260227008556","date":"2026-02-27","reporter":"황성호","shares":19980938,"delta":0,"ratio":63.02,"ratioDelta":0,"reason":"보유주식 등에 관한 담보 계약 해지","retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"437730","receiptNo":"20261210000299","date":"2026-12-10","reporter":"김수정","shares":2114174,"delta":1307438,"ratio":6.53,"ratioDelta":-1.1,"reason":"매매로 인한 보유주식수 변동","retrievedAt":"2026-12-11T09:30:47.841Z"}

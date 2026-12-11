@@ -12,3 +12,4 @@
 {"symbol":"010130","receiptNo":"20260731000377","date":"2026-07-31","reporter":"국민연금공단","shares":1143916,"delta":142432,"ratio":5.48,"ratioDelta":0.48,"reason":"단순투자목적에서 일반투자목적으로 보유목적 변경","retrievedAt":"2026-11-06T09:30:30.620Z"}
 {"symbol":"010130","receiptNo":"20260806000442","date":"2026-08-06","reporter":"최윤범","shares":3697848,"delta":949,"ratio":17.72,"ratioDelta":0.01,"reason":"- 보유주식수 변동\n- 보유주식 등에 관한 계약의 변경","retrievedAt":"2026-11-06T09:30:30.620Z"}
 {"symbol":"010130","receiptNo":"20260917000266","date":"2026-09-17","reporter":"최윤범","shares":3697897,"delta":49,"ratio":17.72,"ratioDelta":0,"reason":"- 보유주식수 변동\n- 보유주식 등에 관한 계약의 변경","retrievedAt":"2026-11-06T09:30:30.620Z"}
+{"symbol":"010130","receiptNo":"20261201000431","date":"2026-12-01","reporter":"최윤범","shares":3707604,"delta":9707,"ratio":17.76,"ratioDelta":0.04,"reason":"- 보유주식 수 변동\n- 보유주식 등에 관한 계약의 변경","retrievedAt":"2026-12-11T09:30:47.841Z"}
