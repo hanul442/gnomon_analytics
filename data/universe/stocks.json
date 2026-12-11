@@ -390,6 +390,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "0010S0",
+  "name": "와이즈플래닛컴퍼니",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "0010V0",
   "name": "제이피아이헬스케어",
   "market": "KOSDAQ"
@@ -748,11 +753,6 @@
   "symbol": "002290",
   "name": "삼일기업공사",
   "market": "KOSDAQ"
- },
- {
-  "symbol": "002310",
-  "name": "아세아제지",
-  "market": "KOSPI"
  },
  {
   "symbol": "002310",
@@ -4922,6 +4922,11 @@
  {
   "symbol": "043100",
   "name": "알파AI",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "043150",
+  "name": "바텍",
   "market": "KOSDAQ"
  },
  {
@@ -9255,6 +9260,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "187790",
+  "name": "나노",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "187870",
   "name": "디바이스",
   "market": "KOSDAQ"
@@ -10630,6 +10640,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "267320",
+  "name": "나인테크",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "267790",
   "name": "배럴",
   "market": "KOSDAQ"
@@ -10972,11 +10987,6 @@
  {
   "symbol": "290740",
   "name": "액트로",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "291230",
-  "name": "컴투스엔",
   "market": "KOSDAQ"
  },
  {
@@ -11715,11 +11725,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "340450",
-  "name": "지씨지놈",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "340570",
   "name": "티앤엘",
   "market": "KOSDAQ"
@@ -12002,11 +12007,6 @@
  {
   "symbol": "359410",
   "name": "영광",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "360070",
-  "name": "탑머티리얼",
   "market": "KOSDAQ"
  },
  {
@@ -12622,11 +12622,6 @@
  {
   "symbol": "408920",
   "name": "메쎄이상",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "411080",
-  "name": "샌즈랩",
   "market": "KOSDAQ"
  },
  {
