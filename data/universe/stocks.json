@@ -545,11 +545,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "001527",
-  "name": "동양2우B",
-  "market": "KOSPI"
- },
- {
   "symbol": "001530",
   "name": "DI동일",
   "market": "KOSPI"
@@ -753,6 +748,11 @@
   "symbol": "002290",
   "name": "삼일기업공사",
   "market": "KOSDAQ"
+ },
+ {
+  "symbol": "002310",
+  "name": "아세아제지",
+  "market": "KOSPI"
  },
  {
   "symbol": "002310",
@@ -1072,11 +1072,6 @@
  {
   "symbol": "003520",
   "name": "영진약품",
-  "market": "KOSPI"
- },
- {
-  "symbol": "003530",
-  "name": "한화투자증권",
   "market": "KOSPI"
  },
  {
@@ -2198,6 +2193,11 @@
   "symbol": "009190",
   "name": "대양금속",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "0091L0",
+  "name": "엔키화이트햇",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "0091W0",
@@ -4925,11 +4925,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "043150",
-  "name": "바텍",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "043200",
   "name": "파루",
   "market": "KOSDAQ"
@@ -5596,7 +5591,7 @@
  },
  {
   "symbol": "054180",
-  "name": "메디콕스",
+  "name": "중앙오션",
   "market": "KOSDAQ"
  },
  {
@@ -7443,6 +7438,11 @@
   "symbol": "093320",
   "name": "케이아이엔엑스",
   "market": "KOSDAQ"
+ },
+ {
+  "symbol": "093370",
+  "name": "후성",
+  "market": "KOSPI"
  },
  {
   "symbol": "093380",
@@ -10526,7 +10526,7 @@
  },
  {
   "symbol": "263700",
-  "name": "케어랩스",
+  "name": "원익에이치앤엑스",
   "market": "KOSDAQ"
  },
  {
@@ -10628,11 +10628,6 @@
   "symbol": "267290",
   "name": "경동도시가스",
   "market": "KOSPI"
- },
- {
-  "symbol": "267320",
-  "name": "나인테크",
-  "market": "KOSDAQ"
  },
  {
   "symbol": "267790",
@@ -11720,6 +11715,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "340450",
+  "name": "지씨지놈",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "340570",
   "name": "티앤엘",
   "market": "KOSDAQ"
@@ -12622,6 +12622,11 @@
  {
   "symbol": "408920",
   "name": "메쎄이상",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "411080",
+  "name": "샌즈랩",
   "market": "KOSDAQ"
  },
  {

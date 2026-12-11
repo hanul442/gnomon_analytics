@@ -307,3 +307,4 @@
 {"series":"DGS10","date":"2026-12-04","value":5.01,"source":"fred:csv","retrievedAt":"2026-12-07T23:11:51.527Z"}
 {"series":"DGS10","date":"2026-12-07","value":5.01,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
 {"series":"DGS10","date":"2026-12-08","value":5.01,"source":"fred:csv","retrievedAt":"2026-12-10T00:18:42.221Z"}
+{"series":"DGS10","date":"2026-12-09","value":4.92,"source":"fred:csv","retrievedAt":"2026-12-11T02:50:24.739Z"}
