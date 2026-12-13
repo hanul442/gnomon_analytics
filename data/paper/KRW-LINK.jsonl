@@ -7,3 +7,5 @@
 {"symbol":"KRW-LINK","date":"2026-10-28","close":15880,"method":"gnm-paper-v1","recordedAt":"2026-10-29T10:01:46.253Z","follower":"analyst:fundamental","label":"실적·밸류에이션 분석가","position":0,"basis":"약세"}
 {"symbol":"KRW-LINK","date":"2026-10-28","close":15880,"method":"gnm-paper-v1","recordedAt":"2026-10-29T10:01:46.253Z","follower":"analyst:event_catalyst","label":"이벤트·뉴스 분석가","position":1,"basis":"강세"}
 {"symbol":"KRW-LINK","date":"2026-10-28","close":15880,"method":"gnm-paper-v1","recordedAt":"2026-10-29T10:01:46.253Z","follower":"analyst:sector_expert","label":"가상자산 전문위원","position":0,"basis":"약세"}
+{"symbol":"KRW-LINK","date":"2026-12-13","close":9825,"method":"gnm-paper-v1","recordedAt":"2026-12-13T09:30:40.838Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-LINK","date":"2026-12-13","close":9825,"method":"gnm-paper-v1","recordedAt":"2026-12-13T09:30:40.838Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"추세 추종"}
