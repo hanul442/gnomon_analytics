@@ -3865,11 +3865,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "027830",
-  "name": "대성창투",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "027970",
   "name": "한국제지",
   "market": "KOSPI"
@@ -4622,11 +4617,6 @@
  {
   "symbol": "038390",
   "name": "레드캡투어",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "038460",
-  "name": "바이오스마트",
   "market": "KOSDAQ"
  },
  {
@@ -5932,6 +5922,11 @@
  {
   "symbol": "062970",
   "name": "한국첨단소재",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "063080",
+  "name": "컴투스홀딩스",
   "market": "KOSDAQ"
  },
  {
@@ -12998,6 +12993,11 @@
   "symbol": "450080",
   "name": "에코프로머티",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "450330",
+  "name": "하스",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "450520",

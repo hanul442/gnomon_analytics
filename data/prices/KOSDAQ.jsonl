@@ -354,3 +354,4 @@
 {"symbol":"KOSDAQ","date":"2026-12-11","open":709.22,"high":721.08,"low":702.59,"close":707.88,"volume":530156,"source":"naver:fchart:day","retrievedAt":"2026-12-12T02:45:44.052Z"}
 {"symbol":"KOSDAQ","date":"2026-12-14","open":722.3,"high":735.45,"low":720.87,"close":733.12,"volume":247909,"source":"naver:fchart:day","retrievedAt":"2026-12-14T01:17:27.434Z"}
 {"symbol":"KOSDAQ","date":"2026-12-14","open":722.3,"high":736.87,"low":720.87,"close":731.81,"volume":491107,"source":"naver:fchart:day","retrievedAt":"2026-12-14T05:18:55.704Z"}
+{"symbol":"KOSDAQ","date":"2026-12-14","open":722.3,"high":736.87,"low":720.87,"close":734.17,"volume":567121,"source":"naver:fchart:day","retrievedAt":"2026-12-14T09:31:23.894Z"}
