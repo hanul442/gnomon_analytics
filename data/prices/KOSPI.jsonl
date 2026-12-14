@@ -352,3 +352,4 @@
 {"symbol":"KOSPI","date":"2026-12-11","open":5139.76,"high":5192.66,"low":5064.08,"close":5064.32,"volume":201604,"source":"naver:fchart:day","retrievedAt":"2026-12-11T07:17:45.261Z"}
 {"symbol":"KOSPI","date":"2026-12-11","open":5139.76,"high":5192.66,"low":5064.08,"close":5064.32,"volume":213598,"source":"naver:fchart:day","retrievedAt":"2026-12-12T02:45:44.052Z"}
 {"symbol":"KOSPI","date":"2026-12-14","open":5163.16,"high":5192.72,"low":5139.06,"close":5180.66,"volume":56390,"source":"naver:fchart:day","retrievedAt":"2026-12-14T01:17:27.434Z"}
+{"symbol":"KOSPI","date":"2026-12-14","open":5163.16,"high":5192.72,"low":5120.71,"close":5126.99,"volume":139136,"source":"naver:fchart:day","retrievedAt":"2026-12-14T05:18:55.704Z"}
