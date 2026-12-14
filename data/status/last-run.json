@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T09:30:40.838Z",
+ "at": "2026-12-14T01:17:27.434Z",
  "selected": null,
  "universe": [
   {
@@ -11,6 +11,11 @@
    "source": "naver:m-stock:etf",
    "ok": true,
    "count": 1195
+  },
+  {
+   "source": "opendart:corpCode",
+   "ok": true,
+   "count": 4025
   },
   {
    "source": "naver:fchart:day:all",
@@ -34,13 +39,15 @@
   },
   {
    "source": "google:topic-world-ko",
-   "ok": true,
-   "count": 35
+   "ok": false,
+   "count": 0,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "source": "google:topic-business-ko",
-   "ok": true,
-   "count": 70
+   "ok": false,
+   "count": 0,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "source": "rss:yna-world",
@@ -49,13 +56,14 @@
   },
   {
    "source": "google:topic-business-en",
-   "ok": true,
-   "count": 70
+   "ok": false,
+   "count": 0,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 54
+   "count": 55
   },
   {
    "source": "naver:world:day:all",
@@ -65,284 +73,540 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 0
+   "count": 64
   }
  ],
  "stocks": [
   {
    "symbol": "000660",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "005930",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "402340",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "373220",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "207940",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "180640",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "064400",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "042700",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "034730",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "018260",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "196170",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "079550",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "012330",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "009150",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "010120",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "010130",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "277810",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "086790",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "267260",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "347700",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "053800",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "042660",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "066570",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_429:google:news-rss"
+    }
+   ]
   },
   {
    "symbol": "950160",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "267250",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "307950",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "105560",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "298040",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "437730",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "051910",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "005490",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "035720",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "032830",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "034020",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "004170",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_503:google:news-rss"
+    }
+   ]
   },
   {
    "symbol": "271560",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_503:google:news-rss"
+    }
+   ]
   },
   {
    "symbol": "043260",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "055550",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "036930",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "096770",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "452190",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "003490",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "439090",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "009830",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_503:google:news-rss"
+    }
+   ]
   },
   {
    "symbol": "232140",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "327260",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "353200",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "403870",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "490470",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "KRW-BTC",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "KRW-ETH",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "KRW-WLD",
-   "report": "SKIPPED",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   },
   {
    "symbol": "069500",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "KRW-LINK",
-   "report": "WRITTEN",
-   "failedSources": []
+   "report": "NOT_SETTLED",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "The operation was aborted due to timeout"
+    }
+   ]
   }
  ],
- "failed": [],
- "market": {
-  "date": "2026-12-13",
-  "status": "NO_DATA"
- }
+ "failed": []
 }

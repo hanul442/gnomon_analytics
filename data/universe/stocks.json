@@ -3520,6 +3520,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "0227D0",
+  "name": "우리투자제1호스팩",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "023000",
   "name": "삼원강재",
   "market": "KOSPI"
@@ -4612,11 +4617,6 @@
  {
   "symbol": "038390",
   "name": "레드캡투어",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "038460",
-  "name": "바이오스마트",
   "market": "KOSDAQ"
  },
  {
@@ -9215,6 +9215,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "184230",
+  "name": "SGA솔루션즈",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "185490",
   "name": "아이진",
   "market": "KOSDAQ"
@@ -10905,11 +10910,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "289080",
-  "name": "SV인베스트먼트",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "289220",
   "name": "자이언트스텝",
   "market": "KOSDAQ"
@@ -11365,6 +11365,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "317330",
+  "name": "덕산테코피아",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "317400",
   "name": "자이에스앤디",
   "market": "KOSPI"
@@ -11543,11 +11548,6 @@
   "symbol": "330350",
   "name": "위더스제약",
   "market": "KOSDAQ"
- },
- {
-  "symbol": "330590",
-  "name": "롯데리츠",
-  "market": "KOSPI"
  },
  {
   "symbol": "330730",
