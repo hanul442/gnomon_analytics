@@ -305,3 +305,8 @@
 {"series":"DEXKOUS","date":"2026-12-02","value":1326.13,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
 {"series":"DEXKOUS","date":"2026-12-03","value":1319.51,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
 {"series":"DEXKOUS","date":"2026-12-04","value":1317.46,"source":"fred:csv","retrievedAt":"2026-12-08T21:31:09.765Z"}
+{"series":"DEXKOUS","date":"2026-12-07","value":1313.32,"source":"fred:csv","retrievedAt":"2026-12-15T06:57:27.880Z"}
+{"series":"DEXKOUS","date":"2026-12-08","value":1318.9,"source":"fred:csv","retrievedAt":"2026-12-15T06:57:27.880Z"}
+{"series":"DEXKOUS","date":"2026-12-09","value":1318.73,"source":"fred:csv","retrievedAt":"2026-12-15T06:57:27.880Z"}
+{"series":"DEXKOUS","date":"2026-12-10","value":1330.71,"source":"fred:csv","retrievedAt":"2026-12-15T06:57:27.880Z"}
+{"series":"DEXKOUS","date":"2026-12-11","value":1325.28,"source":"fred:csv","retrievedAt":"2026-12-15T06:57:27.880Z"}

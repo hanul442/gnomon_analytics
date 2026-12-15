@@ -4620,6 +4620,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "038460",
+  "name": "바이오스마트",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "038500",
   "name": "삼표시멘트",
   "market": "KOSDAQ"
@@ -5922,11 +5927,6 @@
  {
   "symbol": "062970",
   "name": "한국첨단소재",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "063080",
-  "name": "컴투스홀딩스",
   "market": "KOSDAQ"
  },
  {
