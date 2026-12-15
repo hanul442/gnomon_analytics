@@ -2885,6 +2885,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "014440",
+  "name": "영보화학",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "014470",
   "name": "부방",
   "market": "KOSDAQ"
@@ -5322,6 +5327,11 @@
  {
   "symbol": "051160",
   "name": "지어소프트",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "051360",
+  "name": "토비스",
   "market": "KOSDAQ"
  },
  {
@@ -13078,11 +13088,6 @@
   "symbol": "453340",
   "name": "현대그린푸드",
   "market": "KOSPI"
- },
- {
-  "symbol": "453450",
-  "name": "그리드위즈",
-  "market": "KOSDAQ"
  },
  {
   "symbol": "453860",

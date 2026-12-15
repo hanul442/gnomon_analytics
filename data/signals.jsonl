@@ -5445,3 +5445,6 @@
 {"date":"2026-12-15","preset":"rebound","symbol":"270870","market":"Q","close":3280,"method":"gnm-signal-v1"}
 {"date":"2026-12-15","preset":"large","symbol":"282330","market":"P","close":138400,"method":"gnm-signal-v1"}
 {"date":"2026-12-15","preset":"large","symbol":"195940","market":"Q","close":43150,"method":"gnm-signal-v1"}
+{"date":"2026-12-15","preset":"accum","symbol":"071320","market":"P","close":65700,"method":"gnm-signal-v1"}
+{"date":"2026-12-15","preset":"breakout","symbol":"492220","market":"Q","close":2050,"method":"gnm-signal-v1"}
+{"date":"2026-12-15","preset":"value","symbol":"463480","market":"Q","close":2795,"method":"gnm-signal-v1"}

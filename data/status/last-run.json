@@ -1,16 +1,16 @@
 {
- "at": "2026-12-15T09:30:37.846Z",
+ "at": "2026-12-15T10:00:16.751Z",
  "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2772
+   "count": 2773
   },
   {
    "source": "naver:m-stock:etf",
    "ok": true,
-   "count": 1200
+   "count": 1199
   },
   {
    "source": "naver:fchart:day:all",
@@ -20,7 +20,7 @@
   {
    "source": "naver:fchart:day:etf",
    "ok": true,
-   "count": 1200
+   "count": 1199
   },
   {
    "source": "upbit:candles:days:all",
@@ -51,7 +51,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 64
+   "count": 65
   },
   {
    "source": "rss:bbc-business",
@@ -66,7 +66,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1915
+   "count": 1916
   }
  ],
  "stocks": [
@@ -327,27 +327,27 @@
   },
   {
    "symbol": "105560",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "034020",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "MSFT.O",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "KRW-O",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "003350",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
@@ -355,6 +355,6 @@
  "market": {
   "date": "2026-12-15",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci3Hidta1namURBRs37bR\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci3L4BDkK3WmtbWofrNFv\"}"
  }
 }
