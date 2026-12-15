@@ -7530,11 +7530,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "095190",
-  "name": "신화프리텍",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "095270",
   "name": "웨이브일렉트로",
   "market": "KOSDAQ"
@@ -13088,6 +13083,11 @@
   "symbol": "453340",
   "name": "현대그린푸드",
   "market": "KOSPI"
+ },
+ {
+  "symbol": "453450",
+  "name": "그리드위즈",
+  "market": "KOSDAQ"
  },
  {
   "symbol": "453860",

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T10:00:16.751Z",
+ "at": "2026-12-15T11:41:31.445Z",
  "selected": null,
  "universe": [
   {
@@ -36,7 +36,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 48
+   "count": 42
   },
   {
    "source": "google:topic-business-ko",
@@ -51,12 +51,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 65
+   "count": 59
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 56
+   "count": 54
   },
   {
    "source": "naver:world:day:all",
@@ -355,6 +355,6 @@
  "market": {
   "date": "2026-12-15",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci3L4BDkK3WmtbWofrNFv\"}"
+  "error": "오늘 위원회 시도 4번을 다 써서 보류 · 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci3L4BDkK3WmtbWofrNFv\"}"
  }
 }
