@@ -1,0 +1,7 @@
+{"symbol":"003350","receiptNo":"20260522000345","date":"2026-05-22","reporter":"타이거자산운용투자일임","shares":1196871,"delta":101196,"ratio":5.28,"ratioDelta":0.44,"reason":"5% 이상 지분 보유 신규보고","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20260828000539","date":"2026-08-28","reporter":"에셋플러스자산운용","shares":1169709,"delta":143981,"ratio":5.16,"ratioDelta":0.63,"reason":"5% 이상 지분 보유 신규보고","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20260910000063","date":"2026-09-10","reporter":"타이거자산운용투자일임","shares":0,"delta":-1196871,"ratio":0,"ratioDelta":-5.28,"reason":"1% 이상 지분 보유 변동보고","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20261008000417","date":"2026-10-08","reporter":"에셋플러스자산운용","shares":1849365,"delta":679656,"ratio":8.16,"ratioDelta":3,"reason":"1%이상 변동보고","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20261008000535","date":"2026-10-08","reporter":"코리아 골든뷰티 신기술투자조합","shares":1091703,"delta":779783,"ratio":4.82,"ratioDelta":-2.06,"reason":"교환권 행사 및 교환주식 매도","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20261110000047","date":"2026-11-10","reporter":"에셋플러스자산운용","shares":2142030,"delta":292665,"ratio":9.45,"ratioDelta":1.29,"reason":"1%이상 변동보고","retrievedAt":"2026-12-15T09:30:37.846Z"}
+{"symbol":"003350","receiptNo":"20261210000245","date":"2026-12-10","reporter":"에셋플러스자산운용","shares":2308870,"delta":166840,"ratio":10.19,"ratioDelta":0.74,"reason":"1%이상 변동보고","retrievedAt":"2026-12-15T09:30:37.846Z"}

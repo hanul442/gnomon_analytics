@@ -2885,11 +2885,6 @@
   "market": "KOSPI"
  },
  {
-  "symbol": "014440",
-  "name": "영보화학",
-  "market": "KOSPI"
- },
- {
   "symbol": "014470",
   "name": "부방",
   "market": "KOSDAQ"
@@ -5330,11 +5325,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "051360",
-  "name": "토비스",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "051370",
   "name": "인터플렉스",
   "market": "KOSDAQ"
@@ -7522,6 +7512,11 @@
  {
   "symbol": "094970",
   "name": "제이엠티",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "095190",
+  "name": "신화프리텍",
   "market": "KOSDAQ"
  },
  {

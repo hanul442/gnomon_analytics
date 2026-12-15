@@ -6,3 +6,5 @@
 {"symbol":"KRW-O","date":"2026-10-25","close":540,"method":"gnm-paper-v1","recordedAt":"2026-10-25T13:51:59.929Z","follower":"analyst:fundamental","label":"실적·밸류에이션 분석가","position":0,"basis":"약세"}
 {"symbol":"KRW-O","date":"2026-10-25","close":540,"method":"gnm-paper-v1","recordedAt":"2026-10-25T13:51:59.929Z","follower":"analyst:event_catalyst","label":"이벤트·뉴스 분석가","position":0,"basis":"중립"}
 {"symbol":"KRW-O","date":"2026-10-25","close":540,"method":"gnm-paper-v1","recordedAt":"2026-10-25T13:51:59.929Z","follower":"analyst:sector_expert","label":"가상자산 전문위원","position":0,"basis":"약세"}
+{"symbol":"KRW-O","date":"2026-12-15","close":1557,"method":"gnm-paper-v1","recordedAt":"2026-12-15T09:30:37.846Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-O","date":"2026-12-15","close":1557,"method":"gnm-paper-v1","recordedAt":"2026-12-15T09:30:37.846Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"볼린저 반등"}

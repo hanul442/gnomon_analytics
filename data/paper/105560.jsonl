@@ -18,3 +18,5 @@
 {"symbol":"105560","date":"2026-11-17","close":156800,"method":"gnm-paper-v1","recordedAt":"2026-11-17T09:30:35.999Z","follower":"analyst:sector_expert","label":"은행 전문위원","position":0,"basis":"중립"}
 {"symbol":"105560","date":"2026-12-01","close":150100,"method":"gnm-paper-v1","recordedAt":"2026-12-01T09:30:49.070Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
 {"symbol":"105560","date":"2026-12-01","close":150100,"method":"gnm-paper-v1","recordedAt":"2026-12-01T09:30:49.070Z","follower":"champion","label":"전략 챔피언","position":1,"basis":"볼린저 반등"}
+{"symbol":"105560","date":"2026-12-15","close":134000,"method":"gnm-paper-v1","recordedAt":"2026-12-15T09:30:37.846Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"105560","date":"2026-12-15","close":134000,"method":"gnm-paper-v1","recordedAt":"2026-12-15T09:30:37.846Z","follower":"champion","label":"전략 챔피언","position":1,"basis":"볼린저 반등"}
