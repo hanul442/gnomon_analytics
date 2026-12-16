@@ -825,11 +825,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "002690",
-  "name": "동일제강",
-  "market": "KOSPI"
- },
- {
   "symbol": "002700",
   "name": "신일전자",
   "market": "KOSPI"
@@ -868,11 +863,6 @@
   "symbol": "00279K",
   "name": "아모레퍼시픽홀딩스3우C",
   "market": "KOSPI"
- },
- {
-  "symbol": "002800",
-  "name": "신신제약",
-  "market": "KOSDAQ"
  },
  {
   "symbol": "002810",
@@ -2145,6 +2135,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "0088M0",
+  "name": "메쥬",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "008930",
   "name": "한미사이언스",
   "market": "KOSPI"
@@ -2508,6 +2503,11 @@
   "symbol": "011080",
   "name": "형지I&C",
   "market": "KOSDAQ"
+ },
+ {
+  "symbol": "011090",
+  "name": "에넥스",
+  "market": "KOSPI"
  },
  {
   "symbol": "011090",
@@ -3453,6 +3453,11 @@
   "symbol": "021045",
   "name": "대호특수강우",
   "market": "KOSDAQ"
+ },
+ {
+  "symbol": "021050",
+  "name": "서원",
+  "market": "KOSPI"
  },
  {
   "symbol": "021050",
@@ -8885,11 +8890,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "149980",
-  "name": "하이로닉",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "150900",
   "name": "파수AI",
   "market": "KOSDAQ"
@@ -10058,11 +10058,6 @@
   "symbol": "229640",
   "name": "LS에코에너지",
   "market": "KOSPI"
- },
- {
-  "symbol": "230240",
-  "name": "에치에프알",
-  "market": "KOSDAQ"
  },
  {
   "symbol": "232140",
@@ -11245,6 +11240,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "307870",
+  "name": "비투엔",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "307930",
   "name": "컴퍼니케이",
   "market": "KOSDAQ"
@@ -12335,6 +12335,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "382480",
+  "name": "지아이텍",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "382800",
   "name": "지앤비에스 에코",
   "market": "KOSDAQ"
@@ -12820,11 +12825,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "430690",
-  "name": "한싹",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "431190",
   "name": "케이쓰리아이",
   "market": "KOSDAQ"
@@ -12887,6 +12887,11 @@
  {
   "symbol": "439270",
   "name": "크리에이츠",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "439580",
+  "name": "블루엠텍",
   "market": "KOSDAQ"
  },
  {
@@ -13430,8 +13435,8 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "475830",
-  "name": "오름테라퓨틱",
+  "symbol": "475960",
+  "name": "토모큐브",
   "market": "KOSDAQ"
  },
  {
