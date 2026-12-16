@@ -7642,3 +7642,4 @@
 {"date":"2026-12-09","preset":"large","symbol":"437730","horizon":5,"scoredOn":"2026-12-16","returnPct":19.79,"indexPct":1.28,"excessPct":18.51}
 {"date":"2026-12-09","preset":"hot","symbol":"170790","horizon":5,"scoredOn":"2026-12-16","returnPct":24.54,"indexPct":1.28,"excessPct":23.26}
 {"date":"2026-12-09","preset":"risky","symbol":"007570","horizon":5,"scoredOn":"2026-12-16","returnPct":-4.42,"indexPct":-4.01,"excessPct":-0.41}
+{"date":"2026-11-18","preset":"value","symbol":"149980","horizon":20,"scoredOn":"2026-12-16","returnPct":-4.6,"indexPct":10.22,"excessPct":-14.82}
