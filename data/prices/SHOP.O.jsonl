@@ -1000,3 +1000,4 @@
 {"symbol":"SHOP.O","date":"2026-12-15","open":166.16,"high":172.05,"low":165.7649,"close":168.52,"volume":15421519,"source":"naver:world:day","retrievedAt":"2026-12-16T09:30:42.928Z"}
 {"symbol":"SHOP.O","date":"2026-12-16","open":168,"high":169.63,"low":164.09,"close":165.59,"volume":7719859,"source":"naver:world:day","retrievedAt":"2026-12-16T19:36:20.556Z"}
 {"symbol":"SHOP.O","date":"2026-12-16","open":168,"high":169.63,"low":164.06,"close":168.26,"volume":24163125,"source":"naver:world:day","retrievedAt":"2026-12-16T21:00:36.225Z"}
+{"symbol":"SHOP.O","date":"2026-12-16","open":168,"high":169.63,"low":164.06,"close":168.26,"volume":26235124,"source":"naver:world:day","retrievedAt":"2026-12-16T22:20:35.457Z"}
