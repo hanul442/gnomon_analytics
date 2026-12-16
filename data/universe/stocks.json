@@ -1935,6 +1935,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "007370",
+  "name": "진양제약",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "007390",
   "name": "네이처셀",
   "market": "KOSDAQ"
@@ -8340,6 +8345,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "123010",
+  "name": "MSDI",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "123040",
   "name": "엠에스오토텍",
   "market": "KOSDAQ"
@@ -9267,11 +9277,6 @@
  {
   "symbol": "189300",
   "name": "인텔리안테크",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "189330",
-  "name": "씨이랩",
   "market": "KOSDAQ"
  },
  {
@@ -12240,6 +12245,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "377030",
+  "name": "비트맥스",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "377190",
   "name": "디앤디플랫폼리츠",
   "market": "KOSPI"
@@ -12812,11 +12822,6 @@
  {
   "symbol": "430690",
   "name": "한싹",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "431190",
-  "name": "케이쓰리아이",
   "market": "KOSDAQ"
  },
  {
@@ -13552,11 +13557,6 @@
  {
   "symbol": "482690",
   "name": "대신밸런스제19호스팩",
-  "market": "KOSDAQ"
- },
- {
-  "symbol": "483350",
-  "name": "딜리셔스",
   "market": "KOSDAQ"
  },
  {
