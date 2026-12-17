@@ -1510,6 +1510,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "005320",
+  "name": "온타이드",
+  "market": "KOSPI"
+ },
+ {
   "symbol": "005360",
   "name": "모나미",
   "market": "KOSPI"
@@ -2537,11 +2542,6 @@
  {
   "symbol": "011280",
   "name": "태림포장",
-  "market": "KOSPI"
- },
- {
-  "symbol": "011300",
-  "name": "우성머티리얼스",
   "market": "KOSPI"
  },
  {

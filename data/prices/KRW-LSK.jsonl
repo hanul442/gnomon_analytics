@@ -1085,3 +1085,4 @@
 {"symbol":"KRW-LSK","date":"2026-12-15","open":148,"high":199,"low":147,"close":163,"volume":51777170.86293483,"source":"upbit:candles:days","retrievedAt":"2026-12-17T09:30:50.163Z"}
 {"symbol":"KRW-LSK","date":"2026-12-16","open":161,"high":175,"low":155,"close":174,"volume":25490889.90185131,"source":"upbit:candles:days","retrievedAt":"2026-12-17T09:30:50.163Z"}
 {"symbol":"KRW-LSK","date":"2026-12-17","open":174,"high":175,"low":166,"close":167,"volume":4993785.96869344,"source":"upbit:candles:days","retrievedAt":"2026-12-17T09:30:50.163Z"}
+{"symbol":"KRW-LSK","date":"2026-12-17","open":174,"high":179,"low":166,"close":177,"volume":9458015.85575476,"source":"upbit:candles:days","retrievedAt":"2026-12-17T15:59:30.560Z"}
