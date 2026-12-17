@@ -999,3 +999,4 @@
 {"symbol":"TSM","date":"2026-12-15","open":321.39,"high":325.76,"low":317.3,"close":317.41,"volume":11486101,"source":"naver:world:day","retrievedAt":"2026-12-17T09:30:50.163Z"}
 {"symbol":"TSM","date":"2026-12-16","open":328.2,"high":335.94,"low":326.09,"close":333.4,"volume":13581724,"source":"naver:world:day","retrievedAt":"2026-12-17T09:30:50.163Z"}
 {"symbol":"TSM","date":"2026-12-17","open":344.125,"high":352.47,"low":343.7,"close":352.275,"volume":5681325,"source":"naver:world:day","retrievedAt":"2026-12-17T15:59:30.560Z"}
+{"symbol":"TSM","date":"2026-12-17","open":344.125,"high":355.29,"low":343.7,"close":354.87,"volume":8453678,"source":"naver:world:day","retrievedAt":"2026-12-17T17:54:13.179Z"}
