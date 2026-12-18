@@ -19,3 +19,14 @@
 {"symbol":"003490","receiptNo":"20261110000059","date":"2026-11-10","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":37168499,"delta":37168499,"ratio":10.06,"retrievedAt":"2026-11-10T09:30:39.781Z"}
 {"symbol":"003490","receiptNo":"20261113000955","date":"2026-11-13","reporter":"이진호","position":"전무","isExec":true,"isMajor":false,"shares":0,"delta":-500,"ratio":0,"retrievedAt":"2026-11-13T09:30:36.791Z"}
 {"symbol":"003490","receiptNo":"20261123000277","date":"2026-11-23","reporter":"이석우","position":"상무","isExec":true,"isMajor":false,"shares":6814,"delta":6114,"ratio":0,"retrievedAt":"2026-11-23T09:30:40.482Z"}
+{"symbol":"003490","receiptNo":"20261218000053","date":"2026-12-18","reporter":"유종석","position":"부사장","isExec":true,"isMajor":false,"shares":0,"delta":-2274,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000056","date":"2026-12-18","reporter":"최정호","position":"부사장","isExec":true,"isMajor":false,"shares":0,"delta":-10036,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000057","date":"2026-12-18","reporter":"김태준","position":"전무","isExec":true,"isMajor":false,"shares":0,"delta":-4433,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000060","date":"2026-12-18","reporter":"고광호","position":"전무","isExec":true,"isMajor":false,"shares":0,"delta":-15173,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000063","date":"2026-12-18","reporter":"유영수","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-3254,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000083","date":"2026-12-18","reporter":"은희건","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-3057,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000066","date":"2026-12-18","reporter":"김우희","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-1223,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000072","date":"2026-12-18","reporter":"임지영","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-1217,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000080","date":"2026-12-18","reporter":"정경철","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-100,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000076","date":"2026-12-18","reporter":"이석우","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-6814,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261218000064","date":"2026-12-18","reporter":"정현보","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-1000,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}

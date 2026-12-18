@@ -1,11 +1,11 @@
 {
- "at": "2026-12-17T19:18:17.603Z",
- "selected": null,
+ "at": "2026-12-18T09:31:03.142Z",
+ "selected": "2026-12-18",
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2773
+   "count": 2774
   },
   {
    "source": "naver:m-stock:etf",
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2622
+   "count": 2626
   },
   {
    "source": "naver:fchart:day:etf",
@@ -25,8 +25,7 @@
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 306,
-   "error": "1 failed "
+   "count": 307
   },
   {
    "source": "naver:marketIndex:CLcv1",
@@ -48,7 +47,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 34
+   "count": 40
   },
   {
    "source": "google:topic-business-ko",
@@ -63,12 +62,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 67
+   "count": 58
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 50
+   "count": 49
   },
   {
    "source": "naver:world:day:all",
@@ -78,12 +77,17 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1647
+   "count": 2032
   }
  ],
  "stocks": [
   {
    "symbol": "000660",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "005930",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -98,42 +102,7 @@
    "failedSources": []
   },
   {
-   "symbol": "207940",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "180640",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "064400",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "042700",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "034730",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "018260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "196170",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "079550",
+   "symbol": "009150",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -143,62 +112,7 @@
    "failedSources": []
   },
   {
-   "symbol": "009150",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "010120",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "010130",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "277810",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "267260",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "347700",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "053800",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "042660",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "066570",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "950160",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "267250",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "307950",
+   "symbol": "329180",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -208,52 +122,132 @@
    "failedSources": []
   },
   {
+   "symbol": "034730",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028050",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "207940",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "316140",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "009540",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "003490",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "196170",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "000150",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
    "symbol": "298040",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "437730",
+   "symbol": "086790",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "051910",
+   "symbol": "278470",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "005490",
+   "symbol": "066570",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "035720",
+   "symbol": "053800",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "032830",
+   "symbol": "035420",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "034020",
+   "symbol": "012450",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "004170",
+   "symbol": "064400",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "271560",
+   "symbol": "010140",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "043260",
+   "symbol": "042700",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "0091L0",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "267260",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "277810",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "018260",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "010120",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "226950",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "039490",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "079550",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -263,22 +257,22 @@
    "failedSources": []
   },
   {
-   "symbol": "036930",
+   "symbol": "068270",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
-   "symbol": "096770",
+   "symbol": "003670",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "034020",
    "report": "SKIPPED",
    "failedSources": []
   },
   {
    "symbol": "452190",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "003490",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -289,6 +283,11 @@
   },
   {
    "symbol": "009830",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "043260",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -338,35 +337,35 @@
    "failedSources": []
   },
   {
-   "symbol": "005930",
-   "report": "EXISTS",
+   "symbol": "028260",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "086790",
-   "report": "EXISTS",
+   "symbol": "006400",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "TSM",
-   "report": "EXISTS",
+   "symbol": "ARM.O",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "KRW-LSK",
-   "report": "EXISTS",
+   "symbol": "0167A0",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "352480",
-   "report": "EXISTS",
+   "symbol": "347700",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "status": "FAILED",
-  "error": "오늘 위원회 시도 4번을 다 써서 보류 · 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci7b4uj81AdvaU1jzrvxK\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci8yKNaMzb4hRrP3bJYVG\"}"
  }
 }

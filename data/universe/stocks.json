@@ -455,6 +455,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "0012G0",
+  "name": "다비오",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "001340",
   "name": "PKC",
   "market": "KOSPI"
