@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T19:15:20.535Z",
+ "at": "2026-12-19T09:31:04.389Z",
  "selected": null,
  "universe": [
   {
@@ -62,7 +62,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 68
+   "count": 69
   },
   {
    "source": "rss:bbc-business",
@@ -163,6 +163,11 @@
   },
   {
    "symbol": "298040",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "028260",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -272,6 +277,11 @@
    "failedSources": []
   },
   {
+   "symbol": "006400",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
    "symbol": "452190",
    "report": "SKIPPED",
    "failedSources": []
@@ -337,35 +347,14 @@
    "failedSources": []
   },
   {
-   "symbol": "028260",
-   "report": "EXISTS",
-   "failedSources": []
-  },
-  {
-   "symbol": "006400",
-   "report": "EXISTS",
-   "failedSources": []
-  },
-  {
-   "symbol": "ARM.O",
-   "report": "EXISTS",
-   "failedSources": []
-  },
-  {
-   "symbol": "0167A0",
-   "report": "EXISTS",
-   "failedSources": []
-  },
-  {
-   "symbol": "347700",
-   "report": "EXISTS",
+   "symbol": "KRW-XRP",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-18",
-  "status": "FAILED",
-  "error": "오늘 위원회 시도 4번을 다 써서 보류 · 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Ci9UWnJ4SuMBfb1oFZYdn\"}"
+  "date": "2026-12-19",
+  "status": "NO_DATA"
  }
 }

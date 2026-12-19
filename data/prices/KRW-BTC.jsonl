@@ -1474,3 +1474,5 @@
 {"symbol":"KRW-BTC","date":"2026-12-18","open":60785000,"high":61909000,"low":59809000,"close":61438000,"volume":1553.40978563,"source":"upbit:candles:days","retrievedAt":"2026-12-18T15:55:12.908Z"}
 {"symbol":"KRW-BTC","date":"2026-12-18","open":60785000,"high":62281000,"low":59809000,"close":61991000,"volume":1717.87566472,"source":"upbit:candles:days","retrievedAt":"2026-12-18T17:46:23.224Z"}
 {"symbol":"KRW-BTC","date":"2026-12-18","open":60785000,"high":62300000,"low":59809000,"close":61981000,"volume":1773.3353845,"source":"upbit:candles:days","retrievedAt":"2026-12-18T19:15:20.535Z"}
+{"symbol":"KRW-BTC","date":"2026-12-18","open":60785000,"high":62500000,"low":59809000,"close":61971000,"volume":2050.71058379,"source":"upbit:candles:days","retrievedAt":"2026-12-19T09:31:04.389Z"}
+{"symbol":"KRW-BTC","date":"2026-12-19","open":61968000,"high":64309000,"low":61923000,"close":63784000,"volume":1050.73539313,"source":"upbit:candles:days","retrievedAt":"2026-12-19T09:31:04.389Z"}

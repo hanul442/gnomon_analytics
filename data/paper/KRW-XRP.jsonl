@@ -1,2 +1,4 @@
 {"symbol":"KRW-XRP","date":"2026-10-27","close":1764,"method":"gnm-paper-v1","recordedAt":"2026-10-27T15:30:41.603Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
 {"symbol":"KRW-XRP","date":"2026-10-27","close":1764,"method":"gnm-paper-v1","recordedAt":"2026-10-27T15:30:41.603Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"MACD 교차"}
+{"symbol":"KRW-XRP","date":"2026-12-19","close":1078,"method":"gnm-paper-v1","recordedAt":"2026-12-19T09:31:04.389Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-XRP","date":"2026-12-19","close":1078,"method":"gnm-paper-v1","recordedAt":"2026-12-19T09:31:04.389Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"60일 모멘텀"}
