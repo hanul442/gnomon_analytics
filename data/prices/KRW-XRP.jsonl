@@ -1054,3 +1054,4 @@
 {"symbol":"KRW-XRP","date":"2026-12-17","open":1008,"high":1070,"low":1000,"close":1033,"volume":82125767.80473922,"source":"upbit:candles:days","retrievedAt":"2026-12-19T09:31:04.389Z"}
 {"symbol":"KRW-XRP","date":"2026-12-18","open":1033,"high":1056,"low":1021,"close":1045,"volume":64789755.6815751,"source":"upbit:candles:days","retrievedAt":"2026-12-19T09:31:04.389Z"}
 {"symbol":"KRW-XRP","date":"2026-12-19","open":1045,"high":1087,"low":1044,"close":1078,"volume":41939334.39032145,"source":"upbit:candles:days","retrievedAt":"2026-12-19T09:31:04.389Z"}
+{"symbol":"KRW-XRP","date":"2026-12-19","open":1045,"high":1087,"low":1044,"close":1080,"volume":52781181.10057552,"source":"upbit:candles:days","retrievedAt":"2026-12-19T15:08:19.792Z"}
