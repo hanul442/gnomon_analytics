@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T15:24:43.824Z",
+ "at": "2026-12-20T17:15:25.184Z",
  "selected": null,
  "universe": [
   {
@@ -46,15 +46,13 @@
   },
   {
    "source": "google:topic-world-ko",
-   "ok": false,
-   "count": 0,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "count": 35
   },
   {
    "source": "google:topic-business-ko",
-   "ok": false,
-   "count": 0,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "count": 70
   },
   {
    "source": "rss:yna-world",
@@ -63,9 +61,8 @@
   },
   {
    "source": "google:topic-business-en",
-   "ok": false,
-   "count": 0,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "count": 70
   },
   {
    "source": "rss:bbc-business",
@@ -332,52 +329,27 @@
   {
    "symbol": "KRW-BTC",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "KRW-ETH",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "KRW-WLD",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "069500",
    "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   },
   {
    "symbol": "KRW-TRUMP",
    "report": "EXISTS",
-   "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "The operation was aborted due to timeout"
-    }
-   ]
+   "failedSources": []
   }
  ],
  "failed": [],
