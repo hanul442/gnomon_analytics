@@ -6805,11 +6805,6 @@
   "market": "KOSDAQ"
  },
  {
-  "symbol": "080420",
-  "name": "모다이노칩",
-  "market": "KOSDAQ"
- },
- {
   "symbol": "080470",
   "name": "성창오토텍",
   "market": "KOSDAQ"
@@ -7061,7 +7056,7 @@
  },
  {
   "symbol": "086450",
-  "name": "동국제약",
+  "name": "DK센텔리안",
   "market": "KOSDAQ"
  },
  {
@@ -13522,6 +13517,11 @@
  {
   "symbol": "479960",
   "name": "위너스일렉",
+  "market": "KOSDAQ"
+ },
+ {
+  "symbol": "480200",
+  "name": "인터엑스",
   "market": "KOSDAQ"
  },
  {

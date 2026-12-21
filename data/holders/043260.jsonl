@@ -34,3 +34,4 @@
 {"symbol":"043260","receiptNo":"20261118000248","date":"2026-11-18","reporter":"서룡전자","shares":63896919,"delta":1732699,"ratio":66.43,"ratioDelta":1.8,"reason":"특수관계인의 장내매수, 특수관계인과의 장외거래, 추가근질권 설정","retrievedAt":"2026-11-18T09:30:40.978Z"}
 {"symbol":"043260","receiptNo":"20261118000281","date":"2026-11-18","reporter":"서룡전자","shares":64176700,"delta":279781,"ratio":65.35,"ratioDelta":-1.08,"reason":"특별관계자의 지분계약 변경, 매도청구권 지정에 따른 보유주식등의 증가","retrievedAt":"2026-11-18T09:30:40.978Z"}
 {"symbol":"043260","receiptNo":"20261214000421","date":"2026-12-14","reporter":"서룡전자","shares":66028483,"delta":1851783,"ratio":66.74,"ratioDelta":1.39,"reason":"특별관계자의 지분계약 변경, 특별관계자 구성 변동, \n특별관계자의 장내 매수, 신주인수권 행사","retrievedAt":"2026-12-14T09:31:23.894Z"}
+{"symbol":"043260","receiptNo":"20261221000221","date":"2026-12-21","reporter":"서룡전자","shares":66028483,"delta":0,"ratio":66.74,"ratioDelta":0,"reason":"특별관계자의 지분계약 변경","retrievedAt":"2026-12-21T09:30:54.559Z"}
