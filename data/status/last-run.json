@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T19:15:12.301Z",
+ "at": "2026-12-22T20:32:12.233Z",
  "selected": null,
  "universe": [
   {
@@ -62,7 +62,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 62
+   "count": 60
   },
   {
    "source": "rss:bbc-business",
