@@ -998,3 +998,4 @@
 {"symbol":"MU.O","date":"2026-12-17","open":816.645,"high":877,"low":811.67,"close":859.81,"volume":52548264,"source":"naver:world:day","retrievedAt":"2026-12-22T09:30:56.916Z"}
 {"symbol":"MU.O","date":"2026-12-18","open":797.88,"high":812.74,"low":764.38,"close":806.37,"volume":70194601,"source":"naver:world:day","retrievedAt":"2026-12-22T09:30:56.916Z"}
 {"symbol":"MU.O","date":"2026-12-21","open":803.49,"high":807.77,"low":781.66,"close":800,"volume":30003309,"source":"naver:world:day","retrievedAt":"2026-12-22T09:30:56.916Z"}
+{"symbol":"MU.O","date":"2026-12-22","open":759.11,"high":776.6795,"low":747.85,"close":769.29,"volume":15891125,"source":"naver:world:day","retrievedAt":"2026-12-22T17:06:51.763Z"}

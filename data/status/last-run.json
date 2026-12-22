@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T09:30:56.916Z",
+ "at": "2026-12-22T17:06:51.763Z",
  "selected": null,
  "universe": [
   {
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2625
+   "count": 2624
   },
   {
    "source": "naver:fchart:day:etf",
@@ -62,7 +62,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 49
+   "count": 58
   },
   {
    "source": "rss:bbc-business",
@@ -77,12 +77,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 719
-  },
-  {
-   "source": "naver:themes",
-   "ok": true,
-   "count": 263
+   "count": 725
   }
  ],
  "stocks": [
@@ -343,27 +338,27 @@
   },
   {
    "symbol": "329180",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "068270",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "MU.O",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "KRW-PROS",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "194370",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
@@ -371,6 +366,6 @@
  "market": {
   "date": "2026-12-22",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiGYf1dhoB9yY6S9MFQPc\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiH9Lqx7YTgaWpk5hhR6S\"}"
  }
 }
