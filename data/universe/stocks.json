@@ -3055,6 +3055,11 @@
   "market": "KOSDAQ"
  },
  {
+  "symbol": "0159M0",
+  "name": "엠디에스코리아",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "016090",
   "name": "대현",
   "market": "KOSPI"

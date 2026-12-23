@@ -461,3 +461,6 @@
 {"series":"DFF","date":"2026-12-16","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"series":"DFF","date":"2026-12-17","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-20T15:24:43.824Z"}
 {"series":"DFF","date":"2026-12-18","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-21T22:13:39.852Z"}
+{"series":"DFF","date":"2026-12-19","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-23T09:30:54.095Z"}
+{"series":"DFF","date":"2026-12-20","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-23T09:30:54.095Z"}
+{"series":"DFF","date":"2026-12-21","value":4.14,"source":"fred:csv","retrievedAt":"2026-12-23T09:30:54.095Z"}

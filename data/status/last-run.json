@@ -1,11 +1,11 @@
 {
- "at": "2026-12-22T20:32:12.233Z",
+ "at": "2026-12-23T09:30:54.095Z",
  "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
    "ok": true,
-   "count": 2775
+   "count": 2776
   },
   {
    "source": "naver:m-stock:etf",
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2624
+   "count": 2625
   },
   {
    "source": "naver:fchart:day:etf",
@@ -25,7 +25,8 @@
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 307
+   "count": 307,
+   "error": "1 failed "
   },
   {
    "source": "naver:marketIndex:CLcv1",
@@ -47,7 +48,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 30
+   "count": 32
   },
   {
    "source": "google:topic-business-ko",
@@ -62,7 +63,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 60
+   "count": 70
   },
   {
    "source": "rss:bbc-business",
@@ -77,22 +78,12 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 725
+   "count": 1083
   }
  ],
  "stocks": [
   {
-   "symbol": "000660",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
    "symbol": "005930",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "402340",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -108,6 +99,11 @@
   },
   {
    "symbol": "012330",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
+   "symbol": "329180",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -257,6 +253,11 @@
    "failedSources": []
   },
   {
+   "symbol": "068270",
+   "report": "SKIPPED",
+   "failedSources": []
+  },
+  {
    "symbol": "003670",
    "report": "SKIPPED",
    "failedSources": []
@@ -337,35 +338,35 @@
    "failedSources": []
   },
   {
-   "symbol": "329180",
-   "report": "EXISTS",
+   "symbol": "000660",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "068270",
-   "report": "EXISTS",
+   "symbol": "402340",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "MU.O",
-   "report": "EXISTS",
+   "symbol": "XOM",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "KRW-PROS",
-   "report": "EXISTS",
+   "symbol": "0219E0",
+   "report": "WRITTEN",
    "failedSources": []
   },
   {
-   "symbol": "194370",
-   "report": "EXISTS",
+   "symbol": "027410",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "status": "FAILED",
-  "error": "오늘 위원회 시도 4번을 다 써서 보류 · 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiH9Lqx7YTgaWpk5hhR6S\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiJSRdoVWF3h4zBiyZEbo\"}"
  }
 }
