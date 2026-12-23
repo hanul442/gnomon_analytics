@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T09:30:54.095Z",
+ "at": "2026-12-23T16:49:41.261Z",
  "selected": null,
  "universe": [
   {
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2625
+   "count": 2624
   },
   {
    "source": "naver:fchart:day:etf",
@@ -78,7 +78,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1083
+   "count": 750
   }
  ],
  "stocks": [
@@ -339,34 +339,39 @@
   },
   {
    "symbol": "000660",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "402340",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "XOM",
-   "report": "WRITTEN",
-   "failedSources": []
-  },
-  {
-   "symbol": "0219E0",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   },
   {
    "symbol": "027410",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
+  },
+  {
+   "symbol": "0219E0",
+   "report": "EXISTS",
+   "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_429:google:news-rss"
+    }
+   ]
   }
  ],
  "failed": [],
  "market": {
   "date": "2026-12-23",
   "status": "FAILED",
-  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiJSRdoVWF3h4zBiyZEbo\"}"
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiK1uakZM6Qyou4RYqb86\"}"
  }
 }
