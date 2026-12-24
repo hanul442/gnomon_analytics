@@ -3050,6 +3050,11 @@
   "market": "KOSPI"
  },
  {
+  "symbol": "0158J0",
+  "name": "제논",
+  "market": "KOSDAQ"
+ },
+ {
   "symbol": "0158S0",
   "name": "엘리스",
   "market": "KOSDAQ"
@@ -8156,7 +8161,7 @@
  },
  {
   "symbol": "114630",
-  "name": "폴라리스우노",
+  "name": "우노머티리얼즈",
   "market": "KOSDAQ"
  },
  {
@@ -11751,7 +11756,7 @@
  },
  {
   "symbol": "342870",
-  "name": "오아",
+  "name": "오아투엑스",
   "market": "KOSDAQ"
  },
  {

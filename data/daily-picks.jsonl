@@ -272,3 +272,8 @@
 {"date":"2026-12-23","symbol":"027410","name":"BGF","kind":"stock","market":"KOSPI","tier":"deep","reason":"스크리너 '52주 고점 돌파 시도' 신호 후보"}
 {"date":"2026-12-23","symbol":"0219E0","name":"KODEX 200커버드콜액티브","kind":"etf","market":"KOSPI","tier":"deep","reason":"거래대금 상위 ETF 후보에서 선정"}
 {"date":"2026-12-23","symbol":"XOM","name":"엑슨모빌 홀딩스","kind":"stock","market":"NYSE","tier":"deep","reason":"미국 거래대금 상위 후보에서 선정","us":{"ticker":"XOM","english":"Exxonmobil Holdings Corp"}}
+{"date":"2026-12-24","symbol":"373220","name":"LG에너지솔루션","kind":"stock","market":"KOSPI","tier":"deep","reason":"시가총액 상위 20종목 순서 (가장 오래된 판단부터)"}
+{"date":"2026-12-24","symbol":"018260","name":"삼성에스디에스","kind":"stock","market":"KOSPI","tier":"deep","reason":"시가총액 상위 20종목 순서 (가장 오래된 판단부터)"}
+{"date":"2026-12-24","symbol":"001800","name":"오리온홀딩스","kind":"stock","market":"KOSPI","tier":"deep","reason":"스크리너 '기술 점수 상위' 신호 후보"}
+{"date":"2026-12-24","symbol":"LITE.O","name":"루멘텀 홀딩스","kind":"stock","market":"NASDAQ","tier":"deep","reason":"미국 거래대금 상위 후보에서 선정","us":{"ticker":"LITE","english":"Lumentum Holdings Inc."}}
+{"date":"2026-12-24","symbol":"KRW-DIA","name":"디아","kind":"coin","market":"UPBIT","tier":"deep","reason":"24시간 거래대금 상위 코인 후보에서 선정"}

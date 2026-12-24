@@ -30,3 +30,10 @@
 {"symbol":"003490","receiptNo":"20261218000080","date":"2026-12-18","reporter":"정경철","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-100,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"003490","receiptNo":"20261218000076","date":"2026-12-18","reporter":"이석우","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-6814,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"003490","receiptNo":"20261218000064","date":"2026-12-18","reporter":"정현보","position":"상무","isExec":true,"isMajor":false,"shares":0,"delta":-1000,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003490","receiptNo":"20261224000287","date":"2026-12-24","reporter":"서영주","position":"상무","isExec":true,"isMajor":false,"shares":4423,"delta":4423,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000279","date":"2026-12-24","reporter":"김숙교","position":"상무","isExec":true,"isMajor":false,"shares":2507,"delta":2507,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000274","date":"2026-12-24","reporter":"박준하","position":"상무","isExec":true,"isMajor":false,"shares":1000,"delta":1000,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000272","date":"2026-12-24","reporter":"강두석","position":"부사장","isExec":true,"isMajor":false,"shares":268,"delta":268,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000266","date":"2026-12-24","reporter":"조성배","position":"부사장","isExec":true,"isMajor":false,"shares":5094,"delta":5094,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000289","date":"2026-12-24","reporter":"장현경","position":"상무","isExec":true,"isMajor":false,"shares":735,"delta":735,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
+{"symbol":"003490","receiptNo":"20261224000295","date":"2026-12-24","reporter":"차재영","position":"상무","isExec":true,"isMajor":false,"shares":3200,"delta":3200,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}

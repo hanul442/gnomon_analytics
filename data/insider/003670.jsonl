@@ -29,3 +29,4 @@
 {"symbol":"003670","receiptNo":"20261201000317","date":"2026-12-01","reporter":"엄기천","position":"사장","isExec":true,"isMajor":false,"shares":1457,"delta":66,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"003670","receiptNo":"20261203000347","date":"2026-12-03","reporter":"김무철","position":"실장","isExec":true,"isMajor":false,"shares":3563,"delta":62,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"003670","receiptNo":"20261218000395","date":"2026-12-18","reporter":"정한석","position":"실장","isExec":true,"isMajor":false,"shares":522,"delta":522,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"003670","receiptNo":"20261224000107","date":"2026-12-24","reporter":"박정엽","position":"실장","isExec":true,"isMajor":false,"shares":2365,"delta":55,"ratio":0,"retrievedAt":"2026-12-24T09:30:50.885Z"}
