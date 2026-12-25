@@ -9074,3 +9074,9 @@
 {"date":"2026-12-17","preset":"rebound","symbol":"317870","horizon":5,"scoredOn":"2026-12-24","returnPct":-3.42,"indexPct":-0.84,"excessPct":-2.58}
 {"date":"2026-12-17","preset":"rebound","symbol":"030530","horizon":5,"scoredOn":"2026-12-24","returnPct":-8.72,"indexPct":-0.84,"excessPct":-7.89}
 {"date":"2026-12-17","preset":"large","symbol":"161890","horizon":5,"scoredOn":"2026-12-24","returnPct":-6.7,"indexPct":1.8,"excessPct":-8.5}
+{"date":"2026-10-30","preset":"large","symbol":"000810","horizon":20,"scoredOn":"2026-12-24","returnPct":-8.7,"indexPct":-8.45,"excessPct":-0.25}
+{"date":"2026-11-04","preset":"top","symbol":"000810","horizon":20,"scoredOn":"2026-12-24","returnPct":-9.8,"indexPct":-7.7,"excessPct":-2.11}
+{"date":"2026-11-04","preset":"large","symbol":"000810","horizon":20,"scoredOn":"2026-12-24","returnPct":-9.8,"indexPct":-7.7,"excessPct":-2.11}
+{"date":"2026-12-14","preset":"accum","symbol":"032830","horizon":5,"scoredOn":"2026-12-24","returnPct":7.34,"indexPct":2.24,"excessPct":5.09}
+{"date":"2026-12-15","preset":"accum","symbol":"032830","horizon":5,"scoredOn":"2026-12-24","returnPct":13.93,"indexPct":4.72,"excessPct":9.22}
+{"date":"2026-12-16","preset":"accum","symbol":"032830","horizon":5,"scoredOn":"2026-12-24","returnPct":13.24,"indexPct":4.1,"excessPct":9.14}

@@ -1019,3 +1019,12 @@
 {"symbol":"307950","date":"2026-12-17","open":415000,"high":423000,"low":401000,"close":412000,"volume":66294,"source":"naver:fchart:day","retrievedAt":"2026-12-17T09:30:50.163Z"}
 {"symbol":"307950","date":"2026-12-09","open":407000,"high":445000,"low":398000,"close":417000,"volume":198451,"source":"naver:fchart:day","retrievedAt":"2026-12-17T15:59:30.560Z"}
 {"symbol":"307950","date":"2026-12-17","open":415000,"high":423000,"low":401000,"close":412000,"volume":68936,"source":"naver:fchart:day","retrievedAt":"2026-12-17T15:59:30.560Z"}
+{"symbol":"307950","date":"2026-12-10","open":423500,"high":436500,"low":417500,"close":431000,"volume":136836,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-11","open":415000,"high":438000,"low":411000,"close":434000,"volume":125561,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-14","open":460000,"high":470500,"low":425500,"close":427500,"volume":123034,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-15","open":434000,"high":435000,"low":412500,"close":435000,"volume":62912,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-18","open":432000,"high":434500,"low":411000,"close":416500,"volume":96029,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-21","open":431000,"high":495000,"low":425500,"close":473500,"volume":337802,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-22","open":473500,"high":478500,"low":460000,"close":466000,"volume":90671,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-23","open":470500,"high":483000,"low":446000,"close":458000,"volume":109587,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"307950","date":"2026-12-24","open":464500,"high":509000,"low":458000,"close":500000,"volume":233779,"source":"naver:fchart:day","retrievedAt":"2026-12-25T09:30:58.932Z"}

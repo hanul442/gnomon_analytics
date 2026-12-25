@@ -32,3 +32,5 @@
 {"symbol":"247540","receiptNo":"20261126000793","date":"2026-11-26","reporter":"에코프로","shares":48798614,"delta":200,"ratio":45.3,"ratioDelta":0,"reason":"특별관계자 추가,특별관계자 장내매수, 주식담보 추가","retrievedAt":"2026-11-27T09:30:47.585Z"}
 {"symbol":"247540","receiptNo":"20261126000825","date":"2026-11-26","reporter":"에코프로","shares":48798814,"delta":200,"ratio":45.3,"ratioDelta":0,"reason":"특별관계자 추가,특별관계자 장내매수,주식담보 추가","retrievedAt":"2026-11-27T09:30:47.585Z"}
 {"symbol":"247540","receiptNo":"20261126000837","date":"2026-11-26","reporter":"에코프로","shares":48799314,"delta":500,"ratio":45.3,"ratioDelta":0,"reason":"특별관계자 장내매수,특관자 교환사채 교환청구","retrievedAt":"2026-11-27T09:30:47.585Z"}
+{"symbol":"247540","receiptNo":"20261209000204","date":"2026-12-09","reporter":"에코프로","shares":48799314,"delta":0,"ratio":45.3,"ratioDelta":0,"reason":"만기연장, 이자율변경","retrievedAt":"2026-12-25T09:30:58.932Z"}
+{"symbol":"247540","receiptNo":"20261223000384","date":"2026-12-23","reporter":"에코프로","shares":48799314,"delta":0,"ratio":45.3,"ratioDelta":0,"reason":"만기연장, 신규담보, 담보주식수 변경","retrievedAt":"2026-12-25T09:30:58.932Z"}
