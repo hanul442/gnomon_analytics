@@ -1,6 +1,6 @@
 {
- "at": "2026-12-25T09:30:58.932Z",
- "selected": "2026-12-25",
+ "at": "2026-12-25T16:46:30.958Z",
+ "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
@@ -47,7 +47,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 28
+   "count": 26
   },
   {
    "source": "google:topic-business-ko",
@@ -77,7 +77,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 753
+   "count": 395
   }
  ],
  "stocks": [
@@ -353,7 +353,7 @@
   },
   {
    "symbol": "KRW-SUPER",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
