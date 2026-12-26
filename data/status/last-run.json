@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T09:30:46.476Z",
+ "at": "2026-12-26T15:50:09.472Z",
  "selected": null,
  "universe": [
   {
@@ -47,7 +47,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 27
+   "count": 32
   },
   {
    "source": "google:topic-business-ko",
@@ -77,7 +77,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 395
+   "count": 0
   }
  ],
  "stocks": [
@@ -353,7 +353,7 @@
   },
   {
    "symbol": "KRW-META2",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
