@@ -6163,3 +6163,4 @@
 {"date":"2026-12-24","preset":"large","symbol":"009970","market":"P","close":186500,"method":"gnm-signal-v1"}
 {"date":"2026-12-24","preset":"risky","symbol":"003520","market":"P","close":662,"method":"gnm-signal-v1"}
 {"date":"2026-12-24","preset":"risky","symbol":"000490","market":"P","close":3790,"method":"gnm-signal-v1"}
+{"date":"2026-12-24","preset":"risky","symbol":"002700","market":"P","close":1005,"method":"gnm-signal-v1"}
