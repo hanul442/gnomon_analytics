@@ -189,6 +189,66 @@ const curveBase = chain(baseline);
 const pickWindows = starts.map((s) => ({ d: cal[s], ...contest(pick, s) }));
 const tradeStats = (tr) => { const by = {}; for (const x of tr) (by[x.why] ??= []).push(x.ret); return { n: tr.length, win: tr.filter((x) => x.ret > 0).length / (tr.length || 1), mean: mean(tr.map((x) => x.ret)), byExit: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, { n: v.length, mean: mean(v) }])) }; };
 
+
+// ---------- diagnostics: signal-level forward returns (no stops, no sizing), open t+1 -> close t+5, vs universe average
+const diag = {};
+{
+  const acc = {};
+  const push = (k, x) => (acc[k] ??= []).push(x);
+  for (let t = 262; t + 5 < T; t++) {
+    const live = [];
+    for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t])) live.push(si); }
+    live.sort((a, b) => stocks[b].tv20[t] - stocks[a].tv20[t]);
+    const uni = live.slice(0, UNIVERSE);
+    const fr = (s) => { const o = s.O[t + 1], c = s.C[t + 5]; return (o > 0 && c > 0) ? c / o - 1 : NaN; };
+    const rs = uni.map((si) => fr(stocks[si])).filter((x) => !Number.isNaN(x));
+    if (rs.length < 50) continue;
+    const avg = mean(rs);
+    const per = cal[t] < SPLIT ? 'train' : 'test';
+    for (const si of uni) {
+      const s = stocks[si]; const r = fr(s); if (Number.isNaN(r)) continue;
+      const r10 = s.C[t] / s.C[t - 10] - 1, r5 = s.C[t] / s.C[t - 5] - 1;
+      if (r10 <= -0.15) push(`${per}|10일 -15%`, r - avg);
+      if (r5 <= -0.08) push(`${per}|5일 -8%`, r - avg);
+      if (r10 <= -0.15 && s.vr[t] >= 3) push(`${per}|10일 -15% + 거래량 3배`, r - avg);
+    }
+  }
+  for (const [k, v] of Object.entries(acc)) diag[k] = { n: v.length, meanEx: mean(v), medianEx: q(v, 0.5), beat: v.filter((x) => x > 0).length / v.length };
+}
+log('diagnostics');
+
+// ---------- a second family for comparison: low volatility + near the 52-week high, top 5 bought at the first open, held to the end
+function quality(start, stop, trades) {
+  const t = start - 1, end = start + WINDOW - 1;
+  const live = [];
+  for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t])) live.push(si); }
+  live.sort((a, b) => stocks[b].tv20[t] - stocks[a].tv20[t]);
+  const uni = live.slice(0, UNIVERSE);
+  const hi = (s) => { let m = 0; for (let k = t - 249; k <= t; k++) if (s.C[k] > m) m = s.C[k]; return s.C[t] / m; };
+  const rv = [...uni].sort((a, b) => stocks[a].vol60[t] - stocks[b].vol60[t]); const rh = [...uni].sort((a, b) => hi(stocks[b]) - hi(stocks[a]));
+  const score = new Map(); rv.forEach((si, i) => score.set(si, i)); rh.forEach((si, i) => score.set(si, score.get(si) + i));
+  const pickList = [...uni].sort((a, b) => score.get(a) - score.get(b)).slice(0, SLOTS);
+  let cash = 1; const pos = [];
+  const w = Math.min(CAP, RISK / stop);
+  for (const si of pickList) { const s = stocks[si]; const o = s.O[start]; if (!(o > 0)) continue; const amt = w; const px = o * (1 + SLIP); cash -= amt; pos.push({ si, q: amt * (1 - FEE) / px, px, stop: px * (1 - stop), cost: amt, open: true }); }
+  let peak = 1, maxDD = 0;
+  for (let d = start; d <= end; d++) {
+    let eq = cash;
+    for (const p of pos) {
+      if (!p.open) continue; const s = stocks[p.si];
+      if (!Number.isNaN(s.L[d]) && s.L[d] <= p.stop) { const px = Math.min(s.O[d], p.stop); cash += p.q * px * (1 - SLIP) * (1 - FEE - TAX); p.open = false; trades?.push({ ret: px / p.px - 1, why: 'stop' }); continue; }
+      eq += p.q * (Number.isNaN(s.C[d]) ? p.px : s.C[d]);
+    }
+    eq = cash + pos.filter((p) => p.open).reduce((a, p) => a + p.q * (Number.isNaN(stocks[p.si].C[d]) ? p.px : stocks[p.si].C[d]), 0);
+    peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
+  }
+  for (const p of pos) if (p.open) { const s = stocks[p.si]; const c = Number.isNaN(s.C[end]) ? (s.last < end ? s.C[s.last] : p.px) : s.C[end]; cash += p.q * c * (1 - SLIP) * (1 - FEE - TAX); trades?.push({ ret: c / p.px - 1, why: 'end' }); }
+  return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD, expo: SLOTS * w };
+}
+const qualityRows = {};
+for (const st of STOPS) { const tr = [], te = []; for (const s of starts) { const r = quality(s, st); (cal[s] < SPLIT ? tr : te).push(r); } qualityRows[st] = { train: summarize(tr), test: summarize(te) }; }
+log('quality family');
+
 await mkdir(OUT, { recursive: true });
 const out = {
   method: 'gnm-hackathon-mr-v1', madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S,
@@ -197,6 +257,7 @@ const out = {
   kospi: { train: summarize(kospiRows.filter((r) => r.d < SPLIT)), test: summarize(kospiRows.filter((r) => r.d >= SPLIT)) },
   variants: results, curvePick, curveBase,
   pickWindows: pickWindows.map((w) => [w.d, +w.ret.toFixed(5), +w.kospi.toFixed(5), +w.maxDD.toFixed(5)]),
+  diag, quality: qualityRows,
   pickTrades: { train: tradeStats(pickTrades.filter((x) => x.in < SPLIT)), test: tradeStats(pickTrades.filter((x) => x.in >= SPLIT)) },
 };
 await writeFile(join(OUT, 'result.json'), JSON.stringify(out));
@@ -211,6 +272,8 @@ const md = [
   `- 고른 변형: ${desc(pick)}`, `- 단순 하락 매수 기준: ${desc(baseline)}`, '',
   '## 시험 구간 (2023~)', '', head, line('고른 변형', pick.test), line('단순 하락 매수', baseline.test), line('코스피', out.kospi.test), '',
   '## 고른 구간 (~2022)', '', head, line('고른 변형', pick.train), line('단순 하락 매수', baseline.train), line('코스피', out.kospi.train), '',
+  '## 비교: 낮은 변동성 + 52주 고가 근접 상위 5종목을 첫날 사서 끝까지 보유 (시험 구간)', '', head, ...Object.entries(qualityRows).map(([st, r]) => line(`손절 -${Math.round(st * 100)}%`, r.test)), '', '고른 구간:', '', head, ...Object.entries(qualityRows).map(([st, r]) => line(`손절 -${Math.round(st * 100)}%`, r.train)), '',
+  '## 신호만 본 5거래일 수익 (손절·비용 없음, 그날 상위 300종목 평균 대비)', '', '| 구간·신호 | 건수 | 평균 | 중앙값 | 평균을 이긴 비율 |', '| --- | ---: | ---: | ---: | ---: |', ...Object.entries(diag).sort().map(([k, v]) => `| ${k} | ${v.n} | ${pc(v.meanEx)} | ${pc(v.medianEx)} | ${pc(v.beat)} |`), '',
   '## 거래', '', `시험 구간 ${out.pickTrades.test.n}건, 이긴 비율 ${pc(out.pickTrades.test.win)}, 평균 ${pc(out.pickTrades.test.mean)}. 청산 이유별: ${Object.entries(out.pickTrades.test.byExit).map(([k, v]) => `${k} ${v.n}건 ${pc(v.mean)}`).join(', ')}`, '',
   '## 변형별 (시험 구간 코스피 대비 평균 순)', '', '| 변형 | 고른 구간 대비 평균 | 시험 구간 대비 평균 | 시험 중앙값 | 시험 이긴 비율 |', '| --- | ---: | ---: | ---: | ---: |',
   ...[...results].sort((a, b) => b.test.meanEx - a.test.meanEx).slice(0, 40).map((r) => `| ${desc(r)} | ${pc(r.train.meanEx)} | ${pc(r.test.meanEx)} | ${pc(r.test.medianRet)} | ${pc(r.test.beat)} |`),
