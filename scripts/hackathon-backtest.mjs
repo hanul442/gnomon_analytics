@@ -14,7 +14,8 @@ import { join } from 'node:path';
 
 const CACHE = process.argv[2] ?? '.cache/eval';
 const OUT = process.argv[3] ?? 'data/eval/hackathon';
-const WINDOW = 9, SLOTS = 5, UNIVERSE = 300, STOP = 0.07, RISK = 0.01, CAP = 0.15;
+const WINDOW = 9, SLOTS = 5, UNIVERSE = 300, RISK = 0.01, CAP = 0.15;
+const STOPS = [0.07, 0.10, 0.15];
 const FEE = 0.00015, TAX = 0.0018, SLIP = 0.001;
 const SPLIT = 20230101;
 
@@ -93,14 +94,14 @@ const kret = (t, n) => (t - n >= 0 ? KC[t] / KC[t - n] - 1 : 0);
 
 // ---------- variants
 const variants = [];
-for (let di = 0; di < DROPS.length; di++) for (const v of VOLS) for (const c of CONFS) for (const hold of [3, 5]) for (const rank of ['deep', 'lowvol']) for (const regime of [false, true])
-  variants.push({ id: variants.length, drop: `${DROPS[di][0]}일 -${Math.round(DROPS[di][1] * 100)}%`, di, vol: v, conf: c, hold, rank, regime });
-const isBaseline = (vr) => vr.vol === 0 && !vr.conf && vr.rank === 'deep' && !vr.regime;
+for (let di = 0; di < DROPS.length; di++) for (const v of VOLS) for (const c of CONFS) for (const hold of [3, 5, 9]) for (const rank of ['deep', 'lowvol']) for (const regime of [false, true]) for (const stop of STOPS)
+  variants.push({ id: variants.length, drop: `${DROPS[di][0]}일 -${Math.round(DROPS[di][1] * 100)}%`, di, vol: v, conf: c, hold, rank, regime, stop });
+const isBaseline = (vr) => vr.vol === 0 && !vr.conf && vr.rank === 'deep' && !vr.regime && vr.stop === 0.07;
 
 // ---------- one contest: signals from close of start-1, trades sessions start..start+WINDOW-1
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
-  let cash = 1, pos = [], queue = [], pausedUntil = -1, peakDay = 1, prevEq = 1, maxDD = 0;
+  let cash = 1, pos = [], queue = [], pausedUntil = -1, peakDay = 1, prevEq = 1, maxDD = 0, expo = 0;
   const sell = (p, px, t, why) => { const net = p.q * px * (1 - SLIP) * (1 - FEE - TAX); cash += net; trades?.push({ sym: stocks[p.si].sym, in: cal[p.t], out: cal[t], ret: net / p.cost - 1, why }); };
   const signals = (t, eq) => {
     if (t < 260 || t <= pausedUntil) return [];
@@ -111,7 +112,7 @@ function contest(vr, start, trades) {
     const held = new Set(pos.map((p) => p.si));
     const room = SLOTS - pos.length;
     const scale = draw <= -0.03 ? 0.5 : 1;
-    return list.filter((si) => !held.has(si)).slice(0, Math.max(0, room)).map((si) => ({ si, w: Math.min(CAP, RISK / STOP) * scale }));
+    return list.filter((si) => !held.has(si)).slice(0, Math.max(0, room)).map((si) => ({ si, w: Math.min(CAP, RISK / vr.stop) * scale }));
   };
   queue = signals(start - 1, 1);
   for (let t = start; t <= end; t++) {
@@ -124,7 +125,7 @@ function contest(vr, start, trades) {
       if (amt <= 0.001) continue;
       const px = o * (1 + SLIP);
       const q = amt * (1 - FEE) / px;
-      cash -= amt; pos.push({ si: b.si, q, px, stop: px * (1 - STOP), t, cost: amt });
+      cash -= amt; pos.push({ si: b.si, q, px, stop: px * (1 - vr.stop), t, cost: amt });
     }
     queue = [];
     // stops during the day, exits at the close
@@ -141,11 +142,12 @@ function contest(vr, start, trades) {
     pos = keep;
     const eq = cash + pos.reduce((a, p) => a + p.q * (Number.isNaN(stocks[p.si].C[t]) ? p.px : stocks[p.si].C[t]), 0);
     if (eq / prevEq - 1 <= -0.02) pausedUntil = t + 1; // no buys queued tonight, so tomorrow buys nothing
+    expo += 1 - cash / eq;
     prevEq = eq; peakDay = Math.max(peakDay, eq); maxDD = Math.min(maxDD, eq / peakDay - 1);
     if (t < end) queue = signals(t, eq);
   }
   for (const p of pos) { const s = stocks[p.si]; const c = Number.isNaN(s.C[end]) ? (s.last < end ? s.C[s.last] : p.px) : s.C[end]; sell(p, c, end, 'end'); }
-  return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD };
+  return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD, expo: expo / WINDOW };
 }
 
 // ---------- every contest start
@@ -155,7 +157,7 @@ const q = (a, p) => { if (!a.length) return NaN; const b = [...a].sort((x, y) =>
 const mean = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 function summarize(rows) {
   const ex = rows.map((r) => r.ret - r.kospi), ret = rows.map((r) => r.ret);
-  return { n: rows.length, meanRet: mean(ret), medianRet: q(ret, 0.5), p10: q(ret, 0.1), p90: q(ret, 0.9), meanEx: mean(ex), medianEx: q(ex, 0.5), beat: ex.filter((e) => e > 0).length / (ex.length || 1), lossOver5: ret.filter((r) => r <= -0.05).length / (ret.length || 1), meanMaxDD: mean(rows.map((r) => r.maxDD)), worst: ret.length ? Math.min(...ret) : NaN };
+  return { n: rows.length, meanRet: mean(ret), medianRet: q(ret, 0.5), p10: q(ret, 0.1), p90: q(ret, 0.9), meanEx: mean(ex), medianEx: q(ex, 0.5), beat: ex.filter((e) => e > 0).length / (ex.length || 1), lossOver5: ret.filter((r) => r <= -0.05).length / (ret.length || 1), meanMaxDD: mean(rows.map((r) => r.maxDD)), meanExpo: mean(rows.map((r) => r.expo ?? 1)), worst: ret.length ? Math.min(...ret) : NaN };
 }
 const results = [];
 for (const vr of variants) {
@@ -166,9 +168,9 @@ for (const vr of variants) {
 }
 const kospiRows = starts.map((s) => ({ ret: KC[s + WINDOW - 1] / KC[s - 1] - 1, kospi: KC[s + WINDOW - 1] / KC[s - 1] - 1, maxDD: 0, d: cal[s] }));
 
-// choose on training contests only: best mean return over KOSPI, with no more than 10% of contests losing 5%+
+// choose on training contests only: best mean return, with no more than 10% of contests losing 5%+
 const eligible = results.filter((r) => r.train.lossOver5 <= 0.1);
-const pick = [...(eligible.length ? eligible : results)].sort((a, b) => b.train.meanEx - a.train.meanEx)[0];
+const pick = [...(eligible.length ? eligible : results)].sort((a, b) => b.train.meanRet - a.train.meanRet)[0];
 const baseline = results.filter(isBaseline).sort((a, b) => b.train.meanEx - a.train.meanEx)[0];
 
 // chained non-overlapping contests for an equity curve, plus every trade of the pick
@@ -190,7 +192,7 @@ const tradeStats = (tr) => { const by = {}; for (const x of tr) (by[x.why] ??= [
 await mkdir(OUT, { recursive: true });
 const out = {
   method: 'gnm-hackathon-mr-v1', madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S,
-  params: { WINDOW, SLOTS, UNIVERSE, STOP, RISK, CAP, FEE, TAX, SLIP, SPLIT },
+  params: { WINDOW, SLOTS, UNIVERSE, STOPS, RISK, CAP, FEE, TAX, SLIP, SPLIT },
   variantsTried: variants.length, pickId: pick.id, baselineId: baseline.id,
   kospi: { train: summarize(kospiRows.filter((r) => r.d < SPLIT)), test: summarize(kospiRows.filter((r) => r.d >= SPLIT)) },
   variants: results, curvePick, curveBase,
@@ -199,19 +201,19 @@ const out = {
 };
 await writeFile(join(OUT, 'result.json'), JSON.stringify(out));
 const pc = (x) => `${(x * 100).toFixed(2)}%`;
-const line = (name, s) => `| ${name} | ${s.n} | ${pc(s.meanRet)} | ${pc(s.medianRet)} | ${pc(s.p10)} | ${pc(s.p90)} | ${pc(s.meanEx)} | ${pc(s.beat)} | ${pc(s.lossOver5)} | ${pc(s.meanMaxDD)} |`;
-const desc = (v) => `${v.drop}, 거래량 ${v.vol ? v.vol + '배' : '조건 없음'}, 반등 확인 ${v.conf ? '있음' : '없음'}, 최대 ${v.hold}일, ${v.rank === 'deep' ? '많이 빠진 순' : '변동성 낮은 순'}, 시장 급락 쉬기 ${v.regime ? '있음' : '없음'}`;
-const head = '| 대상 | 대회 수 | 평균 수익 | 중앙값 | 하위 10% | 상위 10% | 코스피 대비 평균 | 코스피를 이긴 비율 | -5% 넘게 잃은 비율 | 평균 최대 낙폭 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |';
+const line = (name, s) => `| ${name} | ${s.n} | ${pc(s.meanRet)} | ${pc(s.medianRet)} | ${pc(s.p10)} | ${pc(s.p90)} | ${pc(s.meanEx)} | ${pc(s.beat)} | ${pc(s.lossOver5)} | ${pc(s.meanMaxDD)} | ${pc(s.meanExpo)} |`;
+const desc = (v) => `${v.drop}, 손절 -${Math.round(v.stop * 100)}%, 거래량 ${v.vol ? v.vol + '배' : '조건 없음'}, 반등 확인 ${v.conf ? '있음' : '없음'}, 최대 ${v.hold}일, ${v.rank === 'deep' ? '많이 빠진 순' : '변동성 낮은 순'}, 시장 급락 쉬기 ${v.regime ? '있음' : '없음'}`;
+const head = '| 대상 | 대회 수 | 평균 수익 | 중앙값 | 하위 10% | 상위 10% | 코스피 대비 평균 | 코스피를 이긴 비율 | -5% 넘게 잃은 비율 | 평균 최대 낙폭 | 평균 투자 비중 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |';
 const md = [
   `# 해커톤 평균회귀 백테스트 (${out.madeAt.slice(0, 10)})`, '',
-  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}, 날마다 9거래일짜리 대회를 새로 시작해 채점했어요. 그날 거래대금(20일 평균) 상위 ${UNIVERSE}종목에서만 사고, 최대 ${SLOTS}종목, 손절 -${Math.round(STOP * 100)}%, 손절 시 계좌 -1%, 한 종목 15% 상한, 하루 -2%면 다음 날 쉬기, -3%면 크기 절반, -5%면 신규 매수 중단. 비용은 수수료 0.015%씩, 매도세 0.18%, 슬리피지 0.1%씩.`, '',
-  `변형 ${variants.length}개를 2023년 전 대회로만 골랐고, 2023년부터는 시험용이에요.`, '',
+  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}, 날마다 9거래일짜리 대회를 새로 시작해 채점했어요. 그날 거래대금(20일 평균) 상위 ${UNIVERSE}종목에서만 사고, 최대 ${SLOTS}종목, 손절 -7·10·15% 중 변형별, 손절 시 계좌 -1%, 한 종목 15% 상한, 하루 -2%면 다음 날 쉬기, -3%면 크기 절반, -5%면 신규 매수 중단. 비용은 수수료 0.015%씩, 매도세 0.18%, 슬리피지 0.1%씩.`, '',
+  `변형 ${variants.length}개 중 2023년 전 대회의 평균 수익이 가장 높은 것(-5% 넘게 잃은 대회 10% 이하)을 골랐고, 2023년부터는 시험용이에요.`, '',
   `- 고른 변형: ${desc(pick)}`, `- 단순 하락 매수 기준: ${desc(baseline)}`, '',
   '## 시험 구간 (2023~)', '', head, line('고른 변형', pick.test), line('단순 하락 매수', baseline.test), line('코스피', out.kospi.test), '',
   '## 고른 구간 (~2022)', '', head, line('고른 변형', pick.train), line('단순 하락 매수', baseline.train), line('코스피', out.kospi.train), '',
   '## 거래', '', `시험 구간 ${out.pickTrades.test.n}건, 이긴 비율 ${pc(out.pickTrades.test.win)}, 평균 ${pc(out.pickTrades.test.mean)}. 청산 이유별: ${Object.entries(out.pickTrades.test.byExit).map(([k, v]) => `${k} ${v.n}건 ${pc(v.mean)}`).join(', ')}`, '',
   '## 변형별 (시험 구간 코스피 대비 평균 순)', '', '| 변형 | 고른 구간 대비 평균 | 시험 구간 대비 평균 | 시험 중앙값 | 시험 이긴 비율 |', '| --- | ---: | ---: | ---: | ---: |',
-  ...[...results].sort((a, b) => b.test.meanEx - a.test.meanEx).map((r) => `| ${desc(r)} | ${pc(r.train.meanEx)} | ${pc(r.test.meanEx)} | ${pc(r.test.medianRet)} | ${pc(r.test.beat)} |`),
+  ...[...results].sort((a, b) => b.test.meanEx - a.test.meanEx).slice(0, 40).map((r) => `| ${desc(r)} | ${pc(r.train.meanEx)} | ${pc(r.test.meanEx)} | ${pc(r.test.medianRet)} | ${pc(r.test.beat)} |`),
 ].join('\n');
 await writeFile(join(OUT, 'result.md'), md + '\n');
 console.log(md.split('## 거래')[0]);
