@@ -1,0 +1,44 @@
+name: Hackathon backtest
+# Mean-reversion contest backtest for the Kiwoom hackathon proposal (scripts/hackathon-backtest.mjs).
+# Runs only on pushes to the hackathon-backtest branch, rules only (no AI, no API keys), and commits
+# data/eval/hackathon/ back to that branch. Reads the ten-year price cache that eval.yml keeps.
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['scripts/hackathon-backtest.mjs', '.github/workflows/hackathon-backtest.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-backtest
+  cancel-in-progress: true
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Fetch prices when the cache is missing (prices only, no flows or filings)
+        run: |
+          if [ ! -s .cache/eval/KOSPI.json ]; then
+            npm ci --ignore-scripts && npm run build && node dist/cli/evalFetch.js --flowsTop 0
+          fi
+          ls .cache/eval/prices | wc -l
+      - name: Backtest
+        run: node --max-old-space-size=6000 scripts/hackathon-backtest.mjs .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon
+          git commit -m "data: hackathon backtest $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
