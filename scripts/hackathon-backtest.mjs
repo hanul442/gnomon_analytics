@@ -205,6 +205,8 @@ const diag = {};
     if (rs.length < 50) continue;
     const avg = mean(rs);
     const per = cal[t] < SPLIT ? 'train' : 'test';
+    const deep = uni.map((si) => [si, stocks[si].C[t] / stocks[si].C[t - 10] - 1]).filter(([, r]) => r <= -0.15).sort((a, b) => a[1] - b[1]).slice(0, SLOTS);
+    for (const [si] of deep) { const r = fr(stocks[si]); if (!Number.isNaN(r)) push(`${per}|10일 -15% 중 가장 많이 빠진 5종목`, r - avg); }
     for (const si of uni) {
       const s = stocks[si]; const r = fr(s); if (Number.isNaN(r)) continue;
       const r10 = s.C[t] / s.C[t - 10] - 1, r5 = s.C[t] / s.C[t - 5] - 1;
