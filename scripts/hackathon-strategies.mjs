@@ -99,6 +99,21 @@ async function sectorsFromKrx() {
     }
   }
 }
+async function sectorsFromKind() {
+  // KRX KIND company list: one row per listed company with its industry (today's list, delisted names missing)
+  const r = await fetch('https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13', { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30_000) });
+  const b = new TextDecoder('euc-kr').decode(await r.arrayBuffer());
+  sectorTry.push(`kind ${r.status} ${b.length}B`);
+  for (const tr of b.split(/<tr/i).slice(1)) {
+    const tds = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+    const ci = tds.findIndex((x) => /^\d{6}$/.test(x));
+    if (ci < 0 || !tds[ci + 1]) continue;
+    const si = bySym.get(tds[ci]); if (si === undefined) continue;
+    const name = tds[ci + 1];
+    let id = sectorNames.indexOf(name); if (id < 0) { id = sectorNames.length; sectorNames.push(name); }
+    if (sectorOf[si] < 0) sectorOf[si] = id;
+  }
+}
 async function sectorsFromNaver() {
   const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' }, signal: AbortSignal.timeout(20_000) }); const b = new TextDecoder('euc-kr').decode(await r.arrayBuffer()); sectorTry.push(`naver ${u.slice(-30)} ${r.status} ${b.length}B`); return b; };
   const list = await get('https://finance.naver.com/sise/sise_group.naver?type=upjong');
@@ -113,6 +128,7 @@ async function sectorsFromNaver() {
   }
 }
 try { await sectorsFromKrx(); } catch (e) { sectorTry.push(`krx error ${String(e).slice(0, 120)}`); }
+if (sectorNames.length < 10) { try { await sectorsFromKind(); } catch (e) { sectorTry.push(`kind error ${String(e).slice(0, 120)}`); } }
 if (sectorNames.length < 10) { try { await sectorsFromNaver(); } catch (e) { sectorTry.push(`naver error ${String(e).slice(0, 120)}`); } }
 sectorError = sectorNames.length < 10 ? sectorTry.join(' | ').slice(0, 900) : '';
 const sectorMapped = [...sectorOf].filter((x) => x >= 0).length;
@@ -183,7 +199,9 @@ const families = {
   gapup: { name: '갭 상승 +3% 유지 다음 날', src: '갭 지속', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.gap[t] >= 0.03 && s.C[t] > s.O[t]; }).sort((a, b) => stocks[b].gap[t] - stocks[a].gap[t]) },
   gapdown: { name: '갭 하락 -3% 뒤 양봉 다음 날', src: '갭 메우기', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.gap[t] <= -0.03 && s.C[t] > s.O[t]; }).sort((a, b) => stocks[a].gap[t] - stocks[b].gap[t]) },
   trend3: { name: '52주 고가 + 20일 상승률 + 낮은 변동성 섞기', src: '여러 신호 섞기', list: (u, t) => { const a = [...u].sort((x, y) => stocks[y].hi52[t] - stocks[x].hi52[t]); const b = [...u].sort((x, y) => stocks[y].r20[t] - stocks[x].r20[t]); const c = [...u].sort((x, y) => stocks[x].vol60[t] - stocks[y].vol60[t]); const sc = new Map(); a.forEach((si, i) => sc.set(si, i)); b.forEach((si, i) => sc.set(si, sc.get(si) + i)); c.forEach((si, i) => sc.set(si, sc.get(si) + i)); return [...u].sort((x, y) => sc.get(x) - sc.get(y)); } },
-  trendflow: { name: '추세 조합 + 외국인 20일 순매수 플러스만', src: '추세 + 수급 확인', needs: 'flow', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].f20[t] > 0) },
+  trendflow: { name: '추세 조합 + 외국인 20일 순매수 플러스만(수급 자료 종목만, 미래 정보 섞임)', src: '추세 + 수급 확인', needs: 'flow', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].f20[t] > 0) },
+  trend100: { name: '추세 조합, 그날 거래대금 상위 100종목 안에서', src: '추세 조합(수급 비교용 기준)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, 100), t) },
+  trendflow100: { name: '추세 조합 + 외국인 20일 순매수, 그날 상위 100종목 안에서', src: '추세 + 수급 확인(미래 정보 없음)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, 100), t).filter((si) => stocks[si].f20[t] > 0) },
   trendearn: { name: '추세 조합, 최근 실적 반응 좋은 종목 먼저', src: '추세 + PEAD', needs: 'earn', list: (u, t) => { const l = families.trend2.list(u, t); return [...l.filter((si) => stocks[si].earnPos[t]), ...l.filter((si) => !stocks[si].earnPos[t])]; } },
   rssector: { name: '업종 대비 상대강도(20일)', src: '업종 상대강도', needs: 'sector', list: (u, t) => rsSector(u, t) },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
