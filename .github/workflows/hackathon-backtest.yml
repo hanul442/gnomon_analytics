@@ -1,11 +1,12 @@
 name: Hackathon backtest
-# Mean-reversion contest backtest for the Kiwoom hackathon proposal (scripts/hackathon-backtest.mjs).
+# Contest backtests for the Kiwoom hackathon proposal: mean reversion (scripts/hackathon-backtest.mjs, results
+# already committed) and the strategy comparison with luck checks (scripts/hackathon-strategies.mjs).
 # Runs only on pushes to the hackathon-backtest branch, rules only (no AI, no API keys), and commits
 # data/eval/hackathon/ back to that branch. Reads the ten-year price cache that eval.yml keeps.
 on:
   push:
     branches: [hackathon-backtest]
-    paths: ['scripts/hackathon-backtest.mjs', '.github/workflows/hackathon-backtest.yml']
+    paths: ['scripts/hackathon-backtest.mjs', 'scripts/hackathon-strategies.mjs', '.github/workflows/hackathon-backtest.yml']
 permissions:
   contents: write
 concurrency:
@@ -33,8 +34,10 @@ jobs:
             npm ci --ignore-scripts && npm run build && node dist/cli/evalFetch.js --flowsTop 0
           fi
           ls .cache/eval/prices | wc -l
-      - name: Backtest
-        run: node --max-old-space-size=6000 scripts/hackathon-backtest.mjs .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
+          ls .cache/eval/flows 2>/dev/null | wc -l
+          ls .cache/eval/events 2>/dev/null | wc -l
+      - name: Strategy comparison
+        run: node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
