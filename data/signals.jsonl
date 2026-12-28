@@ -6251,3 +6251,16 @@
 {"date":"2026-12-28","preset":"risky","symbol":"007570","market":"P","close":6900,"method":"gnm-signal-v1"}
 {"date":"2026-12-28","preset":"risky","symbol":"000490","market":"P","close":3790,"method":"gnm-signal-v1"}
 {"date":"2026-12-28","preset":"risky","symbol":"004540","market":"P","close":1589,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"top","symbol":"448280","market":"Q","close":8770,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"top","symbol":"002380","market":"P","close":458500,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"top","symbol":"003850","market":"P","close":9110,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"bottomvol","symbol":"024060","market":"Q","close":10560,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"accum","symbol":"014950","market":"Q","close":6300,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"breakout","symbol":"0068Y0","market":"Q","close":1994,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"value","symbol":"004920","market":"P","close":5110,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"value","symbol":"108675","market":"P","close":14850,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"value","symbol":"092780","market":"P","close":2980,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"rebound","symbol":"004920","market":"P","close":5110,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"large","symbol":"002380","market":"P","close":458500,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"hot","symbol":"460470","market":"Q","close":3755,"method":"gnm-signal-v1"}
+{"date":"2026-12-28","preset":"hot","symbol":"476040","market":"Q","close":12040,"method":"gnm-signal-v1"}
