@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T19:08:32.080Z",
+ "at": "2026-12-28T09:30:44.873Z",
  "selected": null,
  "universe": [
   {
@@ -77,7 +77,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 0
+   "count": 296
   }
  ],
  "stocks": [
@@ -148,11 +148,6 @@
   },
   {
    "symbol": "010120",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
-   "symbol": "000270",
    "report": "SKIPPED",
    "failedSources": []
   },
@@ -272,11 +267,6 @@
    "failedSources": []
   },
   {
-   "symbol": "000810",
-   "report": "SKIPPED",
-   "failedSources": []
-  },
-  {
    "symbol": "042660",
    "report": "SKIPPED",
    "failedSources": []
@@ -352,14 +342,35 @@
    "failedSources": []
   },
   {
-   "symbol": "KRW-SOL",
-   "report": "EXISTS",
+   "symbol": "000270",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "000810",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "NVDA.O",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "0284X0",
+   "report": "WRITTEN",
+   "failedSources": []
+  },
+  {
+   "symbol": "399720",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-27",
-  "status": "NO_DATA"
+  "date": "2026-12-28",
+  "status": "FAILED",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiTuRhNyhV84fm4F8zRdq\"}"
  }
 }
