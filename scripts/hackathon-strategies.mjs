@@ -75,6 +75,7 @@ log('flows', flowCount, 'filings', eventCount);
 
 // sectors from Naver's industry pages (best effort)
 const sectorOf = new Int16Array(S).fill(-1);
+let sectorError = '';
 const sectorNames = [];
 try {
   const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20_000) }); if (!r.ok) throw new Error(`${u} ${r.status}`); return new TextDecoder('euc-kr').decode(await r.arrayBuffer()); };
@@ -87,7 +88,7 @@ try {
     const id = sectorNames.length; sectorNames.push(name);
     for (const m of page.matchAll(/code=(\d{6})/g)) { const si = bySym.get(m[1]); if (si !== undefined && sectorOf[si] < 0) sectorOf[si] = id; }
   }
-} catch (e) { log('sectors failed', String(e).slice(0, 120)); }
+} catch (e) { sectorError = String(e).slice(0, 200); log('sectors failed', sectorError); }
 const sectorMapped = [...sectorOf].filter((x) => x >= 0).length;
 log('sectors', sectorNames.length, 'mapped', sectorMapped);
 
@@ -128,6 +129,7 @@ const families = {
   mom20: { name: '20일 상승률 상위(단기 모멘텀)', src: 'Jegadeesh·Titman 1993(한국은 약함)', list: (u, t) => [...u].sort((a, b) => stocks[b].r20[t] - stocks[a].r20[t]) },
   breakout: { name: '20일 신고가 돌파 + 거래량 2배', src: '돌파 매매(터틀류); 그노몬 IC -0.04', list: (u, t) => u.filter((si) => stocks[si].hi20[t] > 1 && stocks[si].vr[t] >= 2).sort((a, b) => stocks[b].vr[t] - stocks[a].vr[t]) },
   reversal: { name: '5일 낙폭 상위(단기 반전)', src: 'Jegadeesh 1990; Lehmann 1990', list: (u, t) => u.filter((si) => stocks[si].r5[t] <= -0.08).sort((a, b) => stocks[a].r5[t] - stocks[b].r5[t]) },
+  trend2: { name: '52주 고가 + 20일 상승률 합산 순위', src: 'George·Hwang 2004 + Jegadeesh·Titman 1993', list: (u, t) => { const a = [...u].sort((x, y) => stocks[y].hi52[t] - stocks[x].hi52[t]); const b = [...u].sort((x, y) => stocks[y].r20[t] - stocks[x].r20[t]); const sc = new Map(); a.forEach((si, i) => sc.set(si, i)); b.forEach((si, i) => sc.set(si, sc.get(si) + i)); return [...u].sort((x, y) => sc.get(x) - sc.get(y)); } },
   lowvol: { name: '낮은 변동성 상위', src: 'Ang 외 2006; Frazzini·Pedersen 2014', list: (u, t) => [...u].sort((a, b) => stocks[a].vol60[t] - stocks[b].vol60[t]) },
   pead: { name: '실적 발표 뒤 반응이 좋은 종목(PEAD)', src: 'Bernard·Thomas 1989; Eom·Hahn·Sohn 2019(한국)', needs: 'earn', list: (u, t) => {
     const out = [];
@@ -180,7 +182,7 @@ log('candidates');
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
   let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0;
-  const w0 = vr.allin ? CAP : Math.min(CAP, RISK / vr.stop);
+  const risk = vr.risk ?? RISK, w0 = vr.allin ? CAP : Math.min(CAP, risk / vr.stop);
   const sell = (p, px, t, why) => { const net = p.q * px * (1 - SLIP) * (1 - FEE - TAX); cash += net; trades?.push({ in: cal[p.t], ret: net / p.cost - 1, why }); };
   const signals = (t, eq) => {
     const draw = vr.allin ? 0 : eq - 1;
@@ -203,9 +205,11 @@ function contest(vr, start, trades) {
       const amt = Math.min(cash, b.w * eqOpen);
       if (amt <= 0.001) continue;
       const px = o * (1 + SLIP);
+      if (vr.fill) cash -= amt * (ETF_SLIP + FEE); // sell that much of the index sleeve first
       cash -= amt; pos.push({ si: b.si, q: amt * (1 - FEE) / px, px, stop: vr.stop >= 1 ? -1 : px * (1 - vr.stop), t, cost: amt });
     }
     queue = [];
+    if (vr.fill) { const k0 = t === start ? (KO[t] > 0 ? KO[t] : KC[t - 1]) * (1 + ETF_SLIP) : KC[t - 1]; cash *= KC[t] / k0; }
     const keep = [];
     for (const p of pos) {
       const s = stocks[p.si];
@@ -222,6 +226,7 @@ function contest(vr, start, trades) {
     if (t < end) queue = signals(t, eq);
   }
   for (const p of pos) { const s = stocks[p.si]; const c = Number.isNaN(s.C[end]) ? (s.last < end ? s.C[s.last] : p.px) : s.C[end]; sell(p, c, end, 'end'); }
+  if (vr.fill) cash *= 1 - ETF_SLIP - FEE;
   return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD, expo: expo / WINDOW };
 }
 // index sleeve: buy the KOSPI (as an ETF) at the first open, sell at the last close; trend version only if above its 60-day average
@@ -328,6 +333,15 @@ addRow('idx', '코스피 지수(ETF로 보유)', '패시브', idxRows.idx);
 addRow('idx60', '코스피, 60일선 위일 때만', 'Faber 2007; Moskowitz 외 2012', idxRows.idx60);
 addRow('idx20d', '코스피, 매일 20일선 위일 때만', '추세 추종(일간)', idxRows.idx20d);
 for (const p of picks) { const rows = runs.get(p.id); addRow(p.fam, families[p.fam].name, families[p.fam].src, rows, p); addRow(p.fam + '+idx', `${families[p.fam].name} 절반 + 코스피 절반`, '코어·위성', mixRows(rows), p); }
+// sensitivity on each pick: idle cash parked in the KOSPI, and 2% instead of 1% account risk per trade
+const sens = [];
+for (const p of picks) for (const [tag, extra] of [['fill', { fill: true }], ['risk2', { risk: 0.02 }], ['risk2fill', { risk: 0.02, fill: true }]]) {
+  const vr = { ...p, ...extra }; const from = families[p.fam].needs && families[p.fam].needs !== 'sector' ? FLOW_FROM : 0;
+  const rows = starts.filter((s) => cal[s] >= from).map((s) => ({ d: cal[s], s, ...contest(vr, s) }));
+  const label = tag === 'fill' ? '남는 현금은 코스피' : tag === 'risk2' ? '거래당 위험 2%' : '거래당 위험 2% + 남는 현금은 코스피';
+  addRow(`${p.fam}~${tag}`, `${families[p.fam].name} · ${label}`, families[p.fam].src, rows, p);
+  sens.push(`${p.fam}~${tag}`);
+}
 const randRows = starts.map((s) => ({ d: cal[s], s, ...contest({ fam: 'random', hold: 9, stop: 0.07, regime: false, nomax: false }, s) }));
 addRow('random', '무작위 5종목(손절 7%)', '운 기준선', randRows);
 const allinRows = starts.map((s) => ({ d: cal[s], s, ...contest({ fam: 'random', hold: 9, stop: 5, regime: false, nomax: false, allin: true }, s) }));
@@ -337,14 +351,14 @@ const bestTest = famKeys.filter((f) => f !== 'random').map((fam) => { const rs =
 log('tables');
 
 await mkdir(OUT, { recursive: true });
-const out = { method: 'gnm-hackathon-strategies-v1', madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped,
+const out = { method: 'gnm-hackathon-strategies-v2', madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
   params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, table, bestTest, variants: results };
 await writeFile(join(OUT, 'strategies.json'), JSON.stringify(out));
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const vdesc = (v) => (v ? `보유 ${v.hold}일, 손절 ${Math.round(v.stop * 100)}%${v.regime ? ', 코스피 60일선 위에서만' : ''}${v.nomax ? ', 최근 급등주 제외' : ''}` : '-');
 const md = [
   `# 해커톤 전략 비교 백테스트 (${out.madeAt.slice(0, 10)})`, '',
-  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, 거래대금 상위 ${UNIVERSE}종목, 최대 ${SLOTS}종목, 손절 시 계좌 -1%가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류).`, '',
+  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, 거래대금 상위 ${UNIVERSE}종목, 최대 ${SLOTS}종목, 손절 시 계좌 -1%가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류)${sectorError ? `, 업종 가져오기 실패: ${sectorError}` : ''}.`, '',
   `변형 ${variants.length}개(전략마다 보유 3·5·9일 × 손절 5·7·10% × 코스피 60일선 필터 × 급등주 제외).`, '',
   '## 시험 구간(2023~) 9거래일 대회', '',
   '| 전략 | 고른 변형 | 대회 수 | 평균 | 중앙값 | 표준편차 | 하위 10% | 상위 10% | 코스피 대비 | 코스피 이긴 비율 | -5%↓ 비율 | 투자 비중 |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',

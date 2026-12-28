@@ -36,6 +36,23 @@ jobs:
           ls .cache/eval/prices | wc -l
           ls .cache/eval/flows 2>/dev/null | wc -l
           ls .cache/eval/events 2>/dev/null | wc -l
+      - name: Flows and filings for the most traded stocks when the cache has none (free sources)
+        id: flows
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          if [ "$(ls .cache/eval/flows 2>/dev/null | wc -l)" -lt 50 ]; then
+            [ -d dist ] || { npm ci --ignore-scripts && npm run build; }
+            node dist/cli/evalFetch.js --flowsTop 100 --flowsFrom 2020-01-01
+            echo "fetched=1" >> "$GITHUB_OUTPUT"
+          fi
+          echo "flows $(ls .cache/eval/flows | wc -l), filings $(ls .cache/eval/events 2>/dev/null | wc -l)"
+      - name: Keep the fetched flows and filings
+        if: steps.flows.outputs.fetched == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-hackathon-${{ github.run_id }}
       - name: Strategy comparison
         run: node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the results
