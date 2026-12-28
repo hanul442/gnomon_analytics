@@ -182,7 +182,7 @@ log('candidates');
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
   let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0;
-  const risk = vr.risk ?? RISK, w0 = vr.allin ? CAP : Math.min(CAP, risk / vr.stop);
+  const risk = vr.risk ?? RISK, w0 = vr.allin ? CAP : Math.min(vr.cap ?? CAP, risk / vr.stop);
   const sell = (p, px, t, why) => { const net = p.q * px * (1 - SLIP) * (1 - FEE - TAX); cash += net; trades?.push({ in: cal[p.t], ret: net / p.cost - 1, why }); };
   const signals = (t, eq) => {
     const draw = vr.allin ? 0 : eq - 1;
@@ -342,6 +342,23 @@ for (const p of picks) for (const [tag, extra] of [['fill', { fill: true }], ['r
   addRow(`${p.fam}~${tag}`, `${families[p.fam].name} · ${label}`, families[p.fam].src, rows, p);
   sens.push(`${p.fam}~${tag}`);
 }
+// risk sweep on the trend combo: account risk per stop-out 1-5%, one stock up to 40% of the account
+const sweep = [];
+if (families.trend2) for (const stop of [0.07, 0.1]) {
+  for (const risk of [0.01, 0.015, 0.02, 0.03, 0.04, 0.05]) {
+    const vr = { fam: 'trend2', hold: 9, stop, regime: true, nomax: true, risk, cap: 0.4 };
+    const rows = starts.map((s) => ({ d: cal[s], s, ...contest(vr, s) }));
+    const key = `sweep-${Math.round(stop * 100)}-${risk * 1000}`;
+    addRow(key, `추세 조합 · 손절 ${Math.round(stop * 100)}% · 거래당 위험 ${(risk * 100).toFixed(1)}%`, '위험 넓혀 보기', rows, vr);
+    sweep.push({ key, stop, risk, cap: 0.4 });
+  }
+  const vr = { fam: 'trend2', hold: 9, stop, regime: true, nomax: true, allin: true };
+  const rows = starts.map((s) => ({ d: cal[s], s, ...contest(vr, s) }));
+  const key = `sweep-${Math.round(stop * 100)}-nobrake`;
+  addRow(key, `추세 조합 · 손절 ${Math.round(stop * 100)}% · 브레이크 없이 20%씩`, '위험 넓혀 보기', rows, vr);
+  sweep.push({ key, stop, risk: null, cap: 0.2 });
+}
+log('sweep');
 const randRows = starts.map((s) => ({ d: cal[s], s, ...contest({ fam: 'random', hold: 9, stop: 0.07, regime: false, nomax: false }, s) }));
 addRow('random', '무작위 5종목(손절 7%)', '운 기준선', randRows);
 const allinRows = starts.map((s) => ({ d: cal[s], s, ...contest({ fam: 'random', hold: 9, stop: 5, regime: false, nomax: false, allin: true }, s) }));
@@ -351,7 +368,7 @@ const bestTest = famKeys.filter((f) => f !== 'random').map((fam) => { const rs =
 log('tables');
 
 await mkdir(OUT, { recursive: true });
-const out = { method: 'gnm-hackathon-strategies-v2', madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
+const out = { method: 'gnm-hackathon-strategies-v3', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
   params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, table, bestTest, variants: results };
 await writeFile(join(OUT, 'strategies.json'), JSON.stringify(out));
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
@@ -369,6 +386,9 @@ const md = [
   ...table.map((r) => `| ${r.name} | ${pc(r.luckBrake.first)} | ${pc(r.luckBrake.top3)} | ${r.luckBrake.meanRank.toFixed(2)} | ${pc(r.luckAllin.first)} | ${pc(r.luckAllin.top3)} | ${r.corrKospi.toFixed(2)} | ${r.nToTell ?? '우위 없음'} |`), '',
   '## 긴 기간: 같은 규칙으로 9거래일 대회를 이어 붙였을 때', '', '| 전략 | 2023~ 누적 | 2023~ 연환산 | 코스피 연환산 | 2023~ 최대 낙폭 | 전체 기간 연환산 | 코스피 연환산 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...table.map((r) => `| ${r.name} | ${pc(r.chainTest.total)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.kospiCagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.kospiCagr)} |`), '',
+  '## 거래당 위험 넓혀 보기 (52주 고가 + 20일 상승률, 보유 9일, 60일선 필터, 급등주 제외, 한 종목 최대 40%)', '',
+  '| 설정 | 시험 평균 | 중앙값 | 표준편차 | 하위 10% | -5%↓ 비율 | 투자 비중 | 1등(손절형 상대) | 1등(공격형 상대) | 3위 안 | 2023~ 연환산 | 2023~ 낙폭 | 전체 연환산 | 전체 낙폭 | 고른 구간 평균 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...sweep.map((w) => table.find((r) => r.key === w.key)).filter(Boolean).map((r) => `| ${r.name} | ${pc(r.test.meanRet)} | ${pc(r.test.medianRet)} | ${pc(r.test.sd)} | ${pc(r.test.p10)} | ${pc(r.test.lossOver5)} | ${pc(r.test.meanExpo)} | ${pc(r.luckBrake.first)} | ${pc(r.luckAllin.first)} | ${pc(r.luckBrake.top3)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} | ${pc(r.train.meanRet)} |`), '',
   '## 시험 구간을 보고 골랐다면(과최적화 확인)', '', '| 전략 | 변형 수 | 시험 구간 최고 변형 평균 | 미리 고른 변형 평균 |', '| --- | ---: | ---: | ---: |', ...bestTest.map((b) => `| ${families[b.fam].name} | ${b.nVariants} | ${pc(b.test)} | ${pc(b.chosen)} |`),
 ].join('\n');
 await writeFile(join(OUT, 'strategies.md'), md + '\n');
