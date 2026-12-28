@@ -31,6 +31,11 @@ const at = new Map(cal.map((d, i) => [d, i]));
 const KO = Float64Array.from(kospi.map((b) => b[1])), KC = Float64Array.from(kospi.map((b) => b[4]));
 const KMA = (n) => { const a = new Float64Array(T).fill(NaN); let s = 0; for (let t = 0; t < T; t++) { s += KC[t]; if (t >= n) s -= KC[t - n]; if (t >= n - 1) a[t] = s / n; } return a; };
 const KMA20 = KMA(20), KMA60 = KMA(60), KMA120 = KMA(120);
+const KVOL = new Float64Array(T).fill(NaN);
+for (let t = 21; t < T; t++) { let m = 0, q2 = 0; for (let k = t - 19; k <= t; k++) { const r = Math.log(KC[k] / KC[k - 1]); m += r; q2 += r * r; } m /= 20; KVOL[t] = Math.sqrt(Math.max(0, q2 / 20 - m * m)); }
+let KD = null; try { KD = JSON.parse(await readFile(join(CACHE, 'KOSDAQ.json'), 'utf8')); } catch { /* none */ }
+const QC = new Float64Array(T).fill(NaN), QO = new Float64Array(T).fill(NaN);
+if (KD) for (const b of KD) { const i = at.get(b[0]); if (i !== undefined) { QO[i] = b[1]; QC[i] = b[4]; } }
 const files = (await readdir(join(CACHE, 'prices'))).filter((f) => f.endsWith('.json'));
 const stocks = [];
 const bySym = new Map();
@@ -77,10 +82,28 @@ log('flows', flowCount, 'filings', eventCount);
 const sectorOf = new Int16Array(S).fill(-1);
 let sectorError = '';
 const sectorNames = [];
-try {
-  const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20_000) }); if (!r.ok) throw new Error(`${u} ${r.status}`); return new TextDecoder('euc-kr').decode(await r.arrayBuffer()); };
+const sectorTry = [];
+async function sectorsFromKrx() {
+  const day = String(cal[T - 1]);
+  for (const mkt of ['STK', 'KSQ']) {
+    const body = new URLSearchParams({ bld: 'dbms/MDC/STAT/standard/MDCSTAT03901', locale: 'ko_KR', mktId: mkt, trdDd: day, money: '1', csvxls_isNo: 'false' });
+    const r = await fetch('http://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd', { method: 'POST', body, headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'http://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020506', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, signal: AbortSignal.timeout(30_000) });
+    const txt = await r.text();
+    sectorTry.push(`krx ${mkt} ${r.status} ${txt.length}B ${txt.slice(0, 60).replace(/\s+/g, ' ')}`);
+    let j; try { j = JSON.parse(txt); } catch { continue; }
+    for (const row of j.block1 ?? j.output ?? []) {
+      const code = String(row.ISU_SRT_CD ?? '').padStart(6, '0'), name = `${mkt}:${row.IDX_IND_NM ?? ''}`;
+      const si = bySym.get(code); if (si === undefined || !row.IDX_IND_NM) continue;
+      let id = sectorNames.indexOf(name); if (id < 0) { id = sectorNames.length; sectorNames.push(name); }
+      if (sectorOf[si] < 0) sectorOf[si] = id;
+    }
+  }
+}
+async function sectorsFromNaver() {
+  const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' }, signal: AbortSignal.timeout(20_000) }); const b = new TextDecoder('euc-kr').decode(await r.arrayBuffer()); sectorTry.push(`naver ${u.slice(-30)} ${r.status} ${b.length}B`); return b; };
   const list = await get('https://finance.naver.com/sise/sise_group.naver?type=upjong');
-  const groups = [...list.matchAll(/type=upjong&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
+  const groups = [...list.matchAll(/no=(\d+)["'&][^>]*>([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
+  sectorTry.push(`naver groups ${groups.length} sample ${list.replace(/\s+/g, ' ').slice(list.indexOf('upjong'), list.indexOf('upjong') + 120)}`);
   const seen = new Set();
   for (const [no, name] of groups) {
     if (seen.has(no)) continue; seen.add(no);
@@ -88,14 +111,18 @@ try {
     const id = sectorNames.length; sectorNames.push(name);
     for (const m of page.matchAll(/code=(\d{6})/g)) { const si = bySym.get(m[1]); if (si !== undefined && sectorOf[si] < 0) sectorOf[si] = id; }
   }
-} catch (e) { sectorError = String(e).slice(0, 200); log('sectors failed', sectorError); }
+}
+try { await sectorsFromKrx(); } catch (e) { sectorTry.push(`krx error ${String(e).slice(0, 120)}`); }
+if (sectorNames.length < 10) { try { await sectorsFromNaver(); } catch (e) { sectorTry.push(`naver error ${String(e).slice(0, 120)}`); } }
+sectorError = sectorNames.length < 10 ? sectorTry.join(' | ').slice(0, 900) : '';
 const sectorMapped = [...sectorOf].filter((x) => x >= 0).length;
 log('sectors', sectorNames.length, 'mapped', sectorMapped);
 
 // ---------- features (point in time)
 for (const s of stocks) {
   const { C, V, H } = s;
-  for (const k of ['tv20', 'vol60', 'hi52', 'r5', 'r20', 'max20', 'hi20', 'vr', 'f5']) s[k] = new Float32Array(T).fill(NaN);
+  for (const k of ['tv20', 'vol60', 'hi52', 'r5', 'r20', 'max20', 'hi20', 'vr', 'f5', 'f20', 'r1', 'gap']) s[k] = new Float32Array(T).fill(NaN);
+  s.lastNH = new Int32Array(T).fill(-9999); s.newHigh = new Uint8Array(T); s.earnPos = new Uint8Array(T);
   s.n = new Int32Array(T);
   let cnt = 0;
   for (let t = 0; t < T; t++) {
@@ -116,7 +143,12 @@ for (const s of stocks) {
     s.hi52[t] = C[t] / hi;
     let h20 = 0; for (let k = t - 20; k < t; k++) if (C[k] > h20) h20 = C[k];
     s.hi20[t] = C[t] / h20; // > 1 means a new 20-session closing high
-    s.r5[t] = C[t] / C[t - 5] - 1; s.r20[t] = C[t] / C[t - 20] - 1;
+    s.r5[t] = C[t] / C[t - 5] - 1; s.r20[t] = C[t] / C[t - 20] - 1; s.r1[t] = C[t] / C[t - 1] - 1; s.gap[t] = s.O[t] / C[t - 1] - 1;
+    let prevHi = 0; for (let k = t - 251; k < t; k++) if (C[k] > prevHi) prevHi = C[k];
+    s.lastNH[t] = s.lastNH[t - 1];
+    if (C[t] > prevHi) { s.newHigh[t] = s.lastNH[t - 1] < t - 60 ? 1 : 0; s.lastNH[t] = t; }
+    if (s.fn) { let f = 0, k20 = 0; for (let k = t - 19; k <= t; k++) if (!Number.isNaN(s.fn[k])) { f += s.fn[k]; k20++; } if (k20 >= 15 && vs > 0) s.f20[t] = f / vs; }
+    if (s.earn) { for (let d = t - 1; d >= t - 60 && d > 1; d--) if (s.earn[d] && d + 1 <= t) { s.earnPos[t] = s.C[d + 1] / s.C[d - 1] - KC[d + 1] / KC[d - 1] > 0.02 ? 1 : 0; break; } }
     if (s.fn) { let f = 0, k5 = 0; for (let k = t - 4; k <= t; k++) if (!Number.isNaN(s.fn[k])) { f += s.fn[k]; k5++; } if (k5 >= 4 && vs > 0) s.f5[t] = f / (vs / 4); }
   }
 }
@@ -144,10 +176,27 @@ const families = {
   foreign: { name: '외국인 5일 순매수 상위', src: 'Choe·Kho·Stulz 1999; 그노몬 20일 IC +0.006', needs: 'flow', list: (u, t) => u.filter((si) => stocks[si].f5[t] > 0.05).sort((a, b) => stocks[b].f5[t] - stocks[a].f5[t]) },
   sector5: { name: '섹터 순환(5일 강한 업종의 대장주)', src: 'Moskowitz·Grinblatt 1999', needs: 'sector', list: (u, t) => sectorList(u, t, 5) },
   sector20: { name: '섹터 순환(20일 강한 업종의 대장주)', src: 'Moskowitz·Grinblatt 1999', needs: 'sector', list: (u, t) => sectorList(u, t, 20) },
+  switch: { name: '국면 전환(상승장 추세, 하락장 단기 반전)', src: 'Daniel·Moskowitz 2016(모멘텀 붕괴), 국면 전환', list: (u, t) => (KC[t] > KMA60[t] ? families.trend2.list(u, t) : families.reversal.list(u, t)) },
+  pullback: { name: '눌림목(52주 고가 90% 위, 5일 -2~-8%)', src: '추세 속 단기 조정 매수', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.hi52[t] >= 0.9 && s.r5[t] <= -0.02 && s.r5[t] >= -0.08 && s.r20[t] > 0; }).sort((a, b) => stocks[b].hi52[t] - stocks[a].hi52[t]) },
+  newhigh: { name: '52주 신고가 첫날(60일 만의 첫 신고가)', src: 'George·Hwang 2004; 신고가 돌파', list: (u, t) => u.filter((si) => stocks[si].newHigh[t]).sort((a, b) => stocks[b].vr[t] - stocks[a].vr[t]) },
+  volearly: { name: '거래대금 급증 초기(거래량 3배, 당일 0~+5%)', src: 'Gervais·Kaniel·Mingelgrin 2001(고거래량 프리미엄)', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.vr[t] >= 3 && s.r1[t] >= 0 && s.r1[t] <= 0.05 && s.r20[t] < 0.1; }).sort((a, b) => stocks[b].vr[t] - stocks[a].vr[t]) },
+  gapup: { name: '갭 상승 +3% 유지 다음 날', src: '갭 지속', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.gap[t] >= 0.03 && s.C[t] > s.O[t]; }).sort((a, b) => stocks[b].gap[t] - stocks[a].gap[t]) },
+  gapdown: { name: '갭 하락 -3% 뒤 양봉 다음 날', src: '갭 메우기', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.gap[t] <= -0.03 && s.C[t] > s.O[t]; }).sort((a, b) => stocks[a].gap[t] - stocks[b].gap[t]) },
+  trend3: { name: '52주 고가 + 20일 상승률 + 낮은 변동성 섞기', src: '여러 신호 섞기', list: (u, t) => { const a = [...u].sort((x, y) => stocks[y].hi52[t] - stocks[x].hi52[t]); const b = [...u].sort((x, y) => stocks[y].r20[t] - stocks[x].r20[t]); const c = [...u].sort((x, y) => stocks[x].vol60[t] - stocks[y].vol60[t]); const sc = new Map(); a.forEach((si, i) => sc.set(si, i)); b.forEach((si, i) => sc.set(si, sc.get(si) + i)); c.forEach((si, i) => sc.set(si, sc.get(si) + i)); return [...u].sort((x, y) => sc.get(x) - sc.get(y)); } },
+  trendflow: { name: '추세 조합 + 외국인 20일 순매수 플러스만', src: '추세 + 수급 확인', needs: 'flow', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].f20[t] > 0) },
+  trendearn: { name: '추세 조합, 최근 실적 반응 좋은 종목 먼저', src: '추세 + PEAD', needs: 'earn', list: (u, t) => { const l = families.trend2.list(u, t); return [...l.filter((si) => stocks[si].earnPos[t]), ...l.filter((si) => !stocks[si].earnPos[t])]; } },
+  rssector: { name: '업종 대비 상대강도(20일)', src: '업종 상대강도', needs: 'sector', list: (u, t) => rsSector(u, t) },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
 const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t])) l.push(si); } return l; };
 let liveCache = new Map();
+function rsSector(u, t) {
+  if (!sectorNames.length) return [];
+  const all = liveCache.get(t) ?? live(t);
+  const sum = new Float64Array(sectorNames.length), cnt = new Int32Array(sectorNames.length);
+  for (const si of all) { const g = sectorOf[si]; if (g < 0) continue; const r = stocks[si].r20[t]; if (Number.isNaN(r)) continue; sum[g] += Math.max(-0.5, Math.min(0.5, r)); cnt[g]++; }
+  return u.filter((si) => sectorOf[si] >= 0 && cnt[sectorOf[si]] >= 5 && stocks[si].r20[t] > 0).map((si) => [si, stocks[si].r20[t] - sum[sectorOf[si]] / cnt[sectorOf[si]]]).sort((a, b) => b[1] - a[1]).map((z) => z[0]);
+}
 function sectorList(u, t, L) {
   if (!sectorNames.length) return [];
   const all = liveCache.get(t) ?? live(t);
@@ -182,7 +231,7 @@ log('candidates');
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
   let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0;
-  const risk = vr.risk ?? RISK, w0 = vr.allin ? CAP : Math.min(vr.cap ?? CAP, risk / vr.stop);
+  const risk = vr.risk ?? RISK, wBase = vr.allin ? CAP : Math.min(vr.cap ?? CAP, risk / vr.stop);
   const sell = (p, px, t, why) => { const net = p.q * px * (1 - SLIP) * (1 - FEE - TAX); cash += net; trades?.push({ in: cal[p.t], ret: net / p.cost - 1, why }); };
   const signals = (t, eq) => {
     const draw = vr.allin ? 0 : eq - 1;
@@ -194,7 +243,8 @@ function contest(vr, start, trades) {
     const held = new Set(pos.map((p) => p.si));
     const room = SLOTS - pos.length;
     const scale = draw <= -0.03 ? 0.5 : 1;
-    return list.filter((si) => !held.has(si)).slice(0, Math.max(0, room)).map((si) => ({ si, w: w0 * scale }));
+    const vt = vr.voltgt ? Math.max(0.5, Math.min(1.5, 0.01 / (KVOL[t] || 0.01))) : 1;
+    return list.filter((si) => !held.has(si)).slice(0, Math.max(0, room)).map((si) => ({ si, w: Math.min(vr.cap ?? CAP, wBase * vt) * scale }));
   };
   queue = signals(start - 1, 1);
   for (let t = start; t <= end; t++) {
@@ -235,6 +285,27 @@ function indexContest(start, mode) {
   const end = start + WINDOW - 1, k = KC[end] / KC[start - 1] - 1;
   if (mode === 'idx') return { ret: idxRet(start), kospi: k, maxDD: 0, expo: 1 };
   if (mode === 'idx60') return KC[start - 1] > KMA60[start - 1] ? { ret: idxRet(start), kospi: k, maxDD: 0, expo: 1 } : { ret: 0, kospi: k, maxDD: 0, expo: 0 };
+  if (mode === 'dual') {
+    // hold whichever of KOSPI and KOSDAQ rose more over 60 sessions, if it rose; else cash
+    const rk = KC[start - 1] / KC[start - 61] - 1, rq = QC[start - 1] / QC[start - 61] - 1;
+    if (!(Math.max(rk, Number.isNaN(rq) ? -1 : rq) > 0)) return { ret: 0, kospi: k, maxDD: 0, expo: 0 };
+    if (rk >= rq || Number.isNaN(rq)) return { ret: idxRet(start), kospi: k, maxDD: 0, expo: 1 };
+    const o = QO[start] > 0 ? QO[start] : QC[start - 1];
+    return { ret: (QC[end] / o) * (1 - ETF_SLIP) ** 2 * (1 - FEE) ** 2 - 1, kospi: k, maxDD: 0, expo: 1 };
+  }
+  if (mode === 'tom') {
+    // turn of the month: hold only on the last 2 and first 3 sessions of a month
+    let eq = 1, inMkt = false, ex = 0;
+    const tomDay = (t) => { const m = Math.floor(cal[t] / 100); const next = t + 1 < T ? Math.floor(cal[t + 1] / 100) : m, next2 = t + 2 < T ? Math.floor(cal[t + 2] / 100) : m; const p1 = Math.floor(cal[t - 1] / 100), p2 = Math.floor(cal[t - 2] / 100), p3 = Math.floor(cal[t - 3] / 100); return next !== m || next2 !== m || p1 !== m || p2 !== m || p3 !== m; };
+    for (let t = start; t <= end; t++) {
+      const want = tomDay(t);
+      if (want && !inMkt) { eq *= (1 - ETF_SLIP) * (1 - FEE) * KC[t] / (KO[t] > 0 ? KO[t] : KC[t - 1]); inMkt = true; ex++; continue; }
+      if (!want && inMkt) { eq *= ((KO[t] > 0 ? KO[t] : KC[t - 1]) / KC[t - 1]) * (1 - ETF_SLIP) * (1 - FEE); inMkt = false; continue; }
+      if (inMkt) { eq *= KC[t] / KC[t - 1]; ex++; }
+    }
+    if (inMkt) eq *= (1 - ETF_SLIP) * (1 - FEE);
+    return { ret: eq - 1, kospi: k, maxDD: 0, expo: ex / WINDOW };
+  }
   // daily: hold the next session when the close is above the 20-day average, pay costs on each switch
   let eq = 1, inMkt = false, ex = 0;
   for (let t = start; t <= end; t++) {
@@ -270,7 +341,7 @@ for (const vr of variants) {
   if (vr.id % 36 === 35) log('variant', vr.id + 1, '/', variants.length);
 }
 const idxRows = {};
-for (const m of ['idx', 'idx60', 'idx20d']) idxRows[m] = starts.map((s) => ({ d: cal[s], s, ...indexContest(s, m) }));
+for (const m of ['idx', 'idx60', 'idx20d', 'dual', 'tom']) idxRows[m] = starts.map((s) => ({ d: cal[s], s, ...indexContest(s, m) }));
 log('index');
 
 // rivals: random teams per start, two styles: same brakes (stop 7%) and all-in (5 x 20%, no stop, hold to the end)
@@ -309,6 +380,8 @@ function chainStats(rows, from, to) {
   return { contests: picked.length, total: eq - 1, kospiTotal: k - 1, cagr: years ? eq ** (1 / years) - 1 : NaN, kospiCagr: years ? k ** (1 / years) - 1 : NaN, maxDD: dd };
 }
 
+function tStat(rows, f) { const pts = []; let next = -1; for (const r of rows) if (r.s >= next) { pts.push(f(r)); next = r.s + WINDOW; } const m = mean(pts), d = sd(pts); return pts.length > 2 && d > 0 ? m / (d / Math.sqrt(pts.length)) : NaN; }
+function stability(fam) { const rs = results.filter((r) => r.fam === fam); return { n: rs.length, testPos: rs.filter((r) => r.test.meanRet > 0).length / (rs.length || 1), bothPos: rs.filter((r) => r.test.meanRet > 0 && r.train.meanRet > 0).length / (rs.length || 1), trainPos: rs.filter((r) => r.train.meanRet > 0).length / (rs.length || 1) }; }
 // pick per family on its training contests: best mean return with at most 15% of contests losing 5%+
 const picks = [];
 for (const fam of famKeys) {
@@ -321,24 +394,30 @@ for (const fam of famKeys) {
 // mixed: half in the KOSPI sleeve, half in the family's pick (sleeves run side by side)
 const mixRows = (rows) => rows.map((r) => ({ ...r, ret: 0.5 * idxRet(r.s) + 0.5 * r.ret, expo: 0.5 + 0.5 * r.expo }));
 const table = [];
+const rowsByKey = new Map();
 const addRow = (key, name, src, rows, vr) => {
+  rowsByKey.set(key, rows);
   const test = rows.filter((r) => r.d >= SPLIT), train = rows.filter((r) => r.d < SPLIT);
   table.push({ key, name, src, variant: vr ? { hold: vr.hold, stop: vr.stop, regime: vr.regime, nomax: vr.nomax } : null, train: summarize(train), test: summarize(test),
     luckBrake: rankStats(test, rivalBrake), luckAllin: rankStats(test, rivalAllin),
     chainTest: chainStats(rows, SPLIT, 99999999), chainAll: chainStats(rows, 0, 99999999),
     corrKospi: (() => { const a = test.map((r) => r.ret), b = test.map((r) => r.kospi); const ma = mean(a), mb = mean(b); const c = mean(a.map((x, i) => (x - ma) * (b[i] - mb))); return c / (sd(a) * sd(b) || 1); })(),
-    nToTell: (() => { const s = summarize(test); return s.meanEx > 0 ? Math.ceil((1.96 * s.sdEx / s.meanEx) ** 2) : null; })() });
+    nToTell: (() => { const s = summarize(test); return s.meanEx > 0 ? Math.ceil((1.96 * s.sdEx / s.meanEx) ** 2) : null; })(),
+    tRandom: tStat(test, (r) => r.ret - mean(rivalBrake.get(r.s) ?? [0])), tKospi: tStat(test, (r) => r.ret - r.kospi),
+    stable: vr && vr.fam ? stability(vr.fam) : null });
 };
 addRow('idx', '코스피 지수(ETF로 보유)', '패시브', idxRows.idx);
 addRow('idx60', '코스피, 60일선 위일 때만', 'Faber 2007; Moskowitz 외 2012', idxRows.idx60);
 addRow('idx20d', '코스피, 매일 20일선 위일 때만', '추세 추종(일간)', idxRows.idx20d);
+if (KD) addRow('dual', '코스피·코스닥 중 60일 강한 쪽(둘 다 약하면 현금)', 'Antonacci 듀얼 모멘텀', idxRows.dual);
+addRow('tom', '코스피, 월말 2일·월초 3일만', 'Ariel 1987(월초 효과)', idxRows.tom);
 for (const p of picks) { const rows = runs.get(p.id); addRow(p.fam, families[p.fam].name, families[p.fam].src, rows, p); addRow(p.fam + '+idx', `${families[p.fam].name} 절반 + 코스피 절반`, '코어·위성', mixRows(rows), p); }
 // sensitivity on each pick: idle cash parked in the KOSPI, and 2% instead of 1% account risk per trade
 const sens = [];
-for (const p of picks) for (const [tag, extra] of [['fill', { fill: true }], ['risk2', { risk: 0.02 }], ['risk2fill', { risk: 0.02, fill: true }]]) {
+for (const p of picks) for (const [tag, extra] of [['risk2', { risk: 0.02 }], ...(p.fam === 'trend2' ? [['risk2vt', { risk: 0.02, voltgt: true }]] : [])]) {
   const vr = { ...p, ...extra }; const from = families[p.fam].needs && families[p.fam].needs !== 'sector' ? FLOW_FROM : 0;
   const rows = starts.filter((s) => cal[s] >= from).map((s) => ({ d: cal[s], s, ...contest(vr, s) }));
-  const label = tag === 'fill' ? '남는 현금은 코스피' : tag === 'risk2' ? '거래당 위험 2%' : '거래당 위험 2% + 남는 현금은 코스피';
+  const label = tag === 'risk2' ? '거래당 위험 2%' : '거래당 위험 2% + 시장 변동성 맞춤';
   addRow(`${p.fam}~${tag}`, `${families[p.fam].name} · ${label}`, families[p.fam].src, rows, p);
   sens.push(`${p.fam}~${tag}`);
 }
@@ -368,27 +447,36 @@ const bestTest = famKeys.filter((f) => f !== 'random').map((fam) => { const rs =
 log('tables');
 
 await mkdir(OUT, { recursive: true });
-const out = { method: 'gnm-hackathon-strategies-v3', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
+const out = { method: 'gnm-hackathon-strategies-v4', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
   params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, table, bestTest, variants: results };
 await writeFile(join(OUT, 'strategies.json'), JSON.stringify(out));
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const vdesc = (v) => (v ? `보유 ${v.hold}일, 손절 ${Math.round(v.stop * 100)}%${v.regime ? ', 코스피 60일선 위에서만' : ''}${v.nomax ? ', 최근 급등주 제외' : ''}` : '-');
+// windows that start on the 4th session after the Lunar New Year holiday, like 2027-02-15 after 2027-02-06~09
+const SEOL = [20160208, 20170128, 20180216, 20190205, 20200125, 20210212, 20220201, 20230122, 20240210, 20250129, 20260217];
+const seolStarts = SEOL.map((d) => { const i = cal.findIndex((x) => x > d); return i < 0 ? -1 : i + 3; }).filter((i) => i > 262 && i + WINDOW - 1 < T);
+const seolKeys = ['idx', 'trend2', 'trend2~risk2', 'mom20', 'hi52', 'switch', 'pullback'].filter((k) => rowsByKey.has(k));
+const seol = seolKeys.map((k) => { const rows = rowsByKey.get(k); const byS = new Map(rows.map((r) => [r.s, r])); return { key: k, name: table.find((r) => r.key === k)?.name ?? k, vals: seolStarts.map((s) => byS.get(s)?.ret ?? NaN) }; });
+const main = table.filter((r) => !r.key.includes('~') && !r.key.startsWith('sweep') && !r.key.endsWith('+idx'));
+const r2 = (k) => table.find((r) => r.key === `${k}~risk2`);
+const f2 = (x) => (Number.isFinite(x) ? x.toFixed(1) : '-');
 const md = [
   `# 해커톤 전략 비교 백테스트 (${out.madeAt.slice(0, 10)})`, '',
-  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, 거래대금 상위 ${UNIVERSE}종목, 최대 ${SLOTS}종목, 손절 시 계좌 -1%가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류)${sectorError ? `, 업종 가져오기 실패: ${sectorError}` : ''}.`, '',
-  `변형 ${variants.length}개(전략마다 보유 3·5·9일 × 손절 5·7·10% × 코스피 60일선 필터 × 급등주 제외).`, '',
-  '## 시험 구간(2023~) 9거래일 대회', '',
-  '| 전략 | 고른 변형 | 대회 수 | 평균 | 중앙값 | 표준편차 | 하위 10% | 상위 10% | 코스피 대비 | 코스피 이긴 비율 | -5%↓ 비율 | 투자 비중 |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
-  ...table.map((r) => `| ${r.name} | ${vdesc(r.variant)} | ${r.test.n} | ${pc(r.test.meanRet)} | ${pc(r.test.medianRet)} | ${pc(r.test.sd)} | ${pc(r.test.p10)} | ${pc(r.test.p90)} | ${pc(r.test.meanEx)} | ${pc(r.test.beat)} | ${pc(r.test.lossOver5)} | ${pc(r.test.meanExpo)} |`), '',
-  '## 고른 구간(~2022)', '', '| 전략 | 평균 | 코스피 대비 | 코스피 이긴 비율 |', '| --- | ---: | ---: | ---: |', ...table.map((r) => `| ${r.name} | ${pc(r.train.meanRet)} | ${pc(r.train.meanEx)} | ${pc(r.train.beat)} |`), '',
-  '## 운의 몫: 무작위로 고르는 경쟁 9팀과 겨뤘을 때(시험 구간)', '', '실력 차이가 없으면 1등 10%, 3위 안 30%예요.', '',
-  '| 전략 | 1등(경쟁팀도 손절) | 3위 안 | 평균 순위 | 1등(경쟁팀 공격형) | 3위 안 | 코스피와 상관 | 우위를 95%로 확인하는 데 필요한 대회 수 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
-  ...table.map((r) => `| ${r.name} | ${pc(r.luckBrake.first)} | ${pc(r.luckBrake.top3)} | ${r.luckBrake.meanRank.toFixed(2)} | ${pc(r.luckAllin.first)} | ${pc(r.luckAllin.top3)} | ${r.corrKospi.toFixed(2)} | ${r.nToTell ?? '우위 없음'} |`), '',
-  '## 긴 기간: 같은 규칙으로 9거래일 대회를 이어 붙였을 때', '', '| 전략 | 2023~ 누적 | 2023~ 연환산 | 코스피 연환산 | 2023~ 최대 낙폭 | 전체 기간 연환산 | 코스피 연환산 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
-  ...table.map((r) => `| ${r.name} | ${pc(r.chainTest.total)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.kospiCagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.kospiCagr)} |`), '',
+  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, 거래대금 상위 ${UNIVERSE}종목, 최대 ${SLOTS}종목, 손절 시 계좌 -1%(또는 -2%)가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류)${sectorError ? `. 업종 실패: ${sectorError}` : ''}.`, '',
+  `시험한 전략 가족 ${famKeys.length - 1}개 + 지수 방식 ${KD ? 5 : 4}개, 변형 ${variants.length}개(가족마다 보유 3·5·9일 × 손절 5·7·10% × 코스피 60일선 필터 × 급등주 제외 = 36개). 시험 수가 많아 운 좋은 결과가 섞이기 쉬우니, t값(겹치지 않는 대회만, 3 넘어야 믿을 만함: Harvey·Liu·Zhu 2016)과 이웃 변형 안정성을 같이 봐요.`, '',
+  '## 전체 비교 (시험 구간 2023~)', '',
+  '| 전략 | 고른 변형 | 고른 구간 평균 | 시험 평균(1%) | 시험 평균(2%) | 1등 확률(2%) | -5%↓(2%) | 무작위팀 대비 t(1%) | 코스피 대비 t(2%) | 36변형 중 시험 플러스 | 두 구간 모두 플러스 | 전체 연환산(1%) | 전체 낙폭(1%) |',
+  '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...main.map((r) => { const x = r2(r.key); return `| ${r.name} | ${vdesc(r.variant)} | ${pc(r.train.meanRet)} | ${pc(r.test.meanRet)} | ${x ? pc(x.test.meanRet) : '-'} | ${pc((x ?? r).luckBrake.first)} | ${pc((x ?? r).test.lossOver5)} | ${f2(r.tRandom)} | ${f2((x ?? r).tKospi)} | ${r.stable ? pc(r.stable.testPos) : '-'} | ${r.stable ? pc(r.stable.bothPos) : '-'} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} |`; }), '',
+  '지수 방식과 무작위는 거래당 위험이 없어 (2%) 칸에 같은 값을 적었어요.', '',
+  '## 거래당 위험 2% 세부 (시험 구간)', '', '| 설정 | 평균 | 중앙값 | 표준편차 | 하위 10% | 1등(손절형 상대) | 1등(공격형 상대) | 3위 안 | 2023~ 연환산 | 2023~ 낙폭 | 전체 연환산 | 전체 낙폭 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...table.filter((r) => r.key.includes('~')).map((r) => `| ${r.name} | ${pc(r.test.meanRet)} | ${pc(r.test.medianRet)} | ${pc(r.test.sd)} | ${pc(r.test.p10)} | ${pc(r.luckBrake.first)} | ${pc(r.luckAllin.first)} | ${pc(r.luckBrake.top3)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} |`), '',
+  '## 설 연휴 뒤 넷째 거래일에 시작한 9거래일 (2027년 대회 2/15와 같은 자리, 해마다 1번)', '',
+  `| 전략 | ${seolStarts.map((s) => cal[s]).join(' | ')} | 평균 |`, `| --- | ${seolStarts.map(() => '---:').join(' | ')} | ---: |`,
+  ...seol.map((x) => `| ${x.name} | ${x.vals.map(pc).join(' | ')} | ${pc(mean(x.vals.filter(Number.isFinite)))} |`), '',
   '## 거래당 위험 넓혀 보기 (52주 고가 + 20일 상승률, 보유 9일, 60일선 필터, 급등주 제외, 한 종목 최대 40%)', '',
-  '| 설정 | 시험 평균 | 중앙값 | 표준편차 | 하위 10% | -5%↓ 비율 | 투자 비중 | 1등(손절형 상대) | 1등(공격형 상대) | 3위 안 | 2023~ 연환산 | 2023~ 낙폭 | 전체 연환산 | 전체 낙폭 | 고른 구간 평균 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
-  ...sweep.map((w) => table.find((r) => r.key === w.key)).filter(Boolean).map((r) => `| ${r.name} | ${pc(r.test.meanRet)} | ${pc(r.test.medianRet)} | ${pc(r.test.sd)} | ${pc(r.test.p10)} | ${pc(r.test.lossOver5)} | ${pc(r.test.meanExpo)} | ${pc(r.luckBrake.first)} | ${pc(r.luckAllin.first)} | ${pc(r.luckBrake.top3)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} | ${pc(r.train.meanRet)} |`), '',
+  '| 설정 | 시험 평균 | 하위 10% | -5%↓ 비율 | 1등(손절형 상대) | 3위 안 | 2023~ 연환산 | 2023~ 낙폭 | 전체 연환산 | 전체 낙폭 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...sweep.map((w) => table.find((r) => r.key === w.key)).filter(Boolean).map((r) => `| ${r.name} | ${pc(r.test.meanRet)} | ${pc(r.test.p10)} | ${pc(r.test.lossOver5)} | ${pc(r.luckBrake.first)} | ${pc(r.luckBrake.top3)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} |`), '',
   '## 시험 구간을 보고 골랐다면(과최적화 확인)', '', '| 전략 | 변형 수 | 시험 구간 최고 변형 평균 | 미리 고른 변형 평균 |', '| --- | ---: | ---: | ---: |', ...bestTest.map((b) => `| ${families[b.fam].name} | ${b.nVariants} | ${pc(b.test)} | ${pc(b.chosen)} |`),
 ].join('\n');
 await writeFile(join(OUT, 'strategies.md'), md + '\n');
