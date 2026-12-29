@@ -334,3 +334,4 @@
 {"series":"VIXCLS","date":"2026-12-22","value":17.35,"source":"fred:csv","retrievedAt":"2026-12-23T16:49:41.261Z"}
 {"series":"VIXCLS","date":"2026-12-23","value":15.68,"source":"fred:csv","retrievedAt":"2026-12-24T16:45:23.743Z"}
 {"series":"VIXCLS","date":"2026-12-24","value":14.82,"source":"fred:csv","retrievedAt":"2026-12-28T20:16:12.249Z"}
+{"series":"VIXCLS","date":"2026-12-28","value":15.43,"source":"fred:csv","retrievedAt":"2026-12-29T17:29:44.232Z"}
