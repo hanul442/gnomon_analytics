@@ -1025,3 +1025,4 @@
 {"symbol":"GOOG.O","date":"2026-12-28","open":285.47,"high":287,"low":283.04,"close":285.76,"volume":13595948,"source":"naver:world:day","retrievedAt":"2026-12-29T09:30:49.687Z"}
 {"symbol":"GOOG.O","date":"2026-12-29","open":284.89,"high":286.2,"low":280.74,"close":282.725,"volume":5962288,"source":"naver:world:day","retrievedAt":"2026-12-29T17:29:44.232Z"}
 {"symbol":"GOOG.O","date":"2026-12-29","open":284.89,"high":286.2,"low":280.74,"close":281.655,"volume":8898934,"source":"naver:world:day","retrievedAt":"2026-12-29T19:54:01.039Z"}
+{"symbol":"GOOG.O","date":"2026-12-29","open":284.818,"high":286.2,"low":280.74,"close":281.75,"volume":13239897,"source":"naver:world:day","retrievedAt":"2026-12-29T21:32:21.127Z"}

@@ -319,3 +319,4 @@
 {"series":"DGS10","date":"2026-12-22","value":5.02,"source":"fred:csv","retrievedAt":"2026-12-24T09:30:50.885Z"}
 {"series":"DGS10","date":"2026-12-23","value":5.03,"source":"fred:csv","retrievedAt":"2026-12-28T22:21:40.160Z"}
 {"series":"DGS10","date":"2026-12-24","value":5.04,"source":"fred:csv","retrievedAt":"2026-12-28T22:21:40.160Z"}
+{"series":"DGS10","date":"2026-12-28","value":5.04,"source":"fred:csv","retrievedAt":"2026-12-29T21:32:21.127Z"}

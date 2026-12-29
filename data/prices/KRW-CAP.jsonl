@@ -185,3 +185,4 @@
 {"symbol":"KRW-CAP","date":"2026-12-29","open":134,"high":135,"low":133,"close":134,"volume":5989278.72193569,"source":"upbit:candles:days","retrievedAt":"2026-12-29T09:30:49.687Z"}
 {"symbol":"KRW-CAP","date":"2026-12-29","open":134,"high":142,"low":131,"close":141,"volume":33536987.03896658,"source":"upbit:candles:days","retrievedAt":"2026-12-29T17:29:44.232Z"}
 {"symbol":"KRW-CAP","date":"2026-12-29","open":134,"high":142,"low":131,"close":141,"volume":34362479.42539283,"source":"upbit:candles:days","retrievedAt":"2026-12-29T19:54:01.039Z"}
+{"symbol":"KRW-CAP","date":"2026-12-29","open":134,"high":142,"low":131,"close":140,"volume":35518764.0079724,"source":"upbit:candles:days","retrievedAt":"2026-12-29T21:32:21.127Z"}
