@@ -134,3 +134,5 @@
 {"symbol":"035420","receiptNo":"20261217000387","date":"2026-12-17","reporter":"유봉석","position":"CRO","isExec":true,"isMajor":false,"shares":10720,"delta":7000,"ratio":0.01,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"035420","receiptNo":"20261217000379","date":"2026-12-17","reporter":"현동석","position":"리더","isExec":true,"isMajor":false,"shares":1958,"delta":800,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
 {"symbol":"035420","receiptNo":"20261217000401","date":"2026-12-17","reporter":"김희철","position":"사내이사/CFO","isExec":true,"isMajor":false,"shares":4806,"delta":3000,"ratio":0,"retrievedAt":"2026-12-18T09:31:03.142Z"}
+{"symbol":"035420","receiptNo":"20261229000479","date":"2026-12-29","reporter":"이정안","position":"리더","isExec":true,"isMajor":false,"shares":1496,"delta":-2112,"ratio":0,"retrievedAt":"2026-12-29T09:30:49.687Z"}
+{"symbol":"035420","receiptNo":"20261229000487","date":"2026-12-29","reporter":"하재영","position":"리더","isExec":true,"isMajor":false,"shares":149,"delta":149,"ratio":0,"retrievedAt":"2026-12-29T09:30:49.687Z"}

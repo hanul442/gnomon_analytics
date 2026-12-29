@@ -1,1 +1,3 @@
 {"symbol":"KRW-CAP","date":"2026-10-11","close":126,"method":"gnm-paper-v1","recordedAt":"2026-10-11T09:10:25.696Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-CAP","date":"2026-12-29","close":134,"method":"gnm-paper-v1","recordedAt":"2026-12-29T09:30:49.687Z","follower":"hold","label":"매수 후 보유","position":1,"basis":"기준선"}
+{"symbol":"KRW-CAP","date":"2026-12-29","close":134,"method":"gnm-paper-v1","recordedAt":"2026-12-29T09:30:49.687Z","follower":"champion","label":"전략 챔피언","position":0,"basis":"볼린저 반등"}

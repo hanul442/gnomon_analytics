@@ -16,3 +16,4 @@
 {"symbol":"353200","receiptNo":"20261116001764","date":"2026-11-16","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":5039896,"delta":5039896,"ratio":9.78,"retrievedAt":"2026-11-16T19:47:14.862Z"}
 {"symbol":"353200","receiptNo":"20261202000399","date":"2026-12-02","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":4898700,"delta":-141196,"ratio":9.51,"retrievedAt":"2026-12-02T09:30:52.907Z"}
 {"symbol":"353200","receiptNo":"20261209000009","date":"2026-12-09","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":4990607,"delta":4990607,"ratio":9.69,"retrievedAt":"2026-12-09T00:57:37.928Z"}
+{"symbol":"353200","receiptNo":"20261229000495","date":"2026-12-29","reporter":"국민연금공단","position":"-","isExec":false,"isMajor":true,"shares":4958510,"delta":-32097,"ratio":9.63,"retrievedAt":"2026-12-29T09:30:49.687Z"}
