@@ -84,7 +84,7 @@ export const ALL10: RangeCfg = { ...CURRENT_RANGE, top: 0, minTv: 10, active5: t
 const OFF = { on: false, idx: 1 as const, n: 60 };
 export const PRESETS: { id: string; label: string; note: string; config: Config }[] = [
   { id: 'current', label: '지금 규칙(추세+외국인)', note: '거래대금 상위 100 · 52주 고가+20일 상승 순 · 외국인 20일 순매수 · 9일 · 손절 7%', config: CURRENT_RULE },
-  { id: 'trendAll', label: '추세+외국인(5일 보유)', note: '조사 전 종목판(10억 이상 중 거래대금 상위 100): 5일 보유 · 손절 7% · 위험 2%', config: { ...CURRENT_RULE, range: { ...ALL10, top: 100 }, hold: 5 } },
+  { id: 'trendAll', label: '추세+외국인(전 종목, 5일 보유)', note: '조사 전 종목판(20일 평균 거래대금 10억 이상): 5일 보유 · 손절 7% · 위험 2%', config: { ...CURRENT_RULE, range: ALL10, hold: 5 } },
   { id: 'boxIn', label: '횡보 박스(40일 ±5%+60일선 위)', note: '조사 횡보 변형 중 시험 구간이 고른 편 · 9일 · 손절 5%', config: { ...CURRENT_RULE, range: ALL10, rank: [], filters: [{ k: 'aboveMA', n: 60, op: 'is', v: 0 }], signals: [sig('boxIn', [40, 5, 0])], hold: 9, stop: 0.05 } },
   { id: 'pull', label: '눌림(+10% 뒤 -3~8%, 양봉)', note: '외국인 순매수·120일선 위·20일선 상승·급등주 제외 · 9일 · 손절 10%', config: { ...CURRENT_RULE, range: ALL10, rank: [], filters: [{ k: 'frn', n: 20, op: 'gt', v: 0 }, { k: 'aboveMA', n: 120, op: 'is', v: 0 }, { k: 'slope', n: 20, op: 'gt', v: 0 }, { k: 'spike', n: 20, op: 'lt', v: 15 }], signals: [sig('pull', [10, 3, 8, 1])], hold: 9, stop: 0.1 } },
   { id: 'combo', label: '한서님 조합(일봉)', note: '지금 규칙 후보 안에서 오더블록+잉태형+마더 고점 돌파 뒤 지지(최근 3일). 조사에선 1시간봉이 더 좋았어요', config: { ...CURRENT_RULE, signals: [sig('combo')], signalDays: 3 } },
