@@ -12,8 +12,13 @@ import { join } from 'node:path';
 
 const CACHE = process.argv[2] ?? '.cache/eval';
 const OUT = process.argv[3] ?? 'data/eval/hackathon';
-const WINDOW = 9, SLOTS = 5, UNIVERSE = 300, RISK = 0.01, CAP = 0.2, KEEP = 12;
-const FEE = 0.00015, TAX = 0.0018, SLIP = 0.001, ETF_SLIP = 0.0005;
+// Scenario knobs (한서님 12/30 재시험): UNIV=300 keeps the 300 most traded stocks each day, UNIV=all keeps every stock
+// whose 20-day average trading value is at least MINTV won (default 1e9 = 10억) and that traded every one of the last
+// 5 sessions (a stand-in for trading halts; the cache has no history of 관리·경고 flags). FEE, TAX, SLIP set costs.
+const UNIV = process.env.UNIV ?? '300', MINTV = Number(process.env.MINTV ?? 1e9);
+const TOPN = UNIV === 'all' ? Infinity : 300, TOP100 = UNIV === 'all' ? Infinity : 100;
+const WINDOW = 9, SLOTS = 5, UNIVERSE = TOPN, RISK = 0.01, CAP = 0.2, KEEP = 12;
+const FEE = Number(process.env.FEE ?? 0.00015), TAX = Number(process.env.TAX ?? 0.0018), SLIP = Number(process.env.SLIP ?? 0.001), ETF_SLIP = Math.min(0.0005, SLIP);
 const SPLIT = 20230101, RIVALS = 9, RAND_TEAMS = 40;
 const t0 = Date.now();
 const log = (...a) => console.error(`[${((Date.now() - t0) / 1000).toFixed(0)}s]`, ...a);
@@ -271,8 +276,8 @@ const families = {
   gapdown: { name: '갭 하락 -3% 뒤 양봉 다음 날', src: '갭 메우기', list: (u, t) => u.filter((si) => { const s = stocks[si]; return s.gap[t] <= -0.03 && s.C[t] > s.O[t]; }).sort((a, b) => stocks[a].gap[t] - stocks[b].gap[t]) },
   trend3: { name: '52주 고가 + 20일 상승률 + 낮은 변동성 섞기', src: '여러 신호 섞기', list: (u, t) => { const a = [...u].sort((x, y) => stocks[y].hi52[t] - stocks[x].hi52[t]); const b = [...u].sort((x, y) => stocks[y].r20[t] - stocks[x].r20[t]); const c = [...u].sort((x, y) => stocks[x].vol60[t] - stocks[y].vol60[t]); const sc = new Map(); a.forEach((si, i) => sc.set(si, i)); b.forEach((si, i) => sc.set(si, sc.get(si) + i)); c.forEach((si, i) => sc.set(si, sc.get(si) + i)); return [...u].sort((x, y) => sc.get(x) - sc.get(y)); } },
   trendflow: { name: '추세 조합 + 외국인 20일 순매수 플러스만(수급 자료 종목만, 미래 정보 섞임)', src: '추세 + 수급 확인', needs: 'flow', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].f20[t] > 0) },
-  trend100: { name: '추세 조합, 그날 거래대금 상위 100종목 안에서', src: '추세 조합(수급 비교용 기준)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, 100), t) },
-  trendflow100: { name: '추세 조합 + 외국인 20일 순매수, 그날 상위 100종목 안에서', src: '추세 + 수급 확인(미래 정보 없음)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, 100), t).filter((si) => stocks[si].f20[t] > 0) },
+  trend100: { name: '추세 조합, 그날 거래대금 상위 100종목 안에서', src: '추세 조합(수급 비교용 기준)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, TOP100), t) },
+  trendflow100: { name: '추세 조합 + 외국인 20일 순매수, 그날 상위 100종목 안에서', src: '추세 + 수급 확인(미래 정보 없음)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, TOP100), t).filter((si) => stocks[si].f20[t] > 0) },
   trendearn: { name: '추세 조합, 최근 실적 반응 좋은 종목 먼저', src: '추세 + PEAD', needs: 'earn', list: (u, t) => { const l = families.trend2.list(u, t); return [...l.filter((si) => stocks[si].earnPos[t]), ...l.filter((si) => !stocks[si].earnPos[t])]; } },
   rssector: { name: '업종 대비 상대강도(20일)', src: '업종 상대강도', needs: 'sector', list: (u, t) => rsSector(u, t) },
   harami: { name: '양봉 잉태형(하락 뒤)', src: 'Nison 1991; Marshall·Young·Rose 2006', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t] & 1), t) },
@@ -313,7 +318,7 @@ const families = {
   sc_bonusf: { name: '종목 점수(개수 + 보너스, 외국인·공시 포함) 상위', src: '한서님 제안', needs: 'flow', list: (u, t) => scoreList(u, t, 'bonusf') },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
-const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t])) l.push(si); } return l; };
+const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t]) && (UNIV !== 'all' || (s.tv20[t] >= MINTV && s.V[t] > 0 && s.V[t - 1] > 0 && s.V[t - 2] > 0 && s.V[t - 3] > 0 && s.V[t - 4] > 0))) l.push(si); } return l; };
 let liveCache = new Map();
 // 한서님 12/30: every condition that holds adds a point (OR), stocks meeting several kinds add more (AND),
 // and every stock gets a daily grade S, A+/A0/A-, B+/B0/B-, C, D, E, F by its score rank in the universe.
@@ -389,14 +394,14 @@ for (let t = 253; t < T; t++) {
     cand[t][k] = full.slice(0, KEEP);
     cand[t][k + '|nomax'] = full.filter((si) => !(stocks[si].max20[t] > 0.15)).slice(0, KEEP);
   }
-  cand[t].uni = u;
+  cand[t].uni = u; (globalThis.uSizes ??= []).push(u.length);
 }
-log('candidates');
+log('candidates', 'universe size median', [...globalThis.uSizes].sort((a, b) => a - b)[globalThis.uSizes.length >> 1]);
 
 // ---------- contest engine (same rules as hackathon-backtest.mjs, without the moving-average target)
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
-  let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0;
+  let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0, buys = 0, turn = 0;
   const risk = vr.risk ?? RISK, wBase = vr.allin ? CAP : Math.min(vr.cap ?? CAP, risk / vr.stop);
   const sell = (p, px, t, why) => { const net = p.q * px * (1 - SLIP) * (1 - FEE - TAX); cash += net; trades?.push({ in: cal[p.t], ret: net / p.cost - 1, why }); };
   const signals = (t, eq) => {
@@ -422,7 +427,7 @@ function contest(vr, start, trades) {
       if (amt <= 0.001) continue;
       const px = o * (1 + SLIP);
       if (vr.fill) cash -= amt * (ETF_SLIP + FEE); // sell that much of the index sleeve first
-      cash -= amt; pos.push({ si: b.si, q: amt * (1 - FEE) / px, px, stop: vr.stop >= 1 ? -1 : px * (1 - vr.stop), t, cost: amt });
+      buys++; turn += amt / eqOpen; cash -= amt; pos.push({ si: b.si, q: amt * (1 - FEE) / px, px, stop: vr.stop >= 1 ? -1 : px * (1 - vr.stop), t, cost: amt });
     }
     queue = [];
     if (vr.fill) { const k0 = t === start ? (KO[t] > 0 ? KO[t] : KC[t - 1]) * (1 + ETF_SLIP) : KC[t - 1]; cash *= KC[t] / k0; }
@@ -443,7 +448,7 @@ function contest(vr, start, trades) {
   }
   for (const p of pos) { const s = stocks[p.si]; const c = Number.isNaN(s.C[end]) ? (s.last < end ? s.C[s.last] : p.px) : s.C[end]; sell(p, c, end, 'end'); }
   if (vr.fill) cash *= 1 - ETF_SLIP - FEE;
-  return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD, expo: expo / WINDOW };
+  return { ret: cash - 1, kospi: KC[end] / KC[start - 1] - 1, maxDD, expo: expo / WINDOW, buys, turn };
 }
 // index sleeve: buy the KOSPI (as an ETF) at the first open, sell at the last close; trend version only if above its 60-day average
 const idxRet = (start) => { const end = start + WINDOW - 1; const o = KO[start] > 0 ? KO[start] : KC[start - 1]; return (KC[end] / o) * (1 - ETF_SLIP) ** 2 * (1 - FEE) ** 2 - 1; };
@@ -488,7 +493,7 @@ function indexContest(start, mode) {
 const starts = []; for (let t = 262; t + WINDOW - 1 < T; t++) starts.push(t);
 function summarize(rows) {
   const ex = rows.map((r) => r.ret - r.kospi), ret = rows.map((r) => r.ret);
-  return { n: rows.length, meanRet: mean(ret), medianRet: q(ret, 0.5), sd: sd(ret), p10: q(ret, 0.1), p90: q(ret, 0.9), meanEx: mean(ex), sdEx: sd(ex), beat: ex.filter((e) => e > 0).length / (ex.length || 1), lossOver5: ret.filter((r) => r <= -0.05).length / (ret.length || 1), meanMaxDD: mean(rows.map((r) => r.maxDD)), meanExpo: mean(rows.map((r) => r.expo ?? 1)) };
+  return { n: rows.length, meanRet: mean(ret), medianRet: q(ret, 0.5), sd: sd(ret), p10: q(ret, 0.1), p90: q(ret, 0.9), meanEx: mean(ex), sdEx: sd(ex), beat: ex.filter((e) => e > 0).length / (ex.length || 1), lossOver5: ret.filter((r) => r <= -0.05).length / (ret.length || 1), meanMaxDD: mean(rows.map((r) => r.maxDD)), meanExpo: mean(rows.map((r) => r.expo ?? 1)), meanBuys: mean(rows.map((r) => r.buys ?? 0)), meanTurn: mean(rows.map((r) => r.turn ?? 0)) };
 }
 // flows and filings start in 2020, so their families are chosen on 2020-2022 contests
 const FLOW_FROM = 20200301;
@@ -613,8 +618,9 @@ const bestTest = famKeys.filter((f) => f !== 'random').map((fam) => { const rs =
 log('tables');
 
 await mkdir(OUT, { recursive: true });
-const out = { method: 'gnm-hackathon-strategies-v5', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
-  params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, gradeStats, sigStats: Object.fromEntries(Object.entries(sigStats).map(([k, v]) => [k, { pre: v.pre, post: v.post, days: v.days.size }])), table, bestTest, variants: results };
+const uSz = [...globalThis.uSizes].sort((a, b) => a - b);
+const out = { method: 'gnm-hackathon-strategies-v5', universe: { UNIV, MINTV, median: uSz[uSz.length >> 1], p10: uSz[Math.floor(uSz.length * 0.1)], p90: uSz[Math.floor(uSz.length * 0.9)] }, costs: { FEE, TAX, SLIP, roundTrip: 2 * FEE + TAX + 2 * SLIP }, sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
+  params: { UNIV, MINTV, WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, gradeStats, sigStats: Object.fromEntries(Object.entries(sigStats).map(([k, v]) => [k, { pre: v.pre, post: v.post, days: v.days.size }])), table, bestTest, variants: results };
 await writeFile(join(OUT, 'strategies.json'), JSON.stringify(out));
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const vdesc = (v) => (v ? `보유 ${v.hold}일, 손절 ${Math.round(v.stop * 100)}%${v.regime ? ', 코스피 60일선 위에서만' : ''}${v.nomax ? ', 최근 급등주 제외' : ''}` : '-');
@@ -628,7 +634,8 @@ const r2 = (k) => table.find((r) => r.key === `${k}~risk2`);
 const f2 = (x) => (Number.isFinite(x) ? x.toFixed(1) : '-');
 const md = [
   `# 해커톤 전략 비교 백테스트 (${out.madeAt.slice(0, 10)})`, '',
-  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, 거래대금 상위 ${UNIVERSE}종목, 최대 ${SLOTS}종목, 손절 시 계좌 -1%(또는 -2%)가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류)${sectorError ? `. 업종 실패: ${sectorError}` : ''}.`, '',
+  `**종목 범위: ${UNIV === 'all' ? `전 종목 중 20일 평균 거래대금 ${(MINTV / 1e8).toFixed(0)}억 원 이상·최근 5일 매일 거래(하루 평균 ${out.universe.median}종목)` : '그날 거래대금 상위 300종목'} · 비용: 왕복 ${(out.costs.roundTrip * 100).toFixed(2)}%(수수료 ${(FEE * 100).toFixed(3)}%×2, 세금 ${(TAX * 100).toFixed(2)}%, 슬리피지 ${(SLIP * 100).toFixed(2)}%×2)**`, '',
+  `${S}종목(상장폐지 포함), ${cal[0]}~${cal[T - 1]}. 날마다 9거래일 대회를 새로 시작, ${UNIV === 'all' ? '종목 범위는 맨 위 줄' : `거래대금 상위 ${UNIVERSE}종목`}, 최대 ${SLOTS}종목, 손절 시 계좌 -1%(또는 -2%)가 되게 비중(최대 20%), 하루 -2% 쉬기·누적 -3% 절반·-5% 신규 중단, 비용 포함. 2023년 전 대회로 변형을 고르고(수급·공시는 2020-03~2022), 2023년부터 채점. 수급 ${flowCount}종목, 공시 ${eventCount}종목, 업종 ${sectorNames.length}개(${sectorMapped}종목, 오늘 기준 분류)${sectorError ? `. 업종 실패: ${sectorError}` : ''}.`, '',
   `시험한 전략 가족 ${famKeys.length - 1}개 + 지수 방식 ${KD ? 5 : 4}개, 변형 ${variants.length}개(가족마다 보유 3·5·9일 × 손절 5·7·10% × 코스피 60일선 필터 × 급등주 제외 = 36개). 시험 수가 많아 운 좋은 결과가 섞이기 쉬우니, t값(겹치지 않는 대회만, 3 넘어야 믿을 만함: Harvey·Liu·Zhu 2016)과 이웃 변형 안정성을 같이 봐요.`, '',
   '## 전체 비교 (시험 구간 2023~)', '',
   '| 전략 | 고른 변형 | 고른 구간 평균 | 시험 평균(1%) | 시험 평균(2%) | 1등 확률(2%) | -5%↓(2%) | 무작위팀 대비 t(1%) | 코스피 대비 t(2%) | 36변형 중 시험 플러스 | 두 구간 모두 플러스 | 전체 연환산(1%) | 전체 낙폭(1%) |',
@@ -663,6 +670,6 @@ const md = [
   ...['trend2', 'trendflow100', 'sc_cnt', 'sc_bonus', 'sc_cntf', 'sc_bonusf'].filter((k) => rowsByKey.has(k)).map((k) => { const r = table.find((x) => x.key === k), x2 = r2(k) ?? r, rs = results.filter((v) => v.fam === k); return `| ${r.name} | ${vdesc(r.variant)} | ${pc(r.train.meanRet)} | ${pc(x2.test.meanRet)} | ${pc(mean(rs.map((v) => v.train.meanRet).filter(Number.isFinite)))} → ${pc(mean(rs.map((v) => v.test.meanRet).filter(Number.isFinite)))} | ${r.stable ? pc(r.stable.bothPos) : '-'} |`; }), '',
   '## 시험 구간을 보고 골랐다면(과최적화 확인)', '', '| 전략 | 변형 수 | 시험 구간 최고 변형 평균 | 미리 고른 변형 평균 |', '| --- | ---: | ---: | ---: |', ...bestTest.map((b) => `| ${families[b.fam].name} | ${b.nVariants} | ${pc(b.test)} | ${pc(b.chosen)} |`),
 ].join('\n');
-await writeFile(join(OUT, 'strategies.md'), md + '\n');
+await writeFile(join(OUT, 'strategies.md'), (UNIV === 'all' ? md.replaceAll('(상위 100)', '(전 종목)').replaceAll('그날 상위 100종목 안에서', '전 종목 안에서').replaceAll('상위 100종목 안에서', '전 종목 안에서') : md) + '\n');
 console.log(md);
 log('done');

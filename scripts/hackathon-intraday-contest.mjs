@@ -10,7 +10,10 @@ import { join } from 'node:path';
 
 const [IN, DAILY, OUT] = process.argv.slice(2);
 const WINDOW = 9, SLOTS = 5, RISK = 0.02, CAP = 0.2, KEEP = 15;
-const FEE = 0.00015, TAX = 0.0018, SLIP = 0.001;
+const FEE = Number(process.env.FEE ?? 0.00015), TAX = Number(process.env.TAX ?? 0.0018), SLIP = Number(process.env.SLIP ?? 0.001);
+const UNIV = process.env.UNIV ?? '300', MINTV = Number(process.env.MINTV ?? 1e9);
+const TOPN = UNIV === 'all' ? Infinity : 300, TOP100 = UNIV === 'all' ? Infinity : 100;
+
 const t0 = Date.now();
 const log = (...a) => console.error(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
 let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
@@ -68,14 +71,15 @@ for (let t = tFrom; t < T; t++) {
     const { C, V } = d; if (Number.isNaN(C[t]) || C[t] < 1000 || Number.isNaN(C[t - 251])) continue;
     let tv = 0, vs = 0, ok = true; for (let k = t - 19; k <= t; k++) { if (Number.isNaN(C[k])) { ok = false; break; } tv += C[k] * V[k]; vs += V[k]; }
     if (!ok) continue;
+    if (UNIV === 'all' && (tv / 20 < MINTV || !(V[t] > 0 && V[t - 1] > 0 && V[t - 2] > 0 && V[t - 3] > 0 && V[t - 4] > 0))) continue;
     let hi = 0; for (let k = t - 251; k <= t; k++) if (C[k] > hi) hi = C[k];
     let f20 = NaN; if (d.fn) { let s = 0, c = 0; for (let k = t - 19; k <= t; k++) if (!Number.isNaN(d.fn[k])) { s += d.fn[k]; c++; } if (c >= 15 && vs > 0) f20 = s / vs; }
     rows.push({ sym, tv, hi52: C[t] / hi, r20: C[t] / C[t - 20] - 1, f20 });
   }
   rows.sort((a, b) => b.tv - a.tv);
-  const u300 = rows.slice(0, 300);
+  const u300 = rows.slice(0, TOPN);
   lists.tr.set(t, trendRank(u300).map((x) => x.sym).filter((s) => H.has(s)).slice(0, KEEP));
-  lists.tf.set(t, trendRank(u300.slice(0, 100)).filter((x) => x.f20 > 0).map((x) => x.sym).filter((s) => H.has(s)).slice(0, KEEP));
+  lists.tf.set(t, trendRank(u300.slice(0, TOP100)).filter((x) => x.f20 > 0).map((x) => x.sym).filter((s) => H.has(s)).slice(0, KEEP));
 }
 log('candidate lists', lists.tf.size);
 
@@ -245,6 +249,7 @@ log('contests', startIdx.length);
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const years = [...new Set(out.flatMap((o) => Object.keys(o.byYear)))].sort();
 const md = [`# 시간봉 진입 9일 대회 백테스트 (${new Date().toISOString().slice(0, 10)})`, '',
+  `**종목 범위: ${UNIV === 'all' ? `전 종목 중 20일 평균 거래대금 ${(MINTV / 1e8).toFixed(0)}억 원 이상·최근 5일 매일 거래(후보 순위는 이 안에서, 지금 규칙의 상위 100 제한도 없앰)` : '그날 거래대금 상위 300종목(지금 규칙은 상위 100)'} · 비용: 왕복 ${((2 * FEE + TAX + 2 * SLIP) * 100).toFixed(2)}%**`, '',
   `${cal[startIdx[0]]}~${cal[startIdx[startIdx.length - 1]]}에 날마다 시작한 9거래일 대회 ${startIdx.length}번. 후보는 전날 종가 기준 상위 ${KEEP}종목(야후 1시간봉이 있는 지금 상장 종목만), 최대 ${SLOTS}종목, 거래당 위험 2%(한 종목 최대 20%), 코스피 60일선 위에서만, 브레이크·비용 포함, 마지막 날 종가에 모두 정리. '무작위 시간'은 조합 신호와 같은 빈도로 아무 시간에나 산 경우를 5번 돌린 평균이라, 조합 신호가 이것보다 나아야 타이밍 덕이에요. t값은 겹치지 않는 대회만 세서 코스피 대비로 계산했어요.`, '',
   `| 후보 | 손절 | 진입 | 9일 평균 | 코스피 | 코스피 이긴 비율 | -5%↓ | 매매 없는 대회 | 대회당 매수 | ${years.map((y) => `${y} 평균`).join(' | ')} | t | 연환산 | 낙폭 |`,
   `| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ${years.map(() => '---:').join(' | ')} | ---: | ---: | ---: |`,

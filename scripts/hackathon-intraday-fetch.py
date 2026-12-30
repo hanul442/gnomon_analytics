@@ -24,7 +24,9 @@ for f in os.listdir(os.path.join(src, 'prices')):
     tail = rows[-20:]
     scores.append((sum(r[4] * r[5] for r in tail) / 20, f[:-5]))
 scores.sort(reverse=True)
-syms = [s for _, s in scores[:top]]
+MINTV = float(os.environ.get('MINTV', '0'))  # 20-day average trading value floor in won, e.g. 1e9 for 10억
+syms = [s for v, s in scores[:top] if v >= MINTV]
+open(os.path.join(out, 'picked.txt'), 'w').write('\n'.join(syms))
 print('picked', len(syms), 'last day', last, flush=True)
 
 

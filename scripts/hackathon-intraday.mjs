@@ -8,7 +8,10 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const [IN, DAILY, OUT, IN5] = process.argv.slice(2);
-const COST = 0.0003 + 0.0018 + 0.002; // fees both ways + sell tax + slippage both ways, as in the daily backtest
+const FEE = Number(process.env.FEE ?? 0.00015), TAX = Number(process.env.TAX ?? 0.0018), SLIP = Number(process.env.SLIP ?? 0.001);
+const UNIV = process.env.UNIV ?? '300', MINTV = Number(process.env.MINTV ?? 1e9);
+const TOPN = UNIV === 'all' ? Infinity : 300, TOP100 = UNIV === 'all' ? Infinity : 100;
+const COST = 2 * FEE + TAX + 2 * SLIP; // fees both ways + sell tax + slippage both ways, as in the daily backtest
 const t0 = Date.now();
 const log = (...a) => console.error(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
 
@@ -32,10 +35,11 @@ for (let t = 260; t < T; t++) {
     let tv = 0, ok = true, hi = 0;
     for (let k = t - 19; k <= t; k++) { if (Number.isNaN(C[k])) { ok = false; break; } tv += C[k] * V[k]; }
     if (!ok) continue;
+    if (UNIV === 'all' && (tv / 20 < MINTV || C[t] < 1000 || !(V[t] > 0 && V[t - 1] > 0 && V[t - 2] > 0 && V[t - 3] > 0 && V[t - 4] > 0))) continue;
     for (let k = t - 251; k <= t; k++) if (C[k] > hi) hi = C[k];
     rows.push({ sym, tv, hi52: C[t] / hi, r20: C[t] / C[t - 20] - 1 });
   }
-  rows.sort((a, b) => b.tv - a.tv); const u = rows.slice(0, 300); top300.set(cal[t], new Set(u.map((x) => x.sym)));
+  rows.sort((a, b) => b.tv - a.tv); const u = rows.slice(0, TOPN); top300.set(cal[t], new Set(u.map((x) => x.sym)));
   const ra = [...u].sort((a, b) => b.hi52 - a.hi52), rb = [...u].sort((a, b) => b.r20 - a.r20);
   const sc = new Map(); ra.forEach((x, i) => sc.set(x.sym, i)); rb.forEach((x, i) => sc.set(x.sym, sc.get(x.sym) + i));
   trendOn.set(cal[t], new Set([...u].sort((a, b) => sc.get(a.sym) - sc.get(b.sym)).slice(0, 15).map((x) => x.sym)));
@@ -101,7 +105,7 @@ log('stocks', stocks.length, 'kospi bars', KX['1h'].K.length, KX['1h'].K[0], KX[
 // ---------- signals: same definitions as the daily test, thresholds scaled to the bar length
 const TF = {
   '5m': { name: '5분봉(최근 60일뿐)', dn: -0.008, body: 0.004, disp: 0.006, holds: [12, 78], holdName: ['1시간(12개 봉)', '약 1일(78개 봉)'] },
-  '1d': { name: '일봉(2016~2026, 상장폐지 포함, 그날 거래대금 상위 300종목)', dn: -0.03, body: 0.02, disp: 0.03, holds: [1, 5], holdName: ['1일', '5일'] },
+  '1d': { name: '일봉(2016~2026, 상장폐지 포함)', dn: -0.03, body: 0.02, disp: 0.03, holds: [1, 5], holdName: ['1일', '5일'] },
   '1h': { name: '1시간봉', dn: -0.015, body: 0.01, disp: 0.015, holds: [7, 35], holdName: ['약 1일(7개 봉)', '약 5일(35개 봉)'] },
   '4h': { name: '4시간봉(오전·오후)', dn: -0.025, body: 0.015, disp: 0.02, holds: [2, 10], holdName: ['약 1일(2개 봉)', '약 5일(10개 봉)'] },
 };
@@ -230,7 +234,9 @@ const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : '-');
 const stat = (a) => { if (!a || !a.n) return { n: 0 }; const m = a.sum / a.n, d = Math.sqrt(Math.max(0, a.sq / a.n - m * m)); return { n: a.n, mean: m, hit: a.hit / a.n, t: d > 0 ? m / (d / Math.sqrt(a.n)) : NaN }; };
 const md = [`# 시간봉 캔들·ICT 신호 검사 (${new Date().toISOString().slice(0, 10)})`, '',
-  `일봉은 그노몬 10년 자료(상장폐지 포함, 그날 거래대금 상위 300종목). 시간봉은 야후 1시간봉, 지금 상장된 거래대금 상위 ${stocks.length}종목(상장폐지 종목 없음), ${KX['1h'].K[0]}~${KX['1h'].K[KX['1h'].K.length - 1]}. 신호가 난 봉의 종가 다음 봉 시가에 사서 정한 봉 수 뒤 종가에 판 수익에서, 같은 봉 동안의 코스피 수익을 뺐어요. '기준선'은 같은 종목의 모든 봉에서 아무 때나 산 경우예요. 신호가 기준선보다 높아야 의미가 있고, 그 차이가 왕복 비용 약 ${pc(COST)}보다 커야 돈이 돼요. '추세 후보'는 전날 종가 기준 52주 고가 + 20일 상승률 상위 15종목에 들었던 경우만이에요. 같은 종목이 연달아 잡히면 t값이 부풀어 참고용이에요.`, ''];
+  `일봉은 그노몬 10년 자료(상장폐지 포함, 종목 범위는 맨 위 줄). 시간봉은 야후 1시간봉, 지금 상장된 거래대금 상위 ${stocks.length}종목(상장폐지 종목 없음), ${KX['1h'].K[0]}~${KX['1h'].K[KX['1h'].K.length - 1]}. 신호가 난 봉의 종가 다음 봉 시가에 사서 정한 봉 수 뒤 종가에 판 수익에서, 같은 봉 동안의 코스피 수익을 뺐어요. '기준선'은 같은 종목의 모든 봉에서 아무 때나 산 경우예요. 신호가 기준선보다 높아야 의미가 있고, 그 차이가 왕복 비용 약 ${pc(COST)}보다 커야 돈이 돼요. '추세 후보'는 전날 종가 기준 52주 고가 + 20일 상승률 상위 15종목에 들었던 경우만이에요. 같은 종목이 연달아 잡히면 t값이 부풀어 참고용이에요.`, ''];
+md.splice(2, 0, `**종목 범위: ${UNIV === 'all' ? `전 종목 중 20일 평균 거래대금 ${(MINTV / 1e8).toFixed(0)}억 원 이상·최근 5일 매일 거래(일봉), 야후 시간봉·5분봉도 같은 기준으로 받은 ${stocks.length}종목` : `일봉은 그날 거래대금 상위 300종목, 야후 시간봉·5분봉은 지금 거래대금 상위 ${stocks.length}종목`} · 비용: 왕복 ${pc(COST)}**`, '');
+
 for (const tf of Object.keys(TF).filter((x) => KX[x])) for (let h = 0; h < TF[tf].holds.length; h++) for (const g of ['all', 'trend']) {
   const years = yearsOf(tf);
   md.push(`## ${TF[tf].name}, 보유 ${TF[tf].holdName[h]}, ${g === 'all' ? '전체 종목' : '추세 후보 안에서만'}`, '');

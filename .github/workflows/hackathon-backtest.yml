@@ -15,7 +15,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -53,8 +53,16 @@ jobs:
         with:
           path: .cache/eval
           key: eval-v2-hackathon-${{ github.run_id }}
-      - name: Strategy comparison
-        run: node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Strategy comparison in every scenario (universe 300 or all x round-trip cost 0.23%, 0.41%, 0.90%)
+        run: |
+          set -e
+          for U in 300 all; do for C in 023 041 090; do
+            case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+            O=data/eval/hackathon/scen/$U-$C
+            UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+            head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+          done; done
+          cp data/eval/hackathon/scen/300-041/strategies.* data/eval/hackathon/
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"

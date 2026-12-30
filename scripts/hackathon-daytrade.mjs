@@ -10,7 +10,10 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const [IN5, DAILY, OUT] = process.argv.slice(2);
-const FEE = 0.00015, TAX = 0.0018, SLIP = 0.001, SPLIT = 20230101;
+const FEE = Number(process.env.FEE ?? 0.00015), TAX = Number(process.env.TAX ?? 0.0018), SLIP = Number(process.env.SLIP ?? 0.001), SPLIT = 20230101;
+const UNIV = process.env.UNIV ?? '300', MINTV = Number(process.env.MINTV ?? 1e9);
+const TOPN = UNIV === 'all' ? Infinity : 300, TOP100 = UNIV === 'all' ? Infinity : 100;
+
 const t0 = Date.now();
 const log = (...a) => console.error(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
 let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
@@ -156,12 +159,13 @@ for (let t = 261; t < T - 4; t++) {
   for (let si = 0; si < D.length; si++) {
     const s = D[si]; if (Number.isNaN(s.C[t]) || s.C[t] < 1000) continue;
     let tv = 0, ok = true; for (let k = t - 19; k <= t; k++) { if (Number.isNaN(s.C[k])) { ok = false; break; } tv += s.C[k] * s.V[k]; }
+    if (ok && UNIV === 'all' && (tv / 20 < MINTV || !(s.V[t] > 0 && s.V[t - 1] > 0 && s.V[t - 2] > 0 && s.V[t - 3] > 0 && s.V[t - 4] > 0))) ok = false;
     if (ok) rows.push([si, tv]);
   }
   rows.sort((a, b) => b[1] - a[1]);
   const day = cal[t], per = day < SPLIT ? 'pre' : 'post';
   const base = { open: [], close: [] }; const dayPicks = [], dayAll = [];
-  for (const [si] of rows.slice(0, 300)) {
+  for (const [si] of rows.slice(0, TOPN)) {
     const s = D[si], { O, H, L, C, V } = s;
     if (Number.isNaN(C[t + 3]) || Number.isNaN(O[t + 1])) continue;
     let v20 = 0; for (let k = t - 20; k < t; k++) v20 += V[k]; v20 /= 20;
@@ -217,7 +221,7 @@ function swingRow(k, h, per) {
 }
 
 // nine-session contests: every evening buy up to five closing-bet picks (most traded first) at 20% each, sell at the next open.
-// Unused slots stay in cash. Random rival: five random top-300 stocks bought at the close and sold at the next open.
+// Unused slots stay in cash. Random rival: five random stocks of the universe bought at the close and sold at the next open.
 function contests(sel) {
   const out = { pre: [], post: [] }, chain = { pre: [1], post: [1] };
   const daily = cbDays.map((d) => ({ day: d.day, r: sel(d) }));
@@ -239,13 +243,14 @@ function cbRow(k, per) {
 }
 // ================= report
 const md = [`# 단타·스윙 차트 기법 검사 (${new Date().toISOString().slice(0, 10)})`, '',
-  `모든 거래에 수수료 0.015%(양쪽)·매도세 0.18%·슬리피지 0.1%(양쪽), 왕복 약 0.41%를 뺐어요. 평균은 거래당 수익이고, t값은 같은 날 거래를 먼저 평균 낸 뒤 날짜끼리 비교해 부풀지 않게 했어요. 2 근처면 약하고, 기법을 여러 개 봤으니 3은 넘어야 믿을 만해요.`, '',
+  `**종목 범위: ${UNIV === 'all' ? `전 종목 중 20일 평균 거래대금 ${(MINTV / 1e8).toFixed(0)}억 원 이상·최근 5일 매일 거래(일봉), 5분봉은 같은 기준으로 받은 ${partA.stocks}종목` : `일봉은 그날 거래대금 상위 300종목, 5분봉은 지금 거래대금 상위 ${partA.stocks}종목`} · 비용: 왕복 ${((2 * FEE + TAX + 2 * SLIP) * 100).toFixed(2)}%**`, '',
+  `모든 거래에 수수료 ${(FEE * 100).toFixed(3)}%(양쪽)·매도세 ${(TAX * 100).toFixed(2)}%·슬리피지 ${(SLIP * 100).toFixed(2)}%(양쪽), 왕복 ${((2 * FEE + TAX + 2 * SLIP) * 100).toFixed(2)}%를 뺐어요. 평균은 거래당 수익이고, t값은 같은 날 거래를 먼저 평균 낸 뒤 날짜끼리 비교해 부풀지 않게 했어요. 2 근처면 약하고, 기법을 여러 개 봤으니 3은 넘어야 믿을 만해요.`, '',
   `## A. 당일 청산 (5분봉, ${partA.from ?? '-'}~${partA.to ?? '-'}, ${partA.days}거래일, 지금 상장된 거래대금 상위 ${partA.stocks}종목)`, '',
   `진입 뒤 그날 마지막 봉 종가에 팔아요(손절 걸리면 그때). '무작위'는 같은 종목·같은 날 아무 시간에 같은 손절 폭으로 산 경우예요. 거래일이 60일 남짓이라 증명력이 약해요.`, '',
   '| 기법 | 건수 | 거래일 | 거래당 평균(비용 뺀 뒤) | 이긴 비율 | 코스피 대비 | 무작위 시간 | 무작위 대비 | t(수익) | t(무작위 대비) |',
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...['open_close','orb5','orb15','orb30','gap_go','gap_dn_rev','vwap_reclaim','vwap_pull','pdh_break','vol_surge','late_mom'].map((k) => { const s = stat(`A|${k}`); return s ? `| ${A[k]} | ${s.n} | ${s.days} | ${pc(s.mean)} | ${pc(s.hit)} | ${pc(s.ex)} | ${pc(s.rnd)} | ${pc(s.diff)} | ${f1(s.tRet)} | ${f1(s.tDiff)} |` : `| ${A[k]} | 0 | | | | | | | | |`; }), '',
-  `## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, 그날 거래대금 상위 300종목)`, '',
+  `## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, ${UNIV === 'all' ? '전 종목(거래대금 기준 위 참고)' : '그날 거래대금 상위 300종목'})`, '',
   '돌파 기법은 다음 날 고가가 기준선을 넘을 때 그 가격(갭이면 시가)에 사요. 0일 = 다음 날 시가에 팔기(종가 매수만), 1~3일 = 그 날 종가에 팔기. \'기준 대비\'는 같은 날 아무 종목이나 같은 방식(시가 또는 종가)으로 산 경우와의 차이예요.', '',
   '| 기법 | 보유 | 2023 전 건수 | 2023 전 평균 | 2023 전 기준 대비 | 2023~ 건수 | 2023~ 평균 | 2023~ 이긴 비율 | 2023~ 코스피 대비 | 2023~ 기준 대비 | t(기준 대비, 2023~) |',
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
@@ -263,7 +268,7 @@ const md = [`# 단타·스윙 차트 기법 검사 (${new Date().toISOString().s
   ...[['종가 베팅 +5~29%', cbContest], ['무작위 5종목 종가→시가', rndContest], ['코스피 보유', kospiContest]].flatMap(([lab, c]) => ['pre', 'post'].map((p) => `| ${lab} | ${p === 'pre' ? '2017~2022' : '2023~'} | ${c[p].n} | ${pc(c[p].mean)} | ${pc(c[p].lose5)} | ${pc(c[p].worst)} | ${pc(c[p].best)} | ${pc(c[p].cagr)} | ${pc(c[p].dd)} | ${f1(c[p].t)} |`)), '',
   `종가 베팅 종목이 하나라도 있는 날은 전체의 ${pc(cbContest.active)}예요.`, ''];
 md.push(...mdB);
-md.splice(md.indexOf(`## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, 그날 거래대금 상위 300종목)`), 0,
+md.splice(md.indexOf(`## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, ${UNIV === 'all' ? '전 종목(거래대금 기준 위 참고)' : '그날 거래대금 상위 300종목'})`), 0,
   '### 5분봉으로 마감 25분 전에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', `야후 5분봉 시각(가장 흔한 것): 첫 봉 ${Object.entries(firstHHMM).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}(${v})`).join(', ')}, 마지막 봉 ${Object.entries(lastHHMM).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}(${v})`).join(', ')}, 하루 봉 수 ${Object.entries(barsPerDay).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}개(${v})`).join(', ')}. 시각이 밀려 있어도 신호는 첫 봉부터 센 순서로 판단해요.`, '', '',
   '| 방식 | 건수 | 거래일 | 거래당 평균 | 이긴 비율 | 코스피 대비 | t(수익) |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...['ovn_all', 'cb1515', 'cb1515_at1515'].map((k) => { const s = stat(`A|${k}`); return s ? `| ${A[k]} | ${s.n} | ${s.days} | ${pc(s.mean)} | ${pc(s.hit)} | ${pc(s.ex)} | ${f1(s.tRet)} |` : `| ${A[k]} | 0 | | | | | |`; }), '');

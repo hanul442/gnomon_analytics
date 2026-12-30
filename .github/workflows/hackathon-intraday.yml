@@ -15,7 +15,7 @@ concurrency:
 jobs:
   intraday:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -30,22 +30,38 @@ jobs:
           path: .cache/eval
           key: eval-v2-none
           restore-keys: eval-v2-
-      - name: Hourly and 5-minute bars from Yahoo Finance
+      - name: Hourly and 5-minute bars from Yahoo Finance (every stock with 20-day average trading value of 10억 won or more)
         run: |
           pip install --quiet yfinance
-          INTERVAL=1h python scripts/hackathon-intraday-fetch.py .cache/eval .cache/intraday/1h 320
-          INTERVAL=5m python scripts/hackathon-intraday-fetch.py .cache/eval .cache/intraday/5m 320 || true
-          echo "1h $(ls .cache/intraday/1h | wc -l), 5m $(ls .cache/intraday/5m 2>/dev/null | wc -l)"
-      - name: Signal study
-        run: node --max-old-space-size=6000 scripts/hackathon-intraday.mjs .cache/intraday/1h .cache/eval data/eval/hackathon .cache/intraday/5m | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Nine-session contests with hourly entries
-        run: node --max-old-space-size=6000 scripts/hackathon-intraday-contest.mjs .cache/intraday/1h .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Day-trading and short swing chart setups
-        run: node --max-old-space-size=6000 scripts/hackathon-daytrade.mjs .cache/intraday/5m .cache/eval data/eval/hackathon | tee -a "$GITHUB_STEP_SUMMARY"
+          MINTV=1e9 INTERVAL=1h python scripts/hackathon-intraday-fetch.py .cache/eval .cache/intraday/all/1h 4000
+          MINTV=1e9 INTERVAL=5m python scripts/hackathon-intraday-fetch.py .cache/eval .cache/intraday/all/5m 4000 || true
+          # the old universe: today's 320 most traded, linked from the same download
+          for iv in 1h 5m; do
+            mkdir -p .cache/intraday/top/$iv
+            ln -sf "$PWD/.cache/intraday/all/$iv/KOSPI.json" .cache/intraday/top/$iv/KOSPI.json
+            head -n 320 .cache/intraday/all/$iv/picked.txt | while read s; do [ -f ".cache/intraday/all/$iv/$s.json" ] && ln -sf "$PWD/.cache/intraday/all/$iv/$s.json" ".cache/intraday/top/$iv/$s.json"; done
+            echo "$iv all $(ls .cache/intraday/all/$iv | wc -l), top $(ls .cache/intraday/top/$iv | wc -l)"
+          done
+      - name: Every scenario (universe 300 or all x round-trip cost 0.23%, 0.41%, 0.90%)
+        run: |
+          set -e
+          for U in 300 all; do
+            D=$([ "$U" = all ] && echo all || echo top)
+            for C in 023 041 090; do
+              case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+              O=data/eval/hackathon/scen/$U-$C; mkdir -p $O
+              echo "## $U $C" >> "$GITHUB_STEP_SUMMARY"
+              if [ "$C" = 041 ]; then UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S node --max-old-space-size=6000 scripts/hackathon-intraday.mjs .cache/intraday/$D/1h .cache/eval $O .cache/intraday/$D/5m > /dev/null; fi
+              UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S node --max-old-space-size=6000 scripts/hackathon-intraday-contest.mjs .cache/intraday/$D/1h .cache/eval $O > /dev/null
+              UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S node --max-old-space-size=6000 scripts/hackathon-daytrade.mjs .cache/intraday/$D/5m .cache/eval $O > /dev/null
+              head -3 $O/daytrade.md >> "$GITHUB_STEP_SUMMARY"
+            done
+          done
+          cp data/eval/hackathon/scen/300-041/intraday* data/eval/hackathon/scen/300-041/daytrade* data/eval/hackathon/
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/eval/hackathon/intraday.md data/eval/hackathon/intraday.json data/eval/hackathon/intraday-contest.md data/eval/hackathon/intraday-contest.json data/eval/hackathon/daytrade.md data/eval/hackathon/daytrade.json
+          git add data/eval/hackathon
           git commit -m "data: hackathon intraday signals $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
