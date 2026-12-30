@@ -250,7 +250,12 @@ for (const y of years) {
 }
 const unescape = (x) => String(x).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const symbols = [...used.entries()].sort((x, z) => x[1] - z[1]).map(([si]) => stocks[si].sym);
+// 장 중에 만들면 오늘 봉은 아직 끝나지 않은 값이에요. 화면이 그날을 '장 마감'으로 쓰지 않게 표시해 둬요.
+const kst = new Date(Date.now() + 9 * 3600_000);
+const todayKst = kst.getUTCFullYear() * 10000 + (kst.getUTCMonth() + 1) * 100 + kst.getUTCDate();
+const partial = cal[T - 1] === todayKst && kst.getUTCHours() * 60 + kst.getUTCMinutes() < 16 * 60;
 const meta = {
+  partial,
   built: new Date().toISOString(), method: 'scripts/lab-pack.mjs (features copied from scripts/hackathon-strategies.mjs)',
   cal, ko: [...KO], kc: [...KC], from: FROM, universe: UNIVERSE, flowCount, eventCount,
   flowsFrom: 20200301, symbols, names: symbols.map((x) => unescape(names[x] ?? x)), chunks,

@@ -51,7 +51,7 @@ export function App() {
         ? <Lab key={loaded} m={market} allYears={allYears} onLoadAll={() => load(allYears)} onSend={() => setTab('trade')} />
         : <TradeRoom key={loaded} m={market} onOpenLab={() => setTab('lab')} />)}
       <footer className="foot">
-        과거 데이터로 돌린 결과예요. 앞으로도 같다는 보장은 없어요. 데이터 {market ? `${market.date(market.T - 1)}까지` : ''} · <a href="./third-party-notices.txt">함께 쓴 코드·글꼴</a>
+        과거 데이터로 돌린 결과예요. 앞으로도 같다는 보장은 없어요. 데이터 {market ? `${market.date(market.meta.partial ? market.T - 2 : market.T - 1)} 장 마감까지` : ''} · <a href="./third-party-notices.txt">함께 쓴 코드·글꼴</a>
       </footer>
     </div>
   );

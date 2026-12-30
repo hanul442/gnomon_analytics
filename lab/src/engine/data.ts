@@ -15,6 +15,7 @@ export interface Meta {
   symbols: string[];
   names: string[];
   chunks: ChunkInfo[];
+  partial?: boolean; // 마지막 날이 장 중에 받은 값이면 true(그날은 안 써요)
 }
 
 type Arr = Float32Array | Uint32Array | Int32Array | Uint16Array | Int16Array | Uint8Array;
@@ -99,6 +100,7 @@ export class Market {
   span(): [number, number] {
     let a = -1, b = -1;
     for (let t = 0; t < this.T; t++) if (this.byT[t]) { if (a < 0) a = t; b = t; }
+    if (this.meta.partial && b === this.T - 1) b--;
     return [a, b];
   }
 
