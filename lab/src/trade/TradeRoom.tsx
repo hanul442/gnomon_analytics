@@ -53,6 +53,8 @@ function planOf(m: Market, a: Account, r: Run | null, hi: number): Plan[] {
 }
 
 export function TradeRoom({ m, onOpenLab, onOpen }: { m: Market; onOpenLab: () => void; onOpen?: (c: Config) => void }) {
+  const [tp, setTpS] = useState<'book' | 'mine' | 'device'>(() => { const v = localStorage.getItem('gnomon-lab:tpane'); return v === 'mine' || v === 'device' ? v : 'book'; });
+  const setTp = (v: 'book' | 'mine' | 'device') => { setTpS(v); localStorage.setItem('gnomon-lab:tpane', v); window.scrollTo({ top: 0 }); };
   const [accs, setAccs] = useState<Account[]>(readAccounts);
   const [sel, setSel] = useState<string>(() => readAccounts()[0]?.id ?? '');
   const [mode, setMode] = useState<BrokerId>('paper');
@@ -89,9 +91,19 @@ export function TradeRoom({ m, onOpenLab, onOpen }: { m: Market; onOpenLab: () =
   const curveOf = (x: Run | null, cap: number) => ax.map((t) => { const d = x?.days.find((y) => y.t === t); return d ? d.equity / cap - 1 : 0; });
 
   return (
-    <main className="trade">
+    <main className={`trade tpane-${tp}`}>
+      <nav className="pane-bar" aria-label="거래실 칸">
+        {([['book', '자동 계좌'], ['mine', '내 전략'], ['device', '이 기기']] as const).map(([v, l]) => (
+          <button key={v} type="button" className={tp === v ? 'on' : ''} aria-pressed={tp === v} onClick={() => setTp(v)}>{l}</button>
+        ))}
+      </nav>
+      <div className="t-book">
       <Book onOpen={(c) => { if (onOpen) onOpen(c); else { localStorage.setItem('gnomon-lab:config', JSON.stringify(c)); onOpenLab(); } }} />
+      </div>
+      <div className="t-mine">
       <MineStore onOpen={(c) => { if (onOpen) onOpen(c); else { localStorage.setItem('gnomon-lab:config', JSON.stringify(c)); onOpenLab(); } }} />
+      </div>
+      <div className="t-device">
       <section className="card">
         <div className="row between">
           <h2>이 기기 계좌 <small className="tag">직접 만든 전략</small></h2>
@@ -199,6 +211,7 @@ export function TradeRoom({ m, onOpenLab, onOpen }: { m: Market; onOpenLab: () =
         )}
       </>)}
 
+      </div>
       <details className="card note-card">
         <summary><h2>거래실 규칙</h2></summary>
         <p>데이터는 평일 장 마감 뒤(16:40쯤) 한 번 새로 들어와요. 그때 계좌마다 하루씩 늘고 내일 계획이 바뀌어요.</p>

@@ -27,6 +27,7 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
     await page.getByRole('tab', { name: '거래실' }).click();
     await page.waitForTimeout(1500);
     await page.screenshot({ path: join(out, `${tag}-p-trade.png`) });
+    await pane('내 전략'); await page.waitForTimeout(800); await page.screenshot({ path: join(out, `${tag}-p-mine.png`) });
     await page.close(); continue;
   }
   // 자동 찾기 200개
@@ -140,6 +141,9 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.getByRole('tab', { name: '거래실' }).click();
   await page.locator('section.book, .card h2').first().waitFor({ timeout: T });
   await page.screenshot({ path: join(out, `${tag}-8a-book.png`), fullPage: true });
+  await pane('내 전략'); await page.waitForTimeout(800);
+  await page.screenshot({ path: join(out, `${tag}-8b-mine.png`) });
+  await pane('이 기기');
   await page.getByRole('button', { name: '+ 계좌 더하기' }).click();
   await page.locator('.add-acc select').selectOption({ label: '눌림(+10% 뒤 -3~8%, 양봉)' });
   await page.getByRole('button', { name: '계좌 만들기' }).click();

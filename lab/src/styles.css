@@ -445,3 +445,9 @@ details.note-card[open] > summary::after { content: ' 접기'; }
   section.book .lead { font-size: 15px; }
   .accs { font-size: 14px; }
 }
+@media (max-width: 899px) {
+  .tpane-book .t-mine, .tpane-book .t-device, .tpane-book .note-card,
+  .tpane-mine .t-book, .tpane-mine .t-device, .tpane-mine .note-card,
+  .tpane-device .t-book, .tpane-device .t-mine { display: none; }
+  .trade .pane-bar { grid-template-columns: repeat(3, 1fr); }
+}
