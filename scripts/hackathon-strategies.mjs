@@ -170,6 +170,66 @@ for (const s of stocks) {
 }
 log('features');
 
+// ---------- chart features on daily bars: candle reversal patterns, ICT zones, moving averages, RSI
+const CHART_FROM = 252;
+for (const s of stocks) {
+  const { O, H, L, C } = s;
+  s.pat = new Uint8Array(T); s.ict = new Uint8Array(T); s.ind = new Uint16Array(T);
+  s.lastPat = new Int32Array(T).fill(-9999); s.lastIct = new Int32Array(T).fill(-9999);
+  s.rsi14 = new Float32Array(T).fill(NaN); s.rsi2 = new Float32Array(T).fill(NaN); s.ma20 = new Float32Array(T).fill(NaN);
+  const pc = new Float64Array(T + 1), pn = new Int32Array(T + 1);
+  for (let t = 0; t < T; t++) { pc[t + 1] = pc[t] + (Number.isNaN(C[t]) ? 0 : C[t]); pn[t + 1] = pn[t] + (Number.isNaN(C[t]) ? 1 : 0); }
+  const ma = (t, n) => (t - n + 1 < 0 || pn[t + 1] - pn[t - n + 1] > 0 ? NaN : (pc[t + 1] - pc[t - n + 1]) / n);
+  let ag14 = NaN, al14 = NaN, g0 = 0, l0 = 0, n0 = 0, ag2 = NaN, al2 = NaN;
+  let fvg = null, ob = null;
+  for (let t = 1; t < T; t++) {
+    if (!Number.isNaN(C[t]) && !Number.isNaN(C[t - 1])) {
+      const d = C[t] - C[t - 1], g = Math.max(0, d), l = Math.max(0, -d);
+      if (Number.isNaN(ag14)) { g0 += g; l0 += l; n0++; if (n0 === 14) { ag14 = g0 / 14; al14 = l0 / 14; } } else { ag14 = (ag14 * 13 + g) / 14; al14 = (al14 * 13 + l) / 14; }
+      if (Number.isNaN(ag2)) { ag2 = g; al2 = l; } else { ag2 = (ag2 + g) / 2; al2 = (al2 + l) / 2; }
+      if (!Number.isNaN(ag14)) s.rsi14[t] = al14 === 0 ? 100 : 100 - 100 / (1 + ag14 / al14);
+      s.rsi2[t] = al2 === 0 ? 100 : 100 - 100 / (1 + ag2 / al2);
+    }
+    s.ma20[t] = ma(t, 20);
+    s.lastPat[t] = s.lastPat[t - 1]; s.lastIct[t] = s.lastIct[t - 1];
+    if (t < CHART_FROM || Number.isNaN(C[t])) continue;
+    let ok = true; for (let k = t - 7; k <= t; k++) if (Number.isNaN(C[k]) || Number.isNaN(O[k])) { ok = false; break; }
+    if (!ok) continue;
+    const dn = C[t - 1] / C[t - 6] - 1; // the slide into the pattern
+    const bear1 = O[t - 1] - C[t - 1], body = C[t] - O[t], rng = H[t] - L[t];
+    let p = 0;
+    if (dn <= -0.03 && bear1 >= 0.02 * C[t - 1] && body > 0 && O[t] >= C[t - 1] && C[t] <= O[t - 1] && body < bear1) p |= 1; // bullish harami
+    if (dn <= -0.03 && bear1 > 0 && body > 0 && O[t] <= C[t - 1] && C[t] >= O[t - 1] && body > bear1) p |= 2; // bullish engulfing
+    if (dn <= -0.03 && rng > 0 && Math.min(O[t], C[t]) - L[t] >= 0.6 * rng && H[t] - Math.max(O[t], C[t]) <= 0.15 * rng) p |= 4; // hammer
+    const bear2 = O[t - 2] - C[t - 2];
+    if (C[t - 2] / C[t - 7] - 1 <= -0.03 && bear2 >= 0.02 * C[t - 2] && Math.abs(C[t - 1] - O[t - 1]) <= 0.4 * bear2 && Math.max(O[t - 1], C[t - 1]) <= C[t - 2] * 1.005 && body > 0 && C[t] >= (O[t - 2] + C[t - 2]) / 2) p |= 8; // morning star
+    s.pat[t] = p; if (p) s.lastPat[t] = t;
+    // ICT: bullish fair value gap retest, bullish order block retest, sell-side liquidity sweep
+    let ic = 0;
+    if (fvg && (t > fvg.until || C[t] < fvg.lo)) fvg = null;
+    if (fvg && t > fvg.at && L[t] <= fvg.hi && C[t] > fvg.lo) { ic |= 1; fvg = null; }
+    if (L[t] > H[t - 2] && C[t - 1] - O[t - 1] >= 0.03 * O[t - 1]) fvg = { lo: H[t - 2], hi: L[t], at: t, until: t + 20 };
+    if (ob && (t > ob.until || C[t] < ob.lo)) ob = null;
+    if (ob && t > ob.at + 1 && L[t] <= ob.hi && C[t] >= ob.lo) { ic |= 2; ob = null; }
+    let hh = 0, ll = Infinity; for (let k = t - 20; k < t; k++) { if (H[k] > hh) hh = H[k]; if (L[k] < ll) ll = L[k]; }
+    if (C[t] > hh && C[t - 1] <= hh) { for (let k = t - 1; k >= t - 10; k--) if (C[k] < O[k]) { ob = { lo: L[k], hi: H[k], at: t, until: t + 30 }; break; } }
+    if (L[t] < ll && C[t] > ll && body > 0) ic |= 4;
+    s.ict[t] = ic; if (ic) s.lastIct[t] = t;
+    // moving averages, support/resistance, RSI
+    const m5 = ma(t, 5), m20 = ma(t, 20), m60 = ma(t, 60), m200 = ma(t, 200), m5p = ma(t - 1, 5), m20p = ma(t - 1, 20), m20b = ma(t - 5, 20);
+    let id = 0;
+    if (m5 > m20 && m5p <= m20p && m20 > m20b) id |= 1; // 5/20 golden cross with a rising 20-day line
+    if (m20 > m60 && m20 > m20b && C[t] > m20 && L[t] <= m20 * 1.01 && body > 0) id |= 2; // bounce off a rising 20-day line
+    let lo60 = Infinity, hi60 = 0; for (let k = t - 60; k < t; k++) { if (L[k] < lo60) lo60 = L[k]; if (H[k] > hi60) hi60 = H[k]; }
+    if (L[t] <= lo60 * 1.02 && L[t] >= lo60 * 0.99 && body > 0 && C[t] > C[t - 1]) id |= 4; // held the 60-day support
+    if (C[t] > hi60 && C[t - 1] <= hi60 && s.vr[t] >= 1.5) id |= 8; // closed through the 60-day resistance on volume
+    if (s.rsi14[t - 1] < 30 && s.rsi14[t] >= 30) id |= 16; // RSI(14) back up through 30
+    if (s.rsi2[t] < 10 && C[t] > m200) id |= 32; // Connors RSI(2) dip above the 200-day line
+    s.ind[t] = id;
+  }
+}
+log('chart features');
+
 // ---------- strategy families: each returns a ranked candidate list for signal day t from the universe
 const families = {
   hi52: { name: '52주 고가 근접(추세)', src: 'George·Hwang 2004; 그노몬 10년 IC +0.05', list: (u, t) => u.filter((si) => stocks[si].r20[t] > 0).sort((a, b) => stocks[b].hi52[t] - stocks[a].hi52[t]) },
@@ -204,10 +264,33 @@ const families = {
   trendflow100: { name: '추세 조합 + 외국인 20일 순매수, 그날 상위 100종목 안에서', src: '추세 + 수급 확인(미래 정보 없음)', needs: 'flow', list: (u, t) => families.trend2.list(u.slice(0, 100), t).filter((si) => stocks[si].f20[t] > 0) },
   trendearn: { name: '추세 조합, 최근 실적 반응 좋은 종목 먼저', src: '추세 + PEAD', needs: 'earn', list: (u, t) => { const l = families.trend2.list(u, t); return [...l.filter((si) => stocks[si].earnPos[t]), ...l.filter((si) => !stocks[si].earnPos[t])]; } },
   rssector: { name: '업종 대비 상대강도(20일)', src: '업종 상대강도', needs: 'sector', list: (u, t) => rsSector(u, t) },
+  harami: { name: '양봉 잉태형(하락 뒤)', src: 'Nison 1991; Marshall·Young·Rose 2006', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t] & 1), t) },
+  engulf: { name: '상승 장악형(하락 뒤)', src: 'Nison 1991; Caginalp·Laurent 1998', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t] & 2), t) },
+  hammer: { name: '망치형(하락 뒤)', src: 'Nison 1991; Lu·Shiu·Liu 2012(대만)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t] & 4), t) },
+  mstar: { name: '샛별형(하락 뒤)', src: 'Nison 1991', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t] & 8), t) },
+  candle: { name: '캔들 반전 4종 중 아무거나', src: 'Nison 1991; Marshall·Young·Rose 2006', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t]), t) },
+  fvg: { name: 'ICT 상승 FVG 되돌림', src: 'ICT(공개 강의, 논문 검증 없음)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 1), t) },
+  ob: { name: 'ICT 상승 오더블록 되돌림', src: 'ICT(공개 강의, 논문 검증 없음)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 2), t) },
+  sweep: { name: 'ICT 유동성 사냥(20일 저가 깨고 회복)', src: 'ICT·스톱 헌팅; Osler 2003(외환)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 4), t) },
+  macross: { name: '5·20일선 골든크로스(20일선 상승)', src: 'Brock·Lakonishok·LeBaron 1992', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 1), t) },
+  ma20b: { name: '상승 20일선 지지 반등', src: '이평선 눌림', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 2), t) },
+  support: { name: '60일 지지선 지키고 양봉', src: '지지·저항(Osler 2000)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 4), t) },
+  resist: { name: '60일 저항선 돌파 + 거래량 1.5배', src: '지지·저항(Osler 2000); Brock 외 1992', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 8), t) },
+  rsi30: { name: 'RSI(14) 30 위로 회복', src: 'Wilder 1978', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 16), t) },
+  rsi2: { name: 'RSI(2) 10 아래 + 200일선 위', src: 'Connors·Alvarez 2009', chart: 1, list: (u, t) => u.filter((si) => stocks[si].ind[t] & 32).sort((a, b) => stocks[a].rsi2[t] - stocks[b].rsi2[t]) },
+  tr_pat: { name: '추세 조합 + 최근 3일 캔들 반전 신호', src: '추세 + 진입 시점', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].lastPat[t] >= t - 3) },
+  tr_ict: { name: '추세 조합 + 최근 3일 ICT 신호', src: '추세 + 진입 시점', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].lastIct[t] >= t - 3) },
+  tr_rsi: { name: '추세 조합 + RSI(14) 70 아래만', src: '추세 + 과열 피하기', list: (u, t) => families.trend2.list(u, t).filter((si) => stocks[si].rsi14[t] < 70) },
+  tf_bull: { name: '추세+외국인(상위 100) + 그날 양봉', src: '추세 + 진입 시점', needs: 'flow', list: (u, t) => families.trendflow100.list(u, t).filter((si) => { const s = stocks[si]; return s.C[t] > s.O[t] && s.C[t] > s.C[t - 1]; }) },
+  tf_pat: { name: '추세+외국인(상위 100) + 최근 3일 캔들 반전', src: '추세 + 진입 시점', needs: 'flow', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].lastPat[t] >= t - 3) },
+  tf_ict: { name: '추세+외국인(상위 100) + 최근 3일 ICT 신호', src: '추세 + 진입 시점', needs: 'flow', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].lastIct[t] >= t - 3) },
+  tf_ma20: { name: '추세+외국인(상위 100) + 20일선 2% 안 눌림', src: '추세 + 진입 시점', needs: 'flow', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].L[t] <= stocks[si].ma20[t] * 1.02) },
+  tf_rsi: { name: '추세+외국인(상위 100) + RSI(14) 70 아래만', src: '추세 + 과열 피하기', needs: 'flow', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].rsi14[t] < 70) },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
 const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t])) l.push(si); } return l; };
 let liveCache = new Map();
+function byVr(l, t) { return l.sort((a, b) => (stocks[b].vr[t] || 0) - (stocks[a].vr[t] || 0)); }
 function rsSector(u, t) {
   if (!sectorNames.length) return [];
   const all = liveCache.get(t) ?? live(t);
@@ -231,6 +314,7 @@ log('families', famKeys.join(','));
 
 // candidates per day: [family][noMax] -> Int32 list
 const cand = Array.from({ length: T }, () => ({}));
+const sigStats = {};
 for (let t = 253; t < T; t++) {
   const l = live(t); liveCache = new Map([[t, l]]);
   l.sort((a, b) => stocks[b].tv20[t] - stocks[a].tv20[t]);
@@ -238,6 +322,13 @@ for (let t = 253; t < T; t++) {
   for (const k of famKeys) {
     if (k === 'random') continue;
     const full = families[k].list(u, t);
+    if (families[k].chart && t + 5 < T) {
+      const st = sigStats[k] ??= { pre: { n: 0, sum: 0, hit: 0, sq: 0 }, post: { n: 0, sum: 0, hit: 0, sq: 0 }, days: new Set() };
+      const b = cal[t] < SPLIT ? st.pre : st.post;
+      const kr = KC[t + 5] / KC[t] - 1;
+      for (const si of full) { const s = stocks[si]; const e = s.O[t + 1], x = s.C[t + 5]; if (!(e > 0) || Number.isNaN(x)) continue; const ex = x / e - 1 - kr; b.n++; b.sum += ex; b.sq += ex * ex; if (ex > 0) b.hit++; }
+      if (full.length) st.days.add(t);
+    }
     cand[t][k] = full.slice(0, KEEP);
     cand[t][k + '|nomax'] = full.filter((si) => !(stocks[si].max20[t] > 0.15)).slice(0, KEEP);
   }
@@ -465,8 +556,8 @@ const bestTest = famKeys.filter((f) => f !== 'random').map((fam) => { const rs =
 log('tables');
 
 await mkdir(OUT, { recursive: true });
-const out = { method: 'gnm-hackathon-strategies-v4', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
-  params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, table, bestTest, variants: results };
+const out = { method: 'gnm-hackathon-strategies-v5', sweep, madeAt: new Date().toISOString(), sessions: [cal[0], cal[T - 1]], stocks: S, flows: flowCount, filings: eventCount, sectors: sectorNames.length, sectorMapped, sectorError,
+  params: { WINDOW, SLOTS, UNIVERSE, RISK, CAP, FEE, TAX, SLIP, ETF_SLIP, SPLIT, FLOW_FROM, RIVALS, RAND_TEAMS }, variantsTried: variants.length, sigStats: Object.fromEntries(Object.entries(sigStats).map(([k, v]) => [k, { pre: v.pre, post: v.post, days: v.days.size }])), table, bestTest, variants: results };
 await writeFile(join(OUT, 'strategies.json'), JSON.stringify(out));
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const vdesc = (v) => (v ? `보유 ${v.hold}일, 손절 ${Math.round(v.stop * 100)}%${v.regime ? ', 코스피 60일선 위에서만' : ''}${v.nomax ? ', 최근 급등주 제외' : ''}` : '-');
@@ -495,6 +586,12 @@ const md = [
   '## 거래당 위험 넓혀 보기 (52주 고가 + 20일 상승률, 보유 9일, 60일선 필터, 급등주 제외, 한 종목 최대 40%)', '',
   '| 설정 | 시험 평균 | 하위 10% | -5%↓ 비율 | 1등(손절형 상대) | 3위 안 | 2023~ 연환산 | 2023~ 낙폭 | 전체 연환산 | 전체 낙폭 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...sweep.map((w) => table.find((r) => r.key === w.key)).filter(Boolean).map((r) => `| ${r.name} | ${pc(r.test.meanRet)} | ${pc(r.test.p10)} | ${pc(r.test.lossOver5)} | ${pc(r.luckBrake.first)} | ${pc(r.luckBrake.top3)} | ${pc(r.chainTest.cagr)} | ${pc(r.chainTest.maxDD)} | ${pc(r.chainAll.cagr)} | ${pc(r.chainAll.maxDD)} |`), '',
+  '## 차트 신호 단독 검사: 신호 다음 날 시가에 사서 5거래일째 종가까지, 코스피 대비 (비용 빼기 전, 왕복 비용 약 0.5%)', '',
+  '| 신호 | 2023 전 건수 | 2023 전 평균 | 2023 전 이긴 비율 | 2023 전 t | 2023~ 건수 | 2023~ 평균 | 2023~ 이긴 비율 | 2023~ t | 신호 난 날 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...Object.entries(sigStats).map(([k, v]) => { const f = (b) => { const m = b.n ? b.sum / b.n : NaN; const d = b.n > 1 ? Math.sqrt(Math.max(0, b.sq / b.n - m * m)) : NaN; return [b.n, pc(m), pc(b.n ? b.hit / b.n : NaN), f2(d > 0 ? m / (d / Math.sqrt(b.n)) : NaN)]; }; return `| ${families[k].name} | ${f(v.pre).join(' | ')} | ${f(v.post).join(' | ')} | ${v.days.size} |`; }), '',
+  '같은 종목이 며칠 겹쳐 잡히면 t값이 부풀어요. 참고용으로만 봐 주세요.', '',
+  '## 변형 36개 평균 (과최적화 확인: 고른 변형 하나 말고 전부)', '', '| 전략 | 2023 전 36변형 평균 | 2023~ 36변형 평균 | 2023 전 플러스 비율 | 2023~ 플러스 비율 |', '| --- | ---: | ---: | ---: | ---: |',
+  ...famKeys.filter((f) => f !== 'random').map((fam) => { const rs = results.filter((r) => r.fam === fam); const st = stability(fam); return `| ${families[fam].name} | ${pc(mean(rs.map((r) => r.train.meanRet).filter(Number.isFinite)))} | ${pc(mean(rs.map((r) => r.test.meanRet).filter(Number.isFinite)))} | ${pc(st.trainPos)} | ${pc(st.testPos)} |`; }), '',
   '## 시험 구간을 보고 골랐다면(과최적화 확인)', '', '| 전략 | 변형 수 | 시험 구간 최고 변형 평균 | 미리 고른 변형 평균 |', '| --- | ---: | ---: | ---: |', ...bestTest.map((b) => `| ${families[b.fam].name} | ${b.nVariants} | ${pc(b.test)} | ${pc(b.chosen)} |`),
 ].join('\n');
 await writeFile(join(OUT, 'strategies.md'), md + '\n');
