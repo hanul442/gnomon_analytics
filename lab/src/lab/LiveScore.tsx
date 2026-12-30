@@ -28,7 +28,7 @@ export function LiveScore({ m, c, more: moreYears }: { m: Market; c: Config; mor
     setBusy(true);
     const id = window.setTimeout(() => {
       if (c.continuous) { setCc(continuous(m, c)); setB(null); setAlt(null); setBusy(false); return; }
-      const r = key === refKey && ref ? ref : batch(m, c);
+      const r = batch(m, c);
       if (last.current && last.current.window !== r.window) last.current = null;
       setPrev(last.current); last.current = r; setB(r); setCc(null); setBusy(false);
       // 브레이크를 반대로 한 성적은 한 박자 늦게 계산해서 화면이 먼저 바뀌게

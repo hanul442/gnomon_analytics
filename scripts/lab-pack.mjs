@@ -30,7 +30,9 @@ let extra = {};
 try { extra = JSON.parse(await readFile(join(CACHE, 'meta-extra.json'), 'utf8')); } catch { /* none */ }
 const knownCommon = new Set(Object.keys(extra.listed ?? {}));
 try { for (const r of JSON.parse(await readFile('data/universe/stocks.json', 'utf8'))) knownCommon.add(r.symbol); } catch { /* none */ }
-const skip = (sym) => !!extra.nonStock?.[sym] || extra.market?.[sym] === 'KONEX' || (!knownCommon.has(sym) && !sym.endsWith('0'));
+// 보통주 코드는 끝자리가 0이에요(우선주는 5·7·9·K 등)
+const skip = (sym) => !!extra.nonStock?.[sym] || extra.market?.[sym] === 'KONEX' || !sym.endsWith('0');
+void knownCommon;
 const files = (await readdir(join(CACHE, 'prices'))).filter((f) => f.endsWith('.json') && !skip(f.slice(0, -5))).sort();
 const stocks = [];
 for (const f of files) {

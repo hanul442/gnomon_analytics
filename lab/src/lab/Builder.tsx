@@ -13,7 +13,9 @@ export interface Saved { name: string; config: Config }
 const KEY = 'gnomon-lab:strategies';
 export const readSaved = (): Saved[] => { try { return (JSON.parse(localStorage.getItem(KEY) ?? '[]') as Saved[]).map((s) => ({ name: s.name, config: upgrade(s.config) })); } catch { return []; } };
 const writeSaved = (l: Saved[]) => localStorage.setItem(KEY, JSON.stringify(l));
-const same = (a: Config, b: Config) => JSON.stringify(a) === JSON.stringify(b);
+// 저장 모양(칸 순서·빠진 칸)이 달라도 같은 조건이면 같다고 봐요
+const canon = (x: unknown): unknown => Array.isArray(x) ? x.map(canon) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x as Record<string, unknown>).filter(([, v]) => v !== undefined && v !== false).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, canon(v)])) : x;
+const same = (a: Config, b: Config) => JSON.stringify(canon(upgrade(a))) === JSON.stringify(canon(upgrade(b)));
 const OPEN_KEY = 'gnomon-lab:open';
 
 function Block({ id, no, title, sum, open, onToggle, children, note }: { id: string; no: number; title: string; sum: string; open: boolean; onToggle: (id: string) => void; children: ReactNode; note?: string }) {
