@@ -26,7 +26,8 @@ export function MineStore({ onOpen }: { onOpen: (c: Config) => void }) {
   const go = async (f: () => Promise<void>) => { setBusy(true); setMsg(''); try { await f(); } catch (e) { setMsg((e as Error).message); if ((e as { status?: number }).status === 401 && state === 'in') { localStorage.removeItem(TOK); setState('login'); } } setBusy(false); };
 
   const local = readSaved().filter((s) => !list.some((x) => same(x.config, s.config)));
-  if (state === 'load' || state === 'none') return null;
+  if (state === 'load') return null;
+  if (state === 'none') return <section className="card mine"><h2>내 전략 <small className="tag">모든 기기</small></h2><p className="empty">저장 공간에 연결하지 못했어요. 잠시 뒤 다시 열어 주세요.</p><button type="button" className="ghost sm" onClick={refresh}>다시 시도</button></section>;
   return (
     <section className="card mine">
       <div className="row between">

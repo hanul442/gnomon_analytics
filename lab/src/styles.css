@@ -457,3 +457,7 @@ details.note-card[open] > summary::after { content: ' 접기'; }
   .orb-note { font-size: 13px; text-align: center; }
   section.book .row.between { flex-wrap: wrap; gap: 4px; }
 }
+@media (max-width: 420px) {
+  .hero .kv dd { font-size: 16px; overflow-wrap: anywhere; }
+  .hero .kv dt { font-size: 12px; }
+}
