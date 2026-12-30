@@ -428,7 +428,7 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
   .pane-bar button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 12px; }
   .pane-bar button.on { background: var(--text); color: var(--bg); }
   .app:has(.pane-bar) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-  .pane-make .mini-score { display: flex; position: sticky; top: 0; z-index: 20; width: 100%; align-items: baseline; gap: 6px 10px; flex-wrap: wrap;
+  .pane-make .mini-score, .pane-find .mini-score { display: flex; position: sticky; top: 0; z-index: 20; width: 100%; align-items: baseline; gap: 6px 10px; flex-wrap: wrap;
     background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; color: var(--muted); font: inherit; font-size: 14px; text-align: left; }
   .mini-score b { font-size: 20px; color: var(--text); }
   .mini-score b.up { color: var(--up); } .mini-score b.down { color: var(--down); }

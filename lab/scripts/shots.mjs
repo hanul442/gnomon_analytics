@@ -17,7 +17,7 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   const t0 = Date.now();
   const pane = async (l) => { const b = page.locator('.pane-bar button', { hasText: l }); if (await b.isVisible()) { await b.click(); await page.waitForTimeout(250); } };
   await page.goto(url);
-  await page.getByRole('button', { name: '▶ 재생' }).waitFor({ timeout: T, state: 'attached' });
+  await page.getByRole('button', { name: '▶ 재생', includeHidden: true }).waitFor({ timeout: T, state: 'attached' });
   const tReady = Date.now();
   await page.getByText('일 대회 평균 수익').first().waitFor({ timeout: T, state: 'attached' });
   times.push(`${tag}: 화면 ${((tReady - t0) / 1000).toFixed(1)}초, 성적 ${((Date.now() - t0) / 1000).toFixed(1)}초`);
