@@ -79,10 +79,12 @@ function trade(s, te, stop, tgt, maxd, exitSig) {
     d = t - te + 1; if (Number.isNaN(s.C[t])) { if (t > s.last) return [lastC / e - 1, d]; continue; }
     if (t > te && s.O[t] <= sl) return [s.O[t] / e - 1, d]; if (t > te && s.O[t] >= tp) return [s.O[t] / e - 1, d];
     if (s.L[t] <= sl) return [-stop, d]; if (s.H[t] >= tp) return [tgt, d];
-    lastC = s.C[t]; if (exitSig && s[exitSig][t]) { const o = t + 1 < T ? s.O[t + 1] : NaN; return [(o > 0 ? o : lastC) / e - 1, d]; }
+    lastC = s.C[t]; if (exitSig && s[exitSig][t]) { const o = t + 1 < T ? s.O[t + 1] : NaN; return [(o > 0 ? o : lastC) / e - 1, d, 1]; }
   }
   return [lastC / e - 1, d];
 }
+// a random stock held just as long: to the close of day d, or to the next open when the rule sold there (Korean overnight returns differ from daytime ones)
+function same(s, te, d, atOpen) { if (atOpen) { const o = s.O[te + d]; if (o > 0) return o / s.O[te] - 1; } return trade(s, te, 0, 0, d)[0]; }
 const RULES = {
   macd: { name: 'MACD 0선 아래 교차 + 200일 지수이평 위 (승률 86% 주장)', max: 48 },
   ema915: { name: '9·15 지수이평 교차', max: 20 },
@@ -108,8 +110,8 @@ function runRule(sigs, mk) {
   const out = [];
   for (const [si, t, d, R] of sigs) {
     const s = stocks[si], te = t + 1, m = mk(d, R); if (te + m.max >= T || !canBuy(s, te)) continue;
-    const [r, days] = trade(s, te, m.stop, m.tgt, m.max, m.sig); const b = [];
-    for (let k = 0; k < KB; k++) { const z = pick(t); if (z) b.push(trade(z, te, m.stop, m.tgt, m.sig ? days : m.max)[0]); }
+    const [r, days, atOpen] = trade(s, te, m.stop, m.tgt, m.max, m.sig); const b = [];
+    for (let k = 0; k < KB; k++) { const z = pick(t); if (z) b.push(m.sig ? same(z, te, days, atOpen) : trade(z, te, m.stop, m.tgt, m.max)[0]); }
     out.push({ t, r, b: mean(b), d: days });
   }
   return out;
@@ -151,7 +153,7 @@ log('widths');
 {
   const F = { variants: [], size: [], year: [], contest: [] };
   const daily = (list) => [0, 1].map((p) => { const by = new Map(); for (const z of list) if (per(z.t) === p) (by.get(z.t) ?? by.set(z.t, []).get(z.t)).push(z); const g = [...by.values()]; const all = list.filter((z) => per(z.t) === p); if (!all.length) return { n: 0 }; const mo = new Map(); for (const [t, x] of by) { const k = Math.floor(cal[t] / 100); (mo.get(k) ?? mo.set(k, []).get(k)).push(mean(x.map((z) => z.r - z.b))); } const m = [...mo.values()].map(mean), mm = mean(m), sd = Math.sqrt(m.reduce((a, y) => a + (y - mm) ** 2, 0) / (m.length - 1 || 1)); return { n: all.length, daysWith: g.length, gross: mean(all.map((z) => z.r)), base: mean(all.map((z) => z.b)), dGross: mean(g.map((x) => mean(x.map((z) => z.r)))), dBase: mean(g.map((x) => mean(x.map((z) => z.b)))), win: all.filter((z) => z.r > COST[0]).length / all.length, hold: mean(all.map((z) => z.d)), t: mm / (sd / Math.sqrt(m.length)) }; });
-  const run = (ok, ex) => { const out = []; for (let t = 260; t < T - 12; t++) for (const si of uni[t]) { const s = stocks[si]; if (!ok(s, t) || !canBuy(s, t + 1)) continue; const [r, d] = ex === 'ma5' ? trade(s, t + 1, 0, 0, 10, 'above5') : trade(s, t + 1, 0, 0, ex); const b = []; for (let k = 0; k < 3; k++) { const z = pick(t); if (z) b.push(trade(z, t + 1, 0, 0, d)[0]); } out.push({ t, r, b: mean(b), d, tv: s.tv[t], si }); } return out; };
+  const run = (ok, ex) => { const out = []; for (let t = 260; t < T - 12; t++) for (const si of uni[t]) { const s = stocks[si]; if (!ok(s, t) || !canBuy(s, t + 1)) continue; const [r, d, atOpen] = ex === 'ma5' ? trade(s, t + 1, 0, 0, 10, 'above5') : trade(s, t + 1, 0, 0, ex); const b = []; for (let k = 0; k < 3; k++) { const z = pick(t); if (z) b.push(same(z, t + 1, d, atOpen)); } out.push({ t, r, b: mean(b), d, tv: s.tv[t], si }); } return out; };
   let main = null;
   for (const th of [5, 10, 20]) for (const [an, a] of [['200일선 위', 1], ['200일선 아래', -1]]) for (const ex of ['ma5', 1, 3, 5]) { if (th !== 10 && ex !== 'ma5') continue; const l = run((s, t) => s.rs2[t] < th && s.a200[t] === a, ex); if (th === 10 && a === 1 && ex === 'ma5') main = l; F.variants.push({ th, an, ex, p: daily(l) }); }
   log('variants');
