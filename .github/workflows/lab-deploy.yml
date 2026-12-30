@@ -37,6 +37,16 @@ jobs:
           path: .cache/eval
           key: eval-v2-none
           restore-keys: eval-v2-
+      - name: Flows and filings when the restored cache has none (free sources)
+        if: env.REFRESH == 'true'
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          if [ ! -s .cache/eval/KOSPI.json ] || [ "$(ls .cache/eval/flows 2>/dev/null | wc -l)" -lt 50 ]; then
+            npm ci --ignore-scripts && npm run build
+            [ -s .cache/eval/KOSPI.json ] || node dist/cli/evalFetch.js --flowsTop 0
+            node dist/cli/evalFetch.js --flowsTop 100 --flowsFrom 2020-01-01
+          fi
       - name: Refresh recent bars and rebuild the data pack
         if: env.REFRESH == 'true'
         run: |
@@ -44,6 +54,12 @@ jobs:
           node scripts/lab-refresh.mjs .cache/eval 600
           rm -rf lab/public/data
           node --max-old-space-size=6000 scripts/lab-pack.mjs .cache/eval lab/public/data
+      - name: Keep the refreshed cache for the next day
+        if: env.REFRESH == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-lab-${{ github.ref_name }}-${{ github.run_id }}
       - name: Build
         working-directory: lab
         run: |

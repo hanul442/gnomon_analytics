@@ -36,11 +36,13 @@ async function pool(items, n, f) {
 const merge = (old, add) => { const m = new Map(old.map((b) => [b[0], b])); for (const b of add) m.set(b[0], b); return [...m.values()].sort((a, b) => a[0] - b[0]); };
 
 // 지수
+let recentDays = [];
 for (const ix of ['KOSPI', 'KOSDAQ']) {
   const p = join(DIR, `${ix}.json`);
   const old = JSON.parse(await readFile(p, 'utf8'));
   const add = await chart(ix, 30);
   await writeFile(p, JSON.stringify(merge(old, add)));
+  if (ix === 'KOSPI') recentDays = add.map((b) => b[0]);
   console.error(ix, old.at(-1)?.[0], '->', add.at(-1)?.[0]);
 }
 
@@ -59,7 +61,10 @@ let refetched = 0, updated = 0, flowsUpdated = 0;
 await pool(pick, 8, async (sym) => {
   const p = join(DIR, 'prices', `${sym}.json`);
   const old = JSON.parse(await readFile(p, 'utf8'));
-  let add = await chart(sym, 30);
+  // 캐시가 오래돼서 최근 30개 봉으로 이어지지 않으면 10년치를 다시 받아요
+  const gap = !old.length || old.at(-1)[0] < (recentDays[5] ?? 0);
+  let add = await chart(sym, gap ? 2700 : 30);
+  if (gap) { await writeFile(p, JSON.stringify(add)); refetched++; updated++; return; }
   // 캐시의 마지막 날은 장 중에 받은 값일 수 있어서 비교에서 빼요
   const byDay = new Map(old.slice(0, -1).map((b) => [b[0], b[4]]));
   const off = add.some((b) => byDay.has(b[0]) && Math.abs(b[4] / byDay.get(b[0]) - 1) > 0.01);
