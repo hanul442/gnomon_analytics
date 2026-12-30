@@ -393,7 +393,7 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .tf-note { grid-column: 1 / -1; font-size: 15px; }
 .empty.pad { padding: 24px; text-align: center; }
 .accs thead th:first-child { text-align: left; }
-@media (min-width: 900px) { .auto .found { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .auto .found > * { margin: 0; } }
+@media (min-width: 900px) { .auto .found { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; } .auto .found > * { margin: 0; } }
 @media (max-width: 600px) {
   .accs th, .accs td { padding: 8px 6px; }
   .accs td:nth-child(3), .accs thead th:nth-child(3) { display: none; }
