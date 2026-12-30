@@ -5,7 +5,7 @@ name: Strategy lab check
 on:
   push:
     branches: [strategy-lab]
-    paths: ['scripts/lab-pack.mjs', 'scripts/lab-data.sh', 'lab/src/engine/**', 'lab/scripts/validate.ts', '.github/workflows/lab-pack.yml']
+    paths: ['scripts/lab-pack.mjs', 'scripts/lab-data.sh', 'lab/src/engine/**', 'lab/scripts/validate.ts', 'lab/scripts/exits.ts', '.github/workflows/lab-pack.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,10 +39,12 @@ jobs:
           git fetch -q origin hackathon-backtest && git show FETCH_HEAD:data/eval/hackathon/setups/all-041/strategies.json > /tmp/setups-all.json || echo '{}' > /tmp/setups-all.json
           node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata ../data/eval/hackathon/strategies.json ../data/eval/lab/validate.md /tmp/setups-all.json
           cat ../data/eval/lab/validate.md >> "$GITHUB_STEP_SUMMARY"
+          node --max-old-space-size=7000 --experimental-strip-types scripts/exits.ts /tmp/labdata ../data/eval/lab/exits.md
+          cat ../data/eval/lab/exits.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the check
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/eval/lab/validate.md
+          git add data/eval/lab/validate.md data/eval/lab/exits.md
           git commit -m "data: strategy lab check $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

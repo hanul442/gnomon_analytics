@@ -2,12 +2,12 @@
 // 답을 누를 때마다 전략이 바로 바뀌고 오른쪽(폰은 아래) 성적이 다시 계산돼요. 처음 답은 지금 규칙과 같아요.
 // 대회 길이·시험 기간·비용은 건드리지 않아요. 세부 숫자는 블록 화면에서 고쳐요.
 import { useState } from 'react';
-import { ALL10, CURRENT_RANGE, CURRENT_RULE, R300, sig, type Cond, type Config, type RankItem, type Sig } from '../engine/engine';
+import { ALL10, ATR_DEF, CURRENT_RANGE, CURRENT_RULE, R300, sig, type Cond, type Config, type RankItem, type Sig } from '../engine/engine';
 import { readSaved, same, writeSaved } from './Builder';
 import { summary } from './describe';
 
-interface Ans { where: string; first: string; must: string[]; buy: string[]; market: string; stop: number; tp: number; hold: number; slots: number; risk: number; brakes: boolean }
-export const START: Ans = { where: 'top100', first: 'trend', must: ['frn'], buy: ['now'], market: 'k60', stop: 7, tp: 0, hold: 9, slots: 5, risk: 2, brakes: true };
+interface Ans { where: string; first: string; must: string[]; buy: string[]; market: string; exit: 'fixed' | 'atr'; stop: number; tp: number; hold: number; slots: number; risk: number; brakes: boolean }
+export const START: Ans = { where: 'top100', first: 'trend', must: ['frn'], buy: ['now'], market: 'k60', exit: 'fixed', stop: 7, tp: 0, hold: 9, slots: 5, risk: 2, brakes: true };
 const KEY = 'gnomon-lab:wizard';
 const readAns = (): Ans => { try { return { ...START, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return START; } };
 
@@ -74,6 +74,7 @@ export function build(a: Ans, keep: Config): Config {
     signals: buy.map((b) => SIGNAL[b]()), signalDays: buy.includes('combo') ? 3 : 1,
     regime: a.market === 'off' ? { on: false, idx: 1, n: 60 } : { on: true, idx: a.market === 'q60' ? 2 : 1, n: a.market === 'k20' ? 20 : 60 },
     stop: a.stop / 100, tp: a.tp / 100, tpPart: 1, trail: 0, hold: a.hold,
+    exit: a.exit === 'atr' ? 'atr' : undefined, atr: a.exit === 'atr' ? { ...ATR_DEF, ...(keep.atr ?? {}) } : undefined,
     slots: a.slots, weight: 'risk', risk: a.risk / 100, cap: Math.max(0.2, 1 / a.slots),
     brakes: a.brakes, halt: CURRENT_RULE.halt,
   };
@@ -87,7 +88,7 @@ const Q: Record<(typeof STEPS)[number], string> = {
 const NOTE: Partial<Record<(typeof STEPS)[number], string>> = {
   must: '여러 개 고를 수 있어요. 고른 건 모두 맞아야 해요. 하나도 안 골라도 돼요.',
   buy: '여러 개 고르면 하나라도 나오면 사요. "바로 사요"를 고르면 신호 없이 순위대로 사요.',
-  sell: '셋 중 먼저 닿는 쪽으로 팔아요. 고르면 성적이 바로 다시 계산돼요.',
+  sell: '먼저 닿는 쪽으로 팔아요. 고르면 성적이 바로 다시 계산돼요.',
 };
 
 function Choices({ opts, value, multi, onPick }: { opts: Opt[]; value: string | string[]; multi?: boolean; onPick: (v: string) => void }) {
@@ -144,8 +145,13 @@ export function Wizard({ c, onChange, onBlocks }: { c: Config; onChange: (c: Con
       {step === 'buy' && <Choices multi opts={BUY} value={a.buy} onPick={pickBuy} />}
       {step === 'market' && <Choices opts={MARKET} value={a.market} onPick={(v) => put({ market: v })} />}
       {step === 'sell' && (<>
-        <Pills label="얼마나 빠지면 손절할까요?" value={a.stop} opts={[[3, '-3%'], [5, '-5%'], [7, '-7%'], [10, '-10%'], [0, '안 해요']]} onPick={(v) => put({ stop: v })} />
-        <Pills label="얼마나 오르면 익절할까요?" value={a.tp} opts={[[0, '안 해요'], [5, '+5%'], [10, '+10%'], [20, '+20%']]} onPick={(v) => put({ tp: v })} />
+        <Choices opts={[['fixed', '내가 숫자로 정할게요', '모든 종목에 같은 손절·익절'], ['atr', '종목마다 알아서', '많이 출렁이는 종목은 넓게, 얌전한 종목은 좁게. 오르는 동안 들고 가다 꺾이면 팔아요']]} value={a.exit} onPick={(v) => put({ exit: v as Ans['exit'] })} />
+        {a.exit === 'fixed' ? (<>
+          <Pills label="얼마나 빠지면 손절할까요?" value={a.stop} opts={[[3, '-3%'], [5, '-5%'], [7, '-7%'], [10, '-10%'], [0, '안 해요']]} onPick={(v) => put({ stop: v })} />
+          <Pills label="얼마나 오르면 익절할까요?" value={a.tp} opts={[[0, '안 해요'], [5, '+5%'], [10, '+10%'], [20, '+20%']]} onPick={(v) => put({ tp: v })} />
+        </>) : (
+          <p className="hint">산 전날 그 종목이 하루에 평균 얼마나 움직였는지(최근 14일)를 재서, 손절은 그 폭의 2배(3~20% 안), 익절은 3배에서 절반을 팔고, 나머지는 고점에서 2.5배만큼 내려오면 팔아요. 배수는 블록 화면에서 바꿀 수 있어요.</p>
+        )}
         <Pills label="최대 며칠 들고 있을까요?" value={a.hold} opts={[[3, '3일'], [5, '5일'], [9, '9일'], [20, '20일'], [0, '제한 없음']]} onPick={(v) => put({ hold: v })} />
       </>)}
       {step === 'size' && (<>

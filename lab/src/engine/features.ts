@@ -179,3 +179,21 @@ function indexMAnow(m: Market, idx: number, n: number): Float64Array {
   for (let t = 0; t < m.T; t++) { s += src[t]; if (t >= n) s -= src[t - n]; if (t >= n - 1) out[t] = s / n; }
   return out;
 }
+
+/** 출렁임: N일 평균 진폭(ATR)을 종가로 나눈 값(0.03 = 하루에 3%쯤 움직임). */
+export function atrPct(m: Market, n: number): F {
+  return m.memo(`atrp:${n}`, () => {
+    const out = nanArr(m), { H, L, C, D } = m;
+    for (let r = 0; r < m.R; r++) {
+      const b = r * D; let s = 0, cnt = 0;
+      const tr = (d: number) => { const h = H[b + d], l = L[b + d], pc = C[b + d - 1]; if (Number.isNaN(h) || Number.isNaN(l) || Number.isNaN(pc)) return NaN; return Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)); };
+      for (let d = 1; d < D; d++) {
+        const x = tr(d); if (Number.isNaN(x)) { s = 0; cnt = 0; continue; }
+        s += x; cnt++;
+        if (cnt > n) { const y = tr(d - n); if (!Number.isNaN(y)) s -= y; cnt = n; }
+        if (cnt === n && C[b + d] > 0) out[b + d] = s / n / C[b + d];
+      }
+    }
+    return out;
+  });
+}

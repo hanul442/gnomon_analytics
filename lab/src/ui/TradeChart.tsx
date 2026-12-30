@@ -1,6 +1,6 @@
 // 거래 하나를 그 종목 일봉 위에 그려요: 산 자리(▲), 판 자리(▼), 손절선·익절선·산 값.
 import type { Market } from '../engine/data';
-import type { Config, Trade } from '../engine/engine';
+import { exitOf, type Config, type Trade } from '../engine/engine';
 import { dot, pct, won } from './format';
 
 export function TradeChart({ m, c, buy, sells }: { m: Market; c: Config; buy: Trade; sells: Trade[] }) {
@@ -10,7 +10,8 @@ export function TradeChart({ m, c, buy, sells }: { m: Market; c: Config; buy: Tr
   const days: { t: number; o: number; h: number; l: number; c: number }[] = [];
   for (let t = a; t <= b; t++) { const o = m.O_(buy.id, t), h = m.H_(buy.id, t), l = m.L_(buy.id, t), cl = m.C_(buy.id, t); if (!Number.isNaN(cl)) days.push({ t, o, h, l, c: cl }); }
   if (days.length < 2) return <p className="empty">이 종목은 그 기간 차트가 없어요</p>;
-  const entry = buy.px, stop = c.stop > 0 && c.stop < 1 ? entry * (1 - c.stop) : NaN, tp = c.tp > 0 ? entry * (1 + c.tp) : NaN;
+  const ex = exitOf(m, c, buy.id, buy.t - 1);
+  const entry = buy.px, stop = ex.stop > 0 ? entry * (1 - ex.stop) : NaN, tp = ex.tp > 0 ? entry * (1 + ex.tp) : NaN;
   const levels = [entry, stop, tp].filter((x) => Number.isFinite(x));
   let lo = Math.min(...days.map((d) => d.l), ...levels), hi = Math.max(...days.map((d) => d.h), ...levels);
   const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;

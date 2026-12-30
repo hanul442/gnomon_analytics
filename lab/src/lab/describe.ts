@@ -1,5 +1,5 @@
 // 조건을 사람이 읽는 짧은 글로. 블록 제목 옆 요약, 거래실, 결과 첫 줄에 같이 써요.
-import { condLabel, costText, featLabel, sigLabel, type Config } from '../engine/engine';
+import { condLabel, costText, featLabel, sigLabel, type Config, ATR_DEF } from '../engine/engine';
 import { dot } from '../ui/format';
 
 const n = (x: number) => x.toLocaleString('ko-KR');
@@ -22,9 +22,15 @@ export const filterText = (c: Config) => (c.filters.length ? c.filters.map(condL
 export const signalText = (c: Config) => (c.signals.length ? c.signals.map(sigLabel).join(' 또는 ') + (c.signalDays > 1 ? ` (최근 ${c.signalDays}일 안)` : '') : '없음(순위대로 사요)');
 export const marketText = (c: Config) => (c.regime.on ? `${c.regime.idx === 2 ? '코스닥' : '코스피'}가 ${c.regime.n}일선 위일 때만 새로 사요` : '안 봐요');
 export function tradeText(c: Config) {
-  const bits = [c.hold > 0 ? `최대 ${c.hold}일 보유` : '보유일 제한 없음', c.stop > 0 ? `손절 ${p(c.stop)}` : '손절 없음'];
-  if (c.tp > 0) bits.push(`익절 ${p(c.tp)}${c.tpPart < 1 ? `(${Math.round(c.tpPart * 100)}%만)` : ''}`);
-  if (c.trail > 0) bits.push(`고점 -${p(c.trail)} 팔기`);
+  const bits = [c.hold > 0 ? `최대 ${c.hold}일 보유` : '보유일 제한 없음'];
+  if (c.exit === 'atr') {
+    const k = { ...ATR_DEF, ...(c.atr ?? {}) };
+    bits.push(`종목마다 자동 팔기(손절 출렁임×${k.stopK}${k.tpK > 0 ? `, 익절 ×${k.tpK}${k.tpPart < 1 ? `에서 ${Math.round(k.tpPart * 100)}%` : ''}` : ''}${k.trailK > 0 ? `, 고점에서 ×${k.trailK} 꺾이면 팔기` : ''})`);
+  } else {
+    bits.push(c.stop > 0 ? `손절 ${p(c.stop)}` : '손절 없음');
+    if (c.tp > 0) bits.push(`익절 ${p(c.tp)}${c.tpPart < 1 ? `(${Math.round(c.tpPart * 100)}%만)` : ''}`);
+    if (c.trail > 0) bits.push(`고점 -${p(c.trail)} 팔기`);
+  }
   if (c.buySplit > 1) bits.push(`${c.buySplit}번 나눠 사기`);
   bits.push(`${c.slots}종목`, c.weight === 'risk' ? `거래당 위험 ${p(c.risk)}` : c.weight === 'equal' ? '같은 비중' : '순위 비중');
   if (!c.brakes) bits.push('브레이크 끔'); else if (c.halt !== 0.05) bits.push(`누적 -${p(c.halt)}에서 멈춤`);

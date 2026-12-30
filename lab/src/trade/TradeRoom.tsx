@@ -3,7 +3,7 @@
 // 지금은 종이 매매(돈 안 듦)만 되고, 키움 모의투자는 연결 자리, 실전은 잠금. 해커톤 시험은 랩실에서 — 둘을 섞지 않아요.
 import { useMemo, useState } from 'react';
 import type { Market } from '../engine/data';
-import { FEE, PRESETS, run, slipOf, upgrade, type Config, type Run } from '../engine/engine';
+import { exitOf, FEE, PRESETS, run, slipOf, upgrade, type Config, type Run } from '../engine/engine';
 import { Chart } from '../ui/Chart';
 import { DotOrb } from '../ui/DotOrb';
 import { dashed, dot, pct, qty, signedWon, toNum, tone, won } from '../ui/format';
@@ -38,13 +38,14 @@ function planOf(m: Market, a: Account, r: Run | null, hi: number): Plan[] {
   last.next.picks.forEach((id, i) => {
     const close = m.C_(id, hi), w = last.next.w?.[i] ?? Math.min(c.cap, 1 / c.slots), split = Math.max(1, Math.round(c.buySplit));
     const px = close * (1 + slip), q = Math.floor(((w / split) * last.equity) / (px * (1 + FEE)));
-    if (q >= 1) out.push({ side: 'buy', id, qty: q, ref: close, stop: c.stop > 0 && c.stop < 1 ? px * (1 - c.stop) : undefined, tp: c.tp > 0 ? px * (1 + c.tp) : undefined, amount: q * px, why: `내일 시가에 사요${split > 1 ? ` (${split}번 중 첫 번째)` : ''}` });
+    const ex = exitOf(m, c, id, hi);
+    if (q >= 1) out.push({ side: 'buy', id, qty: q, ref: close, stop: ex.stop > 0 ? px * (1 - ex.stop) : undefined, tp: ex.tp > 0 ? px * (1 + ex.tp) : undefined, amount: q * px, why: `내일 시가에 사요${split > 1 ? ` (${split}번 중 첫 번째)` : ''}` });
   });
   for (const h of r!.holdings) {
     const close = m.C_(h.id, hi), held = hi - h.t + 1;
     const due = c.hold > 0 && held + 1 >= c.hold;
-    out.push({ side: 'sell', id: h.id, qty: h.qty, ref: close, stop: h.stop > 0 ? h.stop : undefined, tp: c.tp > 0 && !h.tpDone ? h.px * (1 + c.tp) : undefined, amount: h.qty * close,
-      why: due ? `보유 ${c.hold}일을 채워 내일 종가에 팔아요` : `들고 있어요(${held}일째${c.hold > 0 ? `/${c.hold}일` : ''})${c.trail > 0 ? ` · 고점 ${won(h.peak)}원에서 -${Math.round(c.trail * 100)}%면 팔아요` : ''}` });
+    out.push({ side: 'sell', id: h.id, qty: h.qty, ref: close, stop: h.stop > 0 ? h.stop : undefined, tp: h.ex.tp > 0 && !h.tpDone ? h.px * (1 + h.ex.tp) : undefined, amount: h.qty * close,
+      why: due ? `보유 ${c.hold}일을 채워 내일 종가에 팔아요` : `들고 있어요(${held}일째${c.hold > 0 ? `/${c.hold}일` : ''})${h.ex.trail > 0 ? ` · 고점 ${won(h.peak)}원에서 -${Math.round(h.ex.trail * 1000) / 10}%(${won(h.peak * (1 - h.ex.trail))}원) 밑이면 팔아요` : ''}` });
   }
   return out;
 }

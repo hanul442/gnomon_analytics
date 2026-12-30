@@ -2,7 +2,7 @@
 // 칸을 누르면 그 숫자로 바뀌어요. 제일 좋은 칸 주변이 나쁘면 우연일 수 있다고 알려 줘요.
 import { useMemo, useState } from 'react';
 import type { Market } from '../engine/data';
-import { FEAT_BY, featLabel, type Config } from '../engine/engine';
+import { ATR_DEF, FEAT_BY, featLabel, type Config } from '../engine/engine';
 import type { FeatKey } from '../engine/features';
 import { SIG_BY } from '../engine/signals';
 import { batch, type Batch } from '../engine/stats';
@@ -12,7 +12,9 @@ import { pct, plainPct } from '../ui/format';
 
 interface P { id: string; label: string; unit: string; get: (c: Config) => number; set: (c: Config, v: number) => Config; from: number; to: number; step: number }
 function params(c: Config): P[] {
-  const l: P[] = [
+  const ak = (id: 'stopK' | 'tpK' | 'trailK', label: string, from: number, to: number): P => ({ id, label, unit: '배', get: (x) => ({ ...ATR_DEF, ...(x.atr ?? {}) })[id], set: (x, v) => ({ ...x, atr: { ...ATR_DEF, ...(x.atr ?? {}), [id]: v } }), from, to, step: 0.5 });
+  const l: P[] = c.exit === 'atr' ? [ak('stopK', '자동 손절 배수(출렁임×)', 1, 4), ak('trailK', '자동 꺾이면 팔기 배수', 1.5, 5), ak('tpK', '자동 익절 배수', 1.5, 6)] : [];
+  l.push(
     { id: 'stop', label: '손절', unit: '%', get: (x) => x.stop * 100, set: (x, v) => ({ ...x, stop: v / 100 }), from: 3, to: 12, step: 1 },
     { id: 'hold', label: '최대 보유', unit: '일', get: (x) => x.hold, set: (x, v) => ({ ...x, hold: Math.round(v) }), from: 3, to: 15, step: 2 },
     { id: 'tp', label: '익절', unit: '%', get: (x) => x.tp * 100, set: (x, v) => ({ ...x, tp: v / 100 }), from: 0, to: 25, step: 5 },
@@ -24,7 +26,8 @@ function params(c: Config): P[] {
     { id: 'regimeN', label: '시장 이평선', unit: '일', get: (x) => x.regime.n, set: (x, v) => ({ ...x, regime: { ...x.regime, on: true, n: Math.round(v) } }), from: 20, to: 120, step: 20 },
     { id: 'halt', label: '브레이크 멈춤 기준', unit: '%', get: (x) => x.halt * 100, set: (x, v) => ({ ...x, halt: v / 100 }), from: 3, to: 10, step: 1 },
     { id: 'window', label: '대회 길이', unit: '일', get: (x) => x.window, set: (x, v) => ({ ...x, window: Math.round(v) }), from: 5, to: 30, step: 5 },
-  ];
+  );
+  if (c.exit === 'atr') for (const id of ['stop', 'tp', 'trail']) l.splice(l.findIndex((x) => x.id === id), 1);
   c.rank.forEach((r, i) => { if (FEAT_BY[r.k].n !== undefined) l.push({ id: `rank${i}`, label: `줄세우기: ${FEAT_BY[r.k].label} 기간`, unit: '일', get: (x) => x.rank[i]?.n ?? r.n, set: (x, v) => ({ ...x, rank: x.rank.map((y, j) => (j === i ? { ...y, n: Math.round(v) } : y)) }), from: Math.max(5, Math.round(r.n / 2)), to: r.n * 2, step: Math.max(1, Math.round(r.n / 4)) }); });
   c.filters.forEach((f, i) => {
     const fd = FEAT_BY[f.k as FeatKey];

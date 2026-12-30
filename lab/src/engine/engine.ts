@@ -2,7 +2,7 @@
 // 기본값은 scripts/hackathon-strategies.mjs 의 contest()와 같아요: 신호 다음 날 시가 매수, 손절·보유일·대회 끝 매도,
 // 비용(수수료 0.015%, 세금 0.18%, 미끄러짐 0.1%), 브레이크(하루 -2% 다음 날 쉼, 누적 -3% 비중 절반, 누적 -5% 새 매수 멈춤).
 import type { Market } from './data.ts';
-import { feature, indexMA, type FeatKey } from './features.ts';
+import { atrPct, feature, indexMA, type FeatKey } from './features.ts';
 import { BOOL_BY, boolFeature, signal, SIG_BY, type BoolKey, type SigKey } from './signals.ts';
 
 export const FEE = 0.00015, TAX = 0.0018, ETF_SLIP = 0.0005, KEEP = 12;
@@ -55,6 +55,9 @@ export interface Config {
   regime: { on: boolean; idx: 1 | 2; n: number };
   hold: number; // 최대 보유 거래일(0 = 제한 없음)
   stop: number; tp: number; tpPart: number; trail: number; // 0 = 안 씀
+  /** 파는 방식: fixed = 위 숫자 그대로, atr = 종목마다 자동(출렁임 × 배수). */
+  exit?: 'fixed' | 'atr';
+  atr?: { n: number; stopK: number; tpK: number; tpPart: number; trailK: number };
   buySplit: number; // 나눠 사기 횟수(1 = 한 번에)
   slots: number; weight: 'risk' | 'equal' | 'rank'; risk: number; cap: number;
   brakes: boolean; halt: number; fill: boolean;
@@ -64,6 +67,9 @@ export interface Config {
   from: number; to: number; // 시험 기간 yyyymmdd(0 = 불러온 처음·끝)
 }
 
+/** 종목마다 자동 기본값: 손절 = 출렁임×2, 익절 = 출렁임×3에서 절반, 나머지는 고점에서 출렁임×2.5 내려오면 팔기. */
+export const ATR_DEF = { n: 14, stopK: 2, tpK: 3, tpPart: 0.5, trailK: 2.5 };
+export const ATR_MIN = 0.03, ATR_MAX = 0.2;
 export const CURRENT_RANGE: RangeCfg = { top: 100, tvDays: 20, minTv: 0, minPrice: 1000, minAge: 250, market: 0, capMin: 0, capMax: 0, sectors: [], noAdmin: false };
 /** 지금 규칙: 추세 + 외국인 20일 순매수, 그날 거래대금 상위 100종목, 9일 보유, 손절 7%, 60일선, 거래당 위험 2% (전략 조사 v5). */
 export const CURRENT_RULE: Config = {
@@ -241,7 +247,7 @@ export function reason(m: Market, id: number, t: number, c: Config, place: numbe
 // ---------- 돌리기
 export type DayState = 'rest-regime' | 'rest-pause' | 'rest-halt' | 'scan' | 'none' | 'full' | 'end';
 export interface Trade { side: 'buy' | 'sell'; t: number; id: number; qty: number; px: number; amount: number; pnl?: number; ret?: number; why: string }
-export interface Holding { id: number; qty: number; px: number; cost: number; t: number; stop: number; why: string; peak: number; tpDone: boolean; todo: number; wT: number }
+export interface Holding { id: number; qty: number; px: number; cost: number; t: number; stop: number; why: string; peak: number; tpDone: boolean; todo: number; wT: number; ex: Exit }
 export interface Day {
   t: number; equity: number; cash: number; kospi: number;
   holdings: { id: number; qty: number; px: number; close: number; value: number; ret: number }[];
@@ -261,16 +267,30 @@ export interface RunOpts {
 export function slipOf(cost: number) { return Math.max(0, (cost / 100 - 2 * FEE - TAX) / 2); }
 export function costText(cost: number) { return `왕복 ${cost}%`; }
 
+/** 종목 하나의 팔기 기준(산 값 대비 비율). 자동이면 산 전날 장 마감의 출렁임으로 정해요. */
+export interface Exit { stop: number; tp: number; part: number; trail: number; a: number }
+export function exitOf(m: Market, c: Config, id: number, t: number): Exit {
+  if (c.exit === 'atr') {
+    const k = { ...ATR_DEF, ...(c.atr ?? {}) }, k0 = m.k(id, t);
+    let a = k0 < 0 ? NaN : atrPct(m, k.n)[k0];
+    if (!(a > 0)) a = 0.03;
+    const cl = (x: number) => Math.min(ATR_MAX * 2, Math.max(ATR_MIN, x));
+    return { stop: k.stopK > 0 ? Math.min(ATR_MAX, Math.max(ATR_MIN, k.stopK * a)) : 0, tp: k.tpK > 0 ? cl(k.tpK * a) : 0, part: k.tpPart, trail: k.trailK > 0 ? cl(k.trailK * a) : 0, a };
+  }
+  return { stop: c.stop > 0 && c.stop < 1 ? c.stop : 0, tp: c.tp, part: c.tpPart, trail: c.trail, a: NaN };
+}
+const pc1 = (x: number) => `${Math.round(x * 1000) / 10}%`;
+
 export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
   const end = Math.min(m.span()[1], start + o.window - 1);
   const K0 = o.capital, SLIP = slipOf(c.cost), tax = c.cost / 100 < 2 * FEE + TAX ? Math.max(0, c.cost / 100 - 2 * FEE) : TAX;
   const regimeMA = c.regime.on ? indexMA(m, c.regime.idx, c.regime.n) : null, IDX = c.regime.idx === 2 ? m.QC : m.KC;
-  let lastEq = K0, cash = K0, pos: Holding[] = [], queue: { id: number; w: number; why: string }[] = [], pausedUntil = -1, peak = K0, prevEq = K0, maxDD = 0, expo = 0;
+  let lastEq = K0, cash = K0, pos: Holding[] = [], queue: { id: number; w: number; why: string; ex: Exit }[] = [], pausedUntil = -1, peak = K0, prevEq = K0, maxDD = 0, expo = 0;
   const halt = c.halt ?? 0.05;
-  const baseW = () => {
+  const baseW = (sd: number) => {
     if (o.allin) return 0.2;
-    if (c.weight === 'equal' || !(c.stop > 0 && c.stop < 1)) return Math.min(c.cap, 1 / c.slots);
-    return Math.min(c.cap, c.risk / c.stop);
+    if (c.weight === 'equal' || !(sd > 0 && sd < 1)) return Math.min(c.cap, 1 / c.slots);
+    return Math.min(c.cap, c.risk / sd);
   };
   const trades: Trade[] = [], days: Day[] = [];
   let dayTrades: Trade[] = [];
@@ -298,7 +318,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
   };
   let base = K0, haltUntil = -1;
   const plan = (t: number, eq: number) => {
-    const none = (state: DayState, note: string) => ({ state, picks: [] as number[], note, list: [] as { id: number; w: number; why: string }[] });
+    const none = (state: DayState, note: string) => ({ state, picks: [] as number[], note, list: [] as { id: number; w: number; why: string; ex: Exit }[] });
     if (o.rolling && !o.allin && c.brakes) {
       if (t < haltUntil) return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 쉬는 중이에요`);
       if (haltUntil >= 0) { base = eq; haltUntil = -1; }
@@ -317,12 +337,12 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     const scale = !o.allin && c.brakes && draw <= -0.03 ? 0.5 : 1;
     const picks = list.map((id, i) => [id, i] as const).filter(([id]) => !held.has(id)).slice(0, room);
     if (!picks.length) return none('none', '조건에 맞는 종목이 없어요');
-    const w0 = baseW() * scale;
-    const wOf = (j: number) => (c.weight === 'rank' && !o.allin && picks.length > 1 ? Math.min(c.cap, w0 * (1.5 - j / (picks.length - 1))) : w0);
+    const exs = picks.map(([id]) => exitOf(m, c, id, t));
+    const wOf = (j: number) => { const w0 = baseW(exs[j].stop) * scale; return c.weight === 'rank' && !o.allin && picks.length > 1 ? Math.min(c.cap, w0 * (1.5 - j / (picks.length - 1))) : w0; };
     return {
       state: 'scan' as DayState, picks: picks.map(([id]) => id),
       note: `내일 ${picks.length}종목 사요${scale < 1 ? ' (누적 -3%라 비중 절반)' : ''}`,
-      list: picks.map(([id, i], j) => ({ id, w: wOf(j), why: o.record ? reason(m, id, t, c, i) : '' })),
+      list: picks.map(([id, i], j) => ({ id, w: wOf(j), why: o.record ? reason(m, id, t, c, i) : '', ex: exs[j] })),
     };
   };
   const first = plan(start - 1, K0);
@@ -338,13 +358,13 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       const b = buy(p.id, t, p.wT * eqOpen, p.why);
       if (!b) continue;
       p.todo--; p.qty += b.qty; p.cost += b.spent; p.px = (p.cost / p.qty) / (1 + FEE);
-      if (c.stop > 0 && c.stop < 1) p.stop = p.px * (1 - c.stop);
+      if (p.ex.stop > 0) p.stop = p.px * (1 - p.ex.stop);
     }
     for (const q of queue) {
       const wT = q.w / split;
       const b = buy(q.id, t, wT * eqOpen, q.why);
       if (!b) continue;
-      pos.push({ id: q.id, qty: b.qty, px: b.px, cost: b.spent, t, stop: c.stop > 0 && c.stop < 1 ? b.px * (1 - c.stop) : -1, why: q.why, peak: b.px, tpDone: false, todo: split - 1, wT });
+      pos.push({ id: q.id, qty: b.qty, px: b.px, cost: b.spent, t, stop: q.ex.stop > 0 ? b.px * (1 - q.ex.stop) : -1, why: q.why, peak: b.px, tpDone: false, todo: split - 1, wT, ex: q.ex });
     }
     queue = [];
     if (c.fill) { const kk = t === start ? k0 * (1 + ETF_SLIP) : m.KC[t - 1]; cash *= m.KC[t] / kk; }
@@ -353,13 +373,14 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       const cl = m.C_(p.id, t);
       if (Number.isNaN(cl)) { const ls = m.last(p.id); if (ls >= 0 && ls < t) sell(p, m.C_(p.id, ls), t, '거래 정지·상장폐지'); else keep.push(p); continue; }
       const op = m.O_(p.id, t), lo = m.L_(p.id, t), hi = m.H_(p.id, t);
-      if (lo <= p.stop) { sell(p, Math.min(op, p.stop), t, `손절 -${Math.round(c.stop * 100)}%`); continue; }
-      if (c.trail > 0 && p.t < t) { const lv = p.peak * (1 - c.trail); if (lo <= lv) { sell(p, Math.min(op, lv), t, `고점에서 -${Math.round(c.trail * 100)}% 내려와 팔기`); continue; } }
-      if (c.tp > 0 && !p.tpDone) {
-        const lv = p.px * (1 + c.tp);
+      const ex = p.ex, auto = c.exit === 'atr';
+      if (lo <= p.stop) { sell(p, Math.min(op, p.stop), t, auto ? `손절 -${pc1(ex.stop)}(출렁임 맞춤)` : `손절 -${Math.round(c.stop * 100)}%`); continue; }
+      if (ex.trail > 0 && p.t < t) { const lv = p.peak * (1 - ex.trail); if (lo <= lv) { sell(p, Math.min(op, lv), t, auto ? `고점에서 -${pc1(ex.trail)} 꺾여 팔기` : `고점에서 -${Math.round(c.trail * 100)}% 내려와 팔기`); continue; } }
+      if (ex.tp > 0 && !p.tpDone) {
+        const lv = p.px * (1 + ex.tp);
         if (hi >= lv) {
-          const part = Math.min(1, Math.max(0.05, c.tpPart));
-          sell(p, Math.max(op, lv), t, `익절 +${Math.round(c.tp * 100)}%${part < 1 ? ` (${Math.round(part * 100)}%만)` : ''}`, part);
+          const part = Math.min(1, Math.max(0.05, ex.part));
+          sell(p, Math.max(op, lv), t, `익절 +${auto ? pc1(ex.tp) : `${Math.round(c.tp * 100)}%`}${part < 1 ? ` (${Math.round(part * 100)}%만)` : ''}`, part);
           if (part >= 1 || p.qty <= 1e-9) continue;
           p.tpDone = true; p.todo = 0;
         }

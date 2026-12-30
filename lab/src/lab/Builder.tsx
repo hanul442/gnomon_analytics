@@ -2,7 +2,7 @@
 // 블록마다 닫으면 한 줄 요약만 보여요. 숫자는 다 직접 넣을 수 있고, 기본값은 지금 규칙이에요.
 // 거르기는 모두 맞아야 하고, 진입 신호는 하나라도 나면 돼요. 만든 전략은 이름을 붙여 이 기기에 저장해요.
 import { useState, type ReactNode } from 'react';
-import { CURRENT_RULE, FEAT_BY, FEATS, PRESETS, upgrade, type Cond, type Config, type RankItem } from '../engine/engine';
+import { ATR_DEF, CURRENT_RULE, FEAT_BY, FEATS, PRESETS, upgrade, type Cond, type Config, type RankItem } from '../engine/engine';
 import type { FeatKey } from '../engine/features';
 import { BOOL_BY, BOOLS, SIG_BY, SIGS, type BoolKey, type SigKey } from '../engine/signals';
 import { Num, Seg } from '../ui/Num';
@@ -88,6 +88,7 @@ export function Builder({ c, onChange, capital, onCapital, sectors, span }: { c:
   const setAll = (v: boolean) => { const o = Object.fromEntries(['range', 'rank', 'filter', 'signal', 'market', 'trade', 'period'].map((k) => [k, v])); setOpen(o); localStorage.setItem(OPEN_KEY, JSON.stringify(o)); };
   const set = (p: Partial<Config>) => onChange({ ...c, ...p });
   const r = c.range, setR = (p: Partial<Config['range']>) => set({ range: { ...r, ...p } });
+  const K = { ...ATR_DEF, ...(c.atr ?? {}) }, setK = (p: Partial<typeof ATR_DEF>) => set({ atr: { ...K, ...p } });
   const current = saved.find((s) => same(s.config, c)) ?? PRESETS.find((p) => same(p.config, c));
   const save = () => {
     const n = name.trim() || `내 전략 ${saved.length + 1}`;
@@ -193,14 +194,31 @@ export function Builder({ c, onChange, capital, onCapital, sectors, span }: { c:
 
       <Block id="trade" no={6} title="사고팔기" sum={tradeText(c)} open={!!open.trade} onToggle={toggle}>
         <div className="frow">
-          <Num label="최대 보유" value={c.hold} unit="거래일" min={0} max={2000} onChange={(v) => set({ hold: Math.round(v) })} hint="0이면 제한 없음" />
-          <Num label="손절" value={c.stop} unit="%" scale={0.01} min={0} max={90} onChange={(v) => set({ stop: v })} hint="0이면 손절 안 함" />
+          <span className="flbl">파는 방식</span>
+          <Seg small value={c.exit ?? 'fixed'} options={[['fixed', '숫자 직접'], ['atr', '종목마다 자동']]} onChange={(exit) => set(exit === 'atr' ? { exit, atr: c.atr ?? ATR_DEF } : { exit: undefined, atr: undefined })} />
         </div>
         <div className="frow">
-          <Num label="익절" value={c.tp} unit="%" scale={0.01} min={0} max={500} onChange={(v) => set({ tp: v })} hint="0이면 안 함" />
-          {c.tp > 0 && <Num label="익절 때 파는 양" value={c.tpPart} unit="%" scale={0.01} min={5} max={100} onChange={(v) => set({ tpPart: v })} />}
-          <Num label="고점 대비 내려오면 팔기" value={c.trail} unit="%" scale={0.01} min={0} max={90} onChange={(v) => set({ trail: v })} hint="0이면 안 함(트레일링 스톱)" />
+          <Num label="최대 보유" value={c.hold} unit="거래일" min={0} max={2000} onChange={(v) => set({ hold: Math.round(v) })} hint="0이면 제한 없음" />
+          {c.exit !== 'atr' && <Num label="손절" value={c.stop} unit="%" scale={0.01} min={0} max={90} onChange={(v) => set({ stop: v })} hint="0이면 손절 안 함" />}
         </div>
+        {c.exit === 'atr' ? (<>
+          <p className="hint">종목마다 산 전날의 출렁임(최근 {K.n}일 하루 평균 움직임 폭)에 배수를 곱해 손절·익절·꺾임 폭을 정해요. 하루 3% 움직이는 종목에 손절 2배면 -6%, 하루 6%면 -12%예요. 손절은 3~20% 안에서만 잡아요.</p>
+          <div className="frow">
+            <Num label="손절" value={K.stopK} unit="배" min={0} max={10} step={0.5} onChange={(v) => setK({ stopK: v })} hint="0이면 손절 안 함" />
+            <Num label="익절" value={K.tpK} unit="배" min={0} max={20} step={0.5} onChange={(v) => setK({ tpK: v })} hint="0이면 안 함" />
+            {K.tpK > 0 && <Num label="익절 때 파는 양" value={K.tpPart} unit="%" scale={0.01} min={5} max={100} onChange={(v) => setK({ tpPart: v })} />}
+          </div>
+          <div className="frow">
+            <Num label="고점에서 꺾이면 팔기" value={K.trailK} unit="배" min={0} max={20} step={0.5} onChange={(v) => setK({ trailK: v })} hint="오르는 동안 들고 가다 고점에서 이만큼 내려오면 팔아요. 0이면 안 함" />
+            <Num label="출렁임 기간" value={K.n} unit="일" min={2} max={120} onChange={(v) => setK({ n: Math.round(v) })} />
+          </div>
+        </>) : (
+          <div className="frow">
+            <Num label="익절" value={c.tp} unit="%" scale={0.01} min={0} max={500} onChange={(v) => set({ tp: v })} hint="0이면 안 함" />
+            {c.tp > 0 && <Num label="익절 때 파는 양" value={c.tpPart} unit="%" scale={0.01} min={5} max={100} onChange={(v) => set({ tpPart: v })} />}
+            <Num label="고점 대비 내려오면 팔기" value={c.trail} unit="%" scale={0.01} min={0} max={90} onChange={(v) => set({ trail: v })} hint="0이면 안 함(트레일링 스톱)" />
+          </div>
+        )}
         <div className="frow">
           <Num label="나눠 사기" value={c.buySplit} unit="번" min={1} max={10} onChange={(v) => set({ buySplit: Math.round(v) })} hint="2번이면 첫날 절반, 다음 날 절반" />
           <Num label="동시에 들 종목" value={c.slots} unit="종목" min={1} max={50} onChange={(v) => set({ slots: Math.round(v) })} />

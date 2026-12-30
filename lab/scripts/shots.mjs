@@ -65,6 +65,11 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.waitForFunction(() => !document.body.innerText.includes('계산 중이에요'), null, { timeout: T });
   times.push(`${tag}: 질문 답한 뒤 다시 계산 ${((Date.now() - ta) / 1000).toFixed(1)}초`);
   await wz.screenshot({ path: join(out, `${tag}-4c-ask-sell.png`) });
+  await opt('종목마다 알아서');
+  await page.waitForTimeout(150);
+  await page.waitForFunction(() => !document.body.innerText.includes('계산 중이에요'), null, { timeout: T });
+  await wz.screenshot({ path: join(out, `${tag}-4c2-ask-sell-auto.png`) });
+  await writeFile(join(out, `${tag}-auto.txt`), await page.locator('section.live').innerText());
   await next(); await next();
   await wz.locator('input.txtin').fill('질문 시험');
   await wz.getByRole('button', { name: '저장' }).click();
