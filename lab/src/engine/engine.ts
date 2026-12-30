@@ -254,7 +254,7 @@ export interface Day {
   trades: Trade[];
   next: { state: DayState; picks: number[]; note: string; w?: number[] };
 }
-export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; holdings: Holding[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string } }
+export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; holdings: Holding[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string }; next: { id: number; w: number; why: string; ex: Exit }[]; equity: number }
 export interface RunOpts {
   window: number; capital: number; whole: boolean; record: boolean;
   allin?: boolean; // 무작위 상대 팀용: 20%씩, 브레이크 없음
@@ -409,7 +409,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       });
     }
   }
-  return { start, end, capital: K0, days, trades, ret: lastEq / K0 - 1, holdings: pos, kospi: m.KC[end] / m.KC[start - 1] - 1, maxDD, expo: expo / (end - start + 1), first: { state: first.state, picks: first.picks, note: first.note } };
+  return { start, end, capital: K0, days, trades, ret: lastEq / K0 - 1, holdings: pos, kospi: m.KC[end] / m.KC[start - 1] - 1, maxDD, expo: expo / Math.max(1, end - start + 1), first: { state: first.state, picks: first.picks, note: first.note }, next: queue, equity: lastEq };
 }
 
 /** 코스피 ETF를 첫날 시가에 사서 마지막 날 종가에 판 수익(비용 포함). */

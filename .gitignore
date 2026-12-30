@@ -10,3 +10,5 @@ film-out/
 
 # 랩실 데이터 묶음은 Actions가 매번 캐시로 만들어요
 lab/public/data/
+lab/public/book/
+lab/public/search/

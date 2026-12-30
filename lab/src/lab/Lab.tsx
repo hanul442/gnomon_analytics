@@ -12,6 +12,7 @@ import { Sweep } from './Sweep';
 import type { Trade } from '../engine/engine';
 import { Builder } from './Builder';
 import { Wizard } from './Wizard';
+import { AutoSearch } from './AutoSearch';
 import { Seg } from '../ui/Num';
 import { LiveScore } from './LiveScore';
 import { GradeBook } from './GradeBook';
@@ -76,7 +77,11 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
 
   return (
     <main className="lab lab-grid">
+      <div className="auto-area">
+        <AutoSearch m={m} base={c} onUse={(x) => { setC(x); setMode('blocks'); setTimeout(() => document.querySelector('.live-area')?.scrollIntoView({ behavior: 'smooth' }), 50); }} />
+      </div>
       <aside className="side">
+        <h2 className="side-h">직접 만들기</h2>
         <div className="mode-switch"><Seg value={mode} options={[['ask', '질문으로 만들기'], ['blocks', '블록으로 만들기']]} onChange={setMode} /></div>
         {mode === 'ask' ? <Wizard c={c} onChange={setC} onBlocks={() => setMode('blocks')} /> : <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} sectors={m.meta.sectors ?? []} span={[m.cal[firstStart], m.cal[hi]]} />}
       </aside>

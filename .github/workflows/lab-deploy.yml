@@ -11,7 +11,8 @@ on:
   schedule:
     - cron: '40 7 * * 1-5' # 평일 16:40 KST
 permissions:
-  contents: read
+  contents: write
+  actions: write
 concurrency:
   group: lab-deploy
   cancel-in-progress: false
@@ -41,10 +42,25 @@ jobs:
         with:
           path: .cache/eval
           key: eval-v2-lab-${{ github.ref_name }}-${{ github.run_id }}
-      - name: Build
+      - name: Trade room ledger (every strategy's paper account, kept in this branch so every device sees the same)
         working-directory: lab
         run: |
           npm ci --no-audit --no-fund
+          git fetch -q origin strategy-lab && git checkout -q FETCH_HEAD -- ../data/lab 2>/dev/null || true
+          node --max-old-space-size=6000 --experimental-strip-types scripts/ledger.ts public/data ../data/lab
+          mkdir -p public/book public/search
+          cp ../data/lab/ledger.json ../data/lab/accounts.json public/book/
+          [ -f ../data/lab/search/latest.json ] && cp ../data/lab/search/latest.json public/search/ || true
+      - name: Keep the ledger in the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/lab/ledger.json data/lab/accounts.json
+          git commit -m "data: trade room ledger $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin strategy-lab && git push origin HEAD:strategy-lab && break; sleep 5; done
+      - name: Build
+        working-directory: lab
+        run: |
           npm run build
           du -sh dist dist/data
       - name: Deploy to Cloudflare
@@ -55,3 +71,8 @@ jobs:
         run: |
           npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
           grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Start the night search after the weekday close run
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lab-search.yml --ref strategy-lab || echo "night search not started" 

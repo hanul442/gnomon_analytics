@@ -11,6 +11,7 @@ import { TRADE_KEY } from '../lab/Lab';
 import { readSaved } from '../lab/Builder';
 import { summary } from '../lab/describe';
 import { BROKERS } from './broker';
+import { Book } from './Book';
 import type { BrokerId } from './broker/types';
 
 const KEY = 'gnomon-lab:accounts';
@@ -50,7 +51,7 @@ function planOf(m: Market, a: Account, r: Run | null, hi: number): Plan[] {
   return out;
 }
 
-export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }) {
+export function TradeRoom({ m, onOpenLab, onOpen }: { m: Market; onOpenLab: () => void; onOpen?: (c: Config) => void }) {
   const [accs, setAccs] = useState<Account[]>(readAccounts);
   const [sel, setSel] = useState<string>(() => readAccounts()[0]?.id ?? '');
   const [mode, setMode] = useState<BrokerId>('paper');
@@ -59,7 +60,7 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
   const saved = readSaved();
   const choices = [...(pending ? [{ id: 'pending', name: '랩실에서 보낸 전략', c: pending }] : []), ...PRESETS.map((p) => ({ id: `p:${p.id}`, name: p.label, c: p.config })), ...saved.map((s) => ({ id: `s:${s.name}`, name: s.name, c: s.config }))];
   const [form, setForm] = useState(() => ({ pick: choices[0]?.id ?? 'p:current', name: '', day: dashed(m.cal[Math.max(0, hi - 19)]), cap: 10_000_000 }));
-  const [adding, setAdding] = useState(accs.length === 0 || !!pending);
+  const [adding, setAdding] = useState(!!pending);
   const broker = BROKERS.find((b) => b.id === mode)!;
 
   const save = (l: Account[]) => { writeAccounts(l); setAccs(l); };
@@ -88,9 +89,10 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
 
   return (
     <main className="trade">
+      <Book onOpen={(c) => { if (onOpen) onOpen(c); else { localStorage.setItem('gnomon-lab:config', JSON.stringify(c)); onOpenLab(); } }} />
       <section className="card">
         <div className="row between">
-          <h2>종이 계좌들</h2>
+          <h2>이 기기 계좌 <small className="tag">직접 만든 전략</small></h2>
           <div className="row"><button type="button" className="ghost sm" onClick={() => setAdding(!adding)}>{adding ? '닫기' : '+ 계좌 더하기'}</button><button type="button" className="link" onClick={onOpenLab}>랩실로</button></div>
         </div>
         {adding && (

@@ -1,0 +1,59 @@
+name: Strategy lab night search
+# 자동 조합 찾기(랩실): 무작위 전략 수천~수만 개를 10년치로 돌려 2023 전·후 둘 다 좋은 순으로 남겨요.
+# 결과 data/lab/search/latest.json 을 이 브랜치에 커밋하고, 배포를 다시 돌려 화면과 거래실에 반영해요.
+# 규칙만, AI·API 비용 없음. 공개 저장소라 Actions 실행 시간은 무료예요.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: '몇 개 돌릴지'
+        default: '20000'
+      minutes:
+        description: '최대 몇 분'
+        default: '200'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: lab-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: strategy-lab
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Build the data pack
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: scripts/lab-data.sh 0 /tmp/labdata
+      - name: Search
+        working-directory: lab
+        env:
+          SEARCH_N: ${{ inputs.n || '20000' }}
+          SEARCH_MINUTES: ${{ inputs.minutes || '200' }}
+        run: |
+          npm ci --no-audit --no-fund
+          node --max-old-space-size=7000 --experimental-strip-types scripts/search.ts /tmp/labdata ../data/lab/search/latest.json
+          cp ../data/lab/search/latest.json "../data/lab/search/$(date -u +%Y%m%d).json"
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/lab/search
+          git commit -m "data: strategy lab night search $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin strategy-lab && git push origin HEAD:strategy-lab && break; sleep 5; done
+          gh workflow run lab-deploy.yml --ref strategy-lab
