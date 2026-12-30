@@ -27,8 +27,9 @@ jobs:
       - run: npm run build
       - name: Screens
         run: |
-          npx vite preview --port 4173 --strictPort &
-          sleep 3
+          set -o pipefail
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
           rm -rf ../data/eval/lab/screens
           node scripts/shots.mjs http://127.0.0.1:4173/ ../data/eval/lab/screens | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the screens
