@@ -1,0 +1,60 @@
+name: Strategy lab deploy
+# 랩실·거래실(lab/)을 Cloudflare Worker 'gnomon-lab'(workers.dev, 정적 파일만)으로 올려요. 그노몬 API와 같은 Cloudflare 키를 써요.
+# - 이 브랜치에 lab/ 이 바뀌면: 커밋된 데이터 묶음으로 올려요.
+# - refresh(손으로 실행할 때 고르거나, 평일 장 마감 뒤 예약): 10년 캐시에 최근 봉·수급을 덧붙여 묶음을 새로 만들어 올려요(커밋 안 함).
+#   GitHub 예약 실행은 기본 브랜치(main)에 있는 워크플로만 돌아요. 이 파일이 main에 들어가기 전까지는 손으로 실행해야 해요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['lab/**', '.github/workflows/lab-deploy.yml']
+  workflow_dispatch:
+    inputs:
+      refresh: { description: '최근 데이터를 받아 묶음을 새로 만들지', default: 'true' }
+  schedule:
+    - cron: '40 7 * * 1-5' # 평일 16:40 KST
+permissions:
+  contents: read
+concurrency:
+  group: lab-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      REFRESH: ${{ github.event_name == 'schedule' || inputs.refresh == 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'strategy-lab' || github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        if: env.REFRESH == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Refresh recent bars and rebuild the data pack
+        if: env.REFRESH == 'true'
+        run: |
+          test -s .cache/eval/KOSPI.json
+          node scripts/lab-refresh.mjs .cache/eval 600
+          rm -rf lab/public/data
+          node --max-old-space-size=6000 scripts/lab-pack.mjs .cache/eval lab/public/data
+      - name: Build
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          du -sh dist dist/data
+      - name: Deploy to Cloudflare
+        working-directory: lab
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+          grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
