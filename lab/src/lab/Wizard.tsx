@@ -3,7 +3,7 @@
 // 대회 길이·시험 기간·비용은 건드리지 않아요. 세부 숫자는 블록 화면에서 고쳐요.
 import { useState } from 'react';
 import { ALL10, CURRENT_RANGE, CURRENT_RULE, R300, sig, type Cond, type Config, type RankItem, type Sig } from '../engine/engine';
-import { readSaved, writeSaved } from './Builder';
+import { readSaved, same, writeSaved } from './Builder';
 import { summary } from './describe';
 
 interface Ans { where: string; first: string; must: string[]; buy: string[]; market: string; stop: number; tp: number; hold: number; slots: number; risk: number; brakes: boolean }
@@ -132,6 +132,9 @@ export function Wizard({ c, onChange, onBlocks }: { c: Config; onChange: (c: Con
         <span className="wz-count">{i < STEPS.length - 1 ? `질문 ${i + 1} / ${STEPS.length - 1}` : '끝'}</span>
         <div className="wz-bar" aria-hidden><span style={{ width: `${(i / (STEPS.length - 1)) * 100}%` }} /></div>
       </div>
+      {!same(build(a, c), c) && (
+        <p className="wz-diff">지금 화면 전략은 블록이나 프리셋에서 고친 거라 아래 답과 달라요. 답을 하나 누르거나 <button type="button" className="link" onClick={() => onChange(build(a, c))}>답대로 맞추기</button>를 누르면 답대로 바뀌어요.</p>
+      )}
       <h3 className="wz-q">{Q[step]}</h3>
       {NOTE[step] && <p className="hint">{NOTE[step]}</p>}
 
