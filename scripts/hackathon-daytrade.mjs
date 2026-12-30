@@ -47,11 +47,11 @@ const A = {
   vol_surge: '첫 30분 거래량 평소 3배 + 30분 +1% 이상 → 9:30 매수, 손절 -3%',
   late_mom: '9:30까지 전일 대비 +1% 이상이면 14:50에 사서 종가에 팔기',
   ovn_all: '(종가 베팅 기준) 아무 종목이나 종가에 사서 다음 날 시가에 팔기',
-  cb1515: '종가 베팅을 15:15에 판단(+5~29%, 고가 근처, 그 시각까지 거래량 2배) → 종가 매수, 다음 날 시가 매도',
-  cb1515_at1515: '같은 신호, 15:15 가격에 바로 매수(동시호가 못 탈 때)',
+  cb1515: '종가 베팅을 15:00에 판단(+5~29%, 고가 근처, 그 시각까지 거래량 2배) → 종가 매수, 다음 날 시가 매도',
+  cb1515_at1515: '같은 신호, 15:00 가격에 바로 매수(동시호가 못 탈 때)',
 };
 const clean5 = (rows) => rows.filter((r) => { const h = Math.floor(r[0] / 100) % 100; return h >= 9 && h <= 15 && r[1] > 0 && r[4] > 0; }).sort((a, b) => a[0] - b[0]);
-let partA = { stocks: 0, days: 0, from: null, to: null };
+let partA = { stocks: 0, days: 0, from: null, to: null }; const lastHHMM = {};
 if (IN5) {
   try {
     const kRows = clean5(JSON.parse(await readFile(join(IN5, 'KOSPI.json'), 'utf8')));
@@ -95,10 +95,10 @@ if (IN5) {
         for (let i = 1; i < last - 1; i++) if (C[i] > pHigh) { take('pdh_break', i + 1, O[i + 1] * 0.98); break; }
         if (hist.length >= 10 && v30 >= 3 * mean(hist) && C[5] / O[0] - 1 >= 0.01) take('vol_surge', 6, O[6] * 0.97);
         if (C[5] / pClose - 1 >= 0.01) { const e = K.findIndex((k) => k % 10000 >= 1450); if (e > 0) take('late_mom', e, 0); }
-        // closing bet decided at 15:15 with what is known then, bought at the day's close, sold at the next day's first bar open
+        // closing bet decided at 15:00 with what is known then, bought at the day's close, sold at the next day's first bar open
         const nxt = byDay[di + 1];
         if (nxt && nxt.b.length >= 60) {
-          const e = K.findIndex((k) => k % 10000 >= 1515);
+          const e = K.findIndex((k) => k % 10000 >= 1500); lastHHMM[K[last] % 10000] = (lastHHMM[K[last] % 10000] ?? 0) + 1;
           const nO = nxt.b[0][1], kNext = kRows[KI.get(nxt.b[0][0])]?.[1];
           if (e > 0 && nO > 0) {
             const r = net(C[last], nO), kx = Number.isFinite(kNext) ? r - (kNext / kAt(K[last], 4) - 1) : NaN;
@@ -116,7 +116,7 @@ if (IN5) {
       }
     }
     const ds = [...allDays].sort(); partA = { ...partA, days: ds.length, from: ds[0], to: ds[ds.length - 1] };
-    log('part A', partA);
+    log('part A', partA, 'last bar times', JSON.stringify(lastHHMM));
   } catch (e) { log('no 5m', String(e).slice(0, 120)); }
 }
 
@@ -263,7 +263,7 @@ const md = [`# 단타·스윙 차트 기법 검사 (${new Date().toISOString().s
   `종가 베팅 종목이 하나라도 있는 날은 전체의 ${pc(cbContest.active)}예요.`, ''];
 md.push(...mdB);
 md.splice(md.indexOf(`## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, 그날 거래대금 상위 300종목)`), 0,
-  '### 5분봉으로 15:15에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', '',
+  '### 5분봉으로 15:00에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', `그날 마지막 5분봉 시각 분포: ${Object.entries(lastHHMM).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} ${v}번`).join(', ')}`, '',
   '| 방식 | 건수 | 거래일 | 거래당 평균 | 이긴 비율 | 코스피 대비 | t(수익) |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...['ovn_all', 'cb1515', 'cb1515_at1515'].map((k) => { const s = stat(`A|${k}`); return s ? `| ${A[k]} | ${s.n} | ${s.days} | ${pc(s.mean)} | ${pc(s.hit)} | ${pc(s.ex)} | ${f1(s.tRet)} |` : `| ${A[k]} | 0 | | | | | |`; }), '');
 await mkdir(OUT, { recursive: true });
