@@ -68,7 +68,7 @@ await pool(pick, 8, async (sym) => {
   // 캐시의 마지막 날은 장 중에 받은 값일 수 있어서 비교에서 빼요
   const byDay = new Map(old.slice(0, -1).map((b) => [b[0], b[4]]));
   const off = add.some((b) => byDay.has(b[0]) && Math.abs(b[4] / byDay.get(b[0]) - 1) > 0.01);
-  if (off) { add = await chart(sym, 2700); refetched++; await writeFile(p, JSON.stringify(add)); } else { await writeFile(p, JSON.stringify(merge(old, add))); }
+  if (gap) { refetched++; await writeFile(p, JSON.stringify(add)); } else if (off) { add = await chart(sym, 2700); refetched++; await writeFile(p, JSON.stringify(add)); } else { await writeFile(p, JSON.stringify(merge(old, add))); }
   updated++;
   const fp = join(DIR, 'flows', `${sym}.json`);
   let fl = null;
