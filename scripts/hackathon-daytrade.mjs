@@ -41,17 +41,18 @@ const A = {
   orb30: '시가 범위 돌파(첫 30분 고가), 손절 첫 30분 저가',
   gap_go: '갭 상승 2% 이상 + 첫 5분 양봉 → 다음 봉 매수, 손절 첫 봉 저가',
   gap_dn_rev: '갭 하락 2% 이상 + 첫 5분 양봉 → 반등 매수, 손절 첫 봉 저가',
-  vwap_reclaim: 'VWAP 아래 30분 넘게 있다가 위로 회복(10시 이후), 손절 -2%',
+  vwap_reclaim: 'VWAP 아래 30분 넘게 있다가 위로 회복(장 시작 1시간 뒤부터), 손절 -2%',
   vwap_pull: '장 초반 30분 VWAP 위 → VWAP까지 눌렸다 위에서 마감한 봉, 손절 -2%',
   pdh_break: '전일 고가를 종가로 돌파(9:05 이후 첫 번째), 손절 -2%',
   vol_surge: '첫 30분 거래량 평소 3배 + 30분 +1% 이상 → 9:30 매수, 손절 -3%',
-  late_mom: '9:30까지 전일 대비 +1% 이상이면 14:50에 사서 종가에 팔기',
+  late_mom: '첫 30분까지 전일 대비 +1% 이상이면 마감 30분 전에 사서 종가에 팔기',
   ovn_all: '(종가 베팅 기준) 아무 종목이나 종가에 사서 다음 날 시가에 팔기',
-  cb1515: '종가 베팅을 15:00에 판단(+5~29%, 고가 근처, 그 시각까지 거래량 2배) → 종가 매수, 다음 날 시가 매도',
-  cb1515_at1515: '같은 신호, 15:00 가격에 바로 매수(동시호가 못 탈 때)',
+  cb1515: '종가 베팅을 마감 25분 전에 판단(+5~29%, 고가 근처, 그 시각까지 거래량 2배) → 종가 매수, 다음 날 시가 매도',
+  cb1515_at1515: '같은 신호, 그 시각 가격에 바로 매수(동시호가 못 탈 때)',
 };
-const clean5 = (rows) => rows.filter((r) => { const h = Math.floor(r[0] / 100) % 100; return h >= 9 && h <= 15 && r[1] > 0 && r[4] > 0; }).sort((a, b) => a[0] - b[0]);
-let partA = { stocks: 0, days: 0, from: null, to: null }; const lastHHMM = {};
+// keep every bar of the day: Yahoo's Korean 5-minute stamps can be shifted, so setups below count bars from the open, not clock times
+const clean5 = (rows) => rows.filter((r) => { const h = Math.floor(r[0] / 100) % 100; return h >= 6 && h <= 17 && r[1] > 0 && r[4] > 0; }).sort((a, b) => a[0] - b[0]);
+let partA = { stocks: 0, days: 0, from: null, to: null }; const lastHHMM = {}, firstHHMM = {}, barsPerDay = {};
 if (IN5) {
   try {
     const kRows = clean5(JSON.parse(await readFile(join(IN5, 'KOSPI.json'), 'utf8')));
@@ -89,16 +90,16 @@ if (IN5) {
         const gap = O[0] / pClose - 1;
         if (gap >= 0.02 && C[0] > O[0]) take('gap_go', 1, L[0]);
         if (gap <= -0.02 && C[0] > O[0]) take('gap_dn_rev', 1, L[0]);
-        let below = 0; for (let i = 0; i < last - 1; i++) { if (C[i] < vwap[i]) below++; else { if (below >= 6 && Math.floor(K[i] / 100) % 100 >= 10) { take('vwap_reclaim', i + 1, O[i + 1] * 0.98); break; } below = 0; } }
+        let below = 0; for (let i = 0; i < last - 1; i++) { if (C[i] < vwap[i]) below++; else { if (below >= 6 && i >= 12) { take('vwap_reclaim', i + 1, O[i + 1] * 0.98); break; } below = 0; } }
         let above30 = true; for (let i = 0; i < 6; i++) if (C[i] < vwap[i]) above30 = false;
         if (above30) for (let i = 6; i < last - 1; i++) if (L[i] <= vwap[i] && C[i] > vwap[i]) { take('vwap_pull', i + 1, O[i + 1] * 0.98); break; }
         for (let i = 1; i < last - 1; i++) if (C[i] > pHigh) { take('pdh_break', i + 1, O[i + 1] * 0.98); break; }
         if (hist.length >= 10 && v30 >= 3 * mean(hist) && C[5] / O[0] - 1 >= 0.01) take('vol_surge', 6, O[6] * 0.97);
-        if (C[5] / pClose - 1 >= 0.01) { const e = K.findIndex((k) => k % 10000 >= 1450); if (e > 0) take('late_mom', e, 0); }
-        // closing bet decided at 15:00 with what is known then, bought at the day's close, sold at the next day's first bar open
+        if (C[5] / pClose - 1 >= 0.01) { const e = last - 6; if (e > 6) take('late_mom', e, 0); }
+        // closing bet decided five bars before the last with what is known then, bought at the day's close, sold at the next day's first bar open
         const nxt = byDay[di + 1];
         if (nxt && nxt.b.length >= 60) {
-          const e = K.findIndex((k) => k % 10000 >= 1500); lastHHMM[K[last] % 10000] = (lastHHMM[K[last] % 10000] ?? 0) + 1;
+          const e = last - 5; lastHHMM[K[last] % 10000] = (lastHHMM[K[last] % 10000] ?? 0) + 1; firstHHMM[K[0] % 10000] = (firstHHMM[K[0] % 10000] ?? 0) + 1; barsPerDay[n] = (barsPerDay[n] ?? 0) + 1;
           const nO = nxt.b[0][1], kNext = kRows[KI.get(nxt.b[0][0])]?.[1];
           if (e > 0 && nO > 0) {
             const r = net(C[last], nO), kx = Number.isFinite(kNext) ? r - (kNext / kAt(K[last], 4) - 1) : NaN;
@@ -116,7 +117,7 @@ if (IN5) {
       }
     }
     const ds = [...allDays].sort(); partA = { ...partA, days: ds.length, from: ds[0], to: ds[ds.length - 1] };
-    log('part A', partA, 'last bar times', JSON.stringify(lastHHMM));
+    log('part A', partA, 'first', JSON.stringify(firstHHMM), 'last', JSON.stringify(lastHHMM), 'bars', JSON.stringify(barsPerDay));
   } catch (e) { log('no 5m', String(e).slice(0, 120)); }
 }
 
@@ -263,7 +264,7 @@ const md = [`# 단타·스윙 차트 기법 검사 (${new Date().toISOString().s
   `종가 베팅 종목이 하나라도 있는 날은 전체의 ${pc(cbContest.active)}예요.`, ''];
 md.push(...mdB);
 md.splice(md.indexOf(`## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, 그날 거래대금 상위 300종목)`), 0,
-  '### 5분봉으로 15:00에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', `그날 마지막 5분봉 시각 분포: ${Object.entries(lastHHMM).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} ${v}번`).join(', ')}`, '',
+  '### 5분봉으로 마감 25분 전에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', `야후 5분봉 시각(가장 흔한 것): 첫 봉 ${Object.entries(firstHHMM).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}(${v})`).join(', ')}, 마지막 봉 ${Object.entries(lastHHMM).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}(${v})`).join(', ')}, 하루 봉 수 ${Object.entries(barsPerDay).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k}개(${v})`).join(', ')}. 시각이 밀려 있어도 신호는 첫 봉부터 센 순서로 판단해요.`, '', '',
   '| 방식 | 건수 | 거래일 | 거래당 평균 | 이긴 비율 | 코스피 대비 | t(수익) |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...['ovn_all', 'cb1515', 'cb1515_at1515'].map((k) => { const s = stat(`A|${k}`); return s ? `| ${A[k]} | ${s.n} | ${s.days} | ${pc(s.mean)} | ${pc(s.hit)} | ${pc(s.ex)} | ${f1(s.tRet)} |` : `| ${A[k]} | 0 | | | | | |`; }), '');
 await mkdir(OUT, { recursive: true });
