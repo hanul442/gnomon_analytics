@@ -3,6 +3,9 @@ name: Strategy lab night search
 # 결과 data/lab/search/latest.json 을 이 브랜치에 커밋하고, 배포를 다시 돌려 화면과 거래실에 반영해요.
 # 규칙만, AI·API 비용 없음. 공개 저장소라 Actions 실행 시간은 무료예요.
 on:
+  push:
+    branches: [strategy-lab]
+    paths: ['lab/src/engine/search.ts', 'lab/scripts/search.ts', '.github/workflows/lab-search.yml']
   workflow_dispatch:
     inputs:
       n:
@@ -16,7 +19,7 @@ permissions:
   actions: write
 concurrency:
   group: lab-search
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   search:
     runs-on: ubuntu-latest
@@ -41,8 +44,8 @@ jobs:
       - name: Search
         working-directory: lab
         env:
-          SEARCH_N: ${{ inputs.n || '20000' }}
-          SEARCH_MINUTES: ${{ inputs.minutes || '200' }}
+          SEARCH_N: ${{ inputs.n || (github.event_name == 'push' && '3000') || '20000' }}
+          SEARCH_MINUTES: ${{ inputs.minutes || (github.event_name == 'push' && '40') || '200' }}
         run: |
           npm ci --no-audit --no-fund
           node --max-old-space-size=7000 --experimental-strip-types scripts/search.ts /tmp/labdata ../data/lab/search/latest.json
