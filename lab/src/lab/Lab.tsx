@@ -24,7 +24,7 @@ export function summary(c: Config) {
   if (c.signals.length) bits.push(c.signals.map((s) => SIGNALS.find((x) => x.id === s)!.label).join('·') + (c.signalDays > 1 ? ' 3일 안' : ''));
   if (c.regime) bits.push('60일선');
   bits.push(`${c.hold}일 보유`, `손절 ${Math.round(c.stop * 100)}%`, `위험 ${c.risk * 100}%`);
-  if (!c.brakes) bits.push('브레이크 끔');
+  if (!c.brakes) bits.push('브레이크 끔'); else if ((c.halt ?? 0.05) !== 0.05) bits.push(`누적 -${Math.round((c.halt ?? 0.05) * 100)}%에서 멈춤`);
   return bits.join(' · ');
 }
 

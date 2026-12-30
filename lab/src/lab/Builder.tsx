@@ -124,7 +124,13 @@ export function Builder({ c, onChange, capital, onCapital }: { c: Config; onChan
               <Sel label="시작 금액" value={capital} options={[10_000_000, 50_000_000, 100_000_000]} onChange={onCapital} fmt={(v) => (v >= 1e8 ? '1억' : `${v / 1e7}천만`)} />
             </div>
             <p className="hint">한 종목에 {Math.round(Math.min(c.cap, c.risk / c.stop) * 100)}%씩 사요(거래당 위험 ÷ 손절 폭).</p>
-            <label className={`switch${c.brakes ? ' on' : ''}`}><input type="checkbox" checked={c.brakes} onChange={() => set('brakes', !c.brakes)} />브레이크 4단계</label>
+            <label className={`switch${c.brakes ? ' on' : ''}`}><input type="checkbox" checked={c.brakes} onChange={() => set('brakes', !c.brakes)} />브레이크 켜기</label>
+            {c.brakes && (
+              <div className="brake">
+                <p className="hint">하루 -2%면 다음 날 쉬고, 누적 -3%면 비중을 절반으로 줄여요. 마지막 단계에서 새 매수를 멈추는 기준:</p>
+                <div className="seg small">{[0.05, 0.07, 0.1].map((v) => <button key={v} className={(c.halt ?? 0.05) === v ? 'on' : ''} onClick={() => set('halt', v)}>누적 -{Math.round(v * 100)}%</button>)}</div>
+              </div>
+            )}
             <label className={`switch${c.fill ? ' on' : ''}`}><input type="checkbox" checked={c.fill} onChange={() => set('fill', !c.fill)} />남는 현금은 코스피에</label>
           </div>
         </li>

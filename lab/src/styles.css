@@ -200,3 +200,8 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 }
 .hist .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; margin-right: 8px; }
 .sw.ref { margin-left: 0; width: 14px; }
+.brake { display: grid; gap: 6px; }
+.brakes-t { margin: 10px 0 4px; }
+.brakes-t thead th.cur { color: var(--accent); }
+.brakes-t td { font-weight: 500 !important; color: var(--muted) !important; }
+.brakes-t td.win { color: var(--text) !important; font-weight: 700 !important; }

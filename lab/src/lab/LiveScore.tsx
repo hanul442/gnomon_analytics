@@ -12,6 +12,7 @@ const pp = (x: number) => `${x > 0 ? '+' : ''}${(x * 100).toFixed(2)}%p`;
 export function LiveScore({ m, c, onLoadAll, canLoadAll }: { m: Market; c: Config; onLoadAll: () => void; canLoadAll: boolean }) {
   const ref = useMemo(() => batch(m, CURRENT_RULE, 0, 99999999), [m]);
   const [b, setB] = useState<Batch | null>(null);
+  const [alt, setAlt] = useState<Batch | null>(null); // 브레이크를 반대로 했을 때
   const [prev, setPrev] = useState<Batch | null>(null);
   const [busy, setBusy] = useState(true);
   const [more, setMore] = useState(false);
@@ -22,6 +23,8 @@ export function LiveScore({ m, c, onLoadAll, canLoadAll }: { m: Market; c: Confi
     const id = window.setTimeout(() => {
       const r = key === JSON.stringify(CURRENT_RULE) ? ref : batch(m, c, 0, 99999999);
       setPrev(last.current); last.current = r; setB(r); setBusy(false);
+      // 브레이크를 반대로 한 성적은 한 박자 늦게 계산해서 화면이 먼저 바뀌게
+      window.setTimeout(() => setAlt(batch(m, { ...c, brakes: !c.brakes }, 0, 99999999)), 30);
     }, 350);
     return () => window.clearTimeout(id);
   }, [key, m, ref]);
@@ -55,6 +58,7 @@ export function LiveScore({ m, c, onLoadAll, canLoadAll }: { m: Market; c: Confi
             <div><dt>2023년 전 평균</dt><dd className={tone(b.mine.pre.meanRet)}>{b.mine.pre.n ? pct(b.mine.pre.meanRet) : '-'}</dd></div>
             <div><dt>2023년부터 평균</dt><dd className={tone(b.mine.post.meanRet)}>{pct(b.mine.post.meanRet)}</dd></div>
           </dl>
+          {alt && alt.mine.all.n > 0 && <Brakes on={c.brakes ? b : alt} off={c.brakes ? alt : b} halt={c.halt ?? 0.05} using={c.brakes} />}
           <Hist mine={b.rows.map((r) => r.ret)} other={ref.rows.map((r) => r.ret)} />
           <button className="link" onClick={() => setMore(!more)}>{more ? '접기' : '자세히 보기'}</button>
           {more && <Table b={b} ref_={ref} />}
@@ -63,6 +67,22 @@ export function LiveScore({ m, c, onLoadAll, canLoadAll }: { m: Market; c: Confi
       )}
       {canLoadAll && <p className="hint">지금은 {years[0]}년부터 불러왔어요. <button className="link" onClick={onLoadAll}>10년 다 불러오기</button></p>}
     </section>
+  );
+}
+
+/** 브레이크 켰을 때와 껐을 때(같은 조건) 나란히. */
+function Brakes({ on, off, halt, using }: { on: Batch; off: Batch; halt: number; using: boolean }) {
+  const rows: [string, (x: Batch) => string, (x: Batch) => number][] = [
+    ['9일 평균', (x) => pct(x.mine.all.meanRet), (x) => x.mine.all.meanRet],
+    ['1등 확률', (x) => plainPct(x.mine.all.first), (x) => x.mine.all.first],
+    ['-5% 넘게 잃은 대회', (x) => plainPct(x.mine.all.lossOver5), (x) => -x.mine.all.lossOver5],
+    ['대회 중 가장 크게 빠진 폭', (x) => pct(x.mine.all.meanMaxDD), (x) => x.mine.all.meanMaxDD],
+  ];
+  return (
+    <table className="bt brakes-t">
+      <thead><tr><th>브레이크</th><th className={using ? 'cur' : ''}>켬 (누적 -{Math.round(halt * 100)}%){using ? ' · 지금' : ''}</th><th className={using ? '' : 'cur'}>끔{using ? '' : ' · 지금'}</th></tr></thead>
+      <tbody>{rows.map(([k, f, v]) => <tr key={k}><th>{k}</th><td className={v(on) > v(off) ? 'win' : ''}>{f(on)}</td><td className={v(off) > v(on) ? 'win' : ''}>{f(off)}</td></tr>)}</tbody>
+    </table>
   );
 }
 

@@ -22,6 +22,7 @@ export interface Config {
   cap: number; // 한 종목 최대 비중
   slots: number; // 동시에 들고 있을 종목 수
   brakes: boolean;
+  halt?: number; // 브레이크 마지막 단계: 누적 손실이 이만큼이면 새 매수 멈춤(기본 0.05)
   fill: boolean; // 남는 현금은 코스피(ETF)에
 }
 
@@ -65,7 +66,7 @@ const LABEL: Record<string, string> = Object.fromEntries([...FILTERS, ...SIGNALS
 /** 지금 규칙: 추세 + 외국인 20일 순매수, 그날 상위 100종목, 9일 보유, 손절 7%, 60일선, 거래당 위험 2% (전략 조사 v5). */
 export const CURRENT_RULE: Config = {
   rank: 'trend', universe: 100, filters: ['foreign20'], signals: [], signalDays: 1, regime: true,
-  hold: 9, stop: 0.07, risk: 0.02, cap: 0.2, slots: 5, brakes: true, fill: false,
+  hold: 9, stop: 0.07, risk: 0.02, cap: 0.2, slots: 5, brakes: true, halt: 0.05, fill: false,
 };
 export const PRESETS: { id: string; label: string; config: Config }[] = [
   { id: 'current', label: '지금 규칙(추세+외국인)', config: CURRENT_RULE },
@@ -183,7 +184,8 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     const draw = eq / K0 - 1;
     const none = (state: DayState, note: string) => ({ state, picks: [] as number[], note, list: [] as { id: number; w: number; why: string }[] });
     if (!o.allin && c.brakes && t <= pausedUntil) return none('rest-pause', '오늘 계좌가 -2% 넘게 빠져서 내일은 쉬어요');
-    if (!o.allin && c.brakes && draw <= -0.05) return none('rest-halt', '누적 -5%라 새로 사지 않아요');
+    const halt = c.halt ?? 0.05;
+    if (!o.allin && c.brakes && draw <= -halt) return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 새로 사지 않아요`);
     if (c.regime && !(m.KC[t] > m.KMA60[t])) return none('rest-regime', '코스피가 60일선 아래라 쉬어요');
     const held = new Set(pos.map((p) => p.id));
     const room = c.slots - pos.length;
