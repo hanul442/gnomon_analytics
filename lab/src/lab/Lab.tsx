@@ -78,8 +78,10 @@ export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: n
     <main className="lab lab-grid">
       <aside className="side">
         <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} />
-        <LiveScore m={m} c={c} onLoadAll={onLoadAll} canLoadAll={m.years.size < allYears.length} />
       </aside>
+      <div className="live-area">
+        <LiveScore m={m} c={c} onLoadAll={onLoadAll} canLoadAll={m.years.size < allYears.length} />
+      </div>
       <div className="stage">
       <section className="hero card">
         <div className="hero-orb">

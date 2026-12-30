@@ -81,7 +81,7 @@ function Hist({ mine, other }: { mine: number[]; other: number[] }) {
         <polyline points={o.map((v, i) => `${i * bw + bw / 2},${H - (v / top) * H}`).join(' ')} className="ref" fill="none" />
         {labels.map((l, i) => l ? <text key={i} x={i * bw + bw / 2} y={H + 13} textAnchor="middle">{l}</text> : null)}
       </svg>
-      <figcaption><span className="sw mine" />내 전략 <span className="sw ref" />지금 규칙 · 대회마다 9일 수익이 어디쯤 떨어졌는지</figcaption>
+      <figcaption><span className="lg"><span className="sw mine" />내 전략</span><span className="lg"><span className="sw ref" />지금 규칙</span><span>대회마다 9일 수익이 어디쯤 떨어졌는지</span></figcaption>
     </figure>
   );
 }

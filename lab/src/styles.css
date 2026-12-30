@@ -191,3 +191,12 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .hist figcaption { color: var(--faint); font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
 .sw.mine { background: linear-gradient(90deg, var(--down), var(--up)); } .sw.ref { border-top: 2px dashed var(--text); height: 0; margin-left: 8px; }
+.lab-grid { grid-template-areas: "side" "live" "stage"; }
+.side { grid-area: side; } .live-area { grid-area: live; } .stage { grid-area: stage; min-width: 0; }
+@media (min-width: 1000px) {
+  .lab-grid { grid-template-areas: "side live" "side stage"; grid-template-rows: auto 1fr; }
+  .stage .big { font-size: clamp(38px, 4.4vw, 56px); }
+  .stage .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hist .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; margin-right: 8px; }
+.sw.ref { margin-left: 0; width: 14px; }
