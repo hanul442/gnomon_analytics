@@ -1,0 +1,14 @@
+name: lab probe
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['.github/workflows/lab-probe.yml']
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in 'https://m.stock.naver.com/api/stock/005930/integration' 'https://m.stock.naver.com/api/stock/005930/basic' 'https://m.stock.naver.com/api/stock/247540/integration'; do echo "== $u"; curl -s -m 20 -A 'Mozilla/5.0' "$u" | head -c 4000; echo; done
+          echo "== industry"; curl -s -m 20 -A 'Mozilla/5.0' 'https://m.stock.naver.com/api/stocks/industry/261?page=1&pageSize=3' | head -c 1500; echo
+          echo "== kind"; curl -s -m 30 -A 'Mozilla/5.0' 'https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13' | iconv -f euc-kr -t utf-8 | head -c 1500
