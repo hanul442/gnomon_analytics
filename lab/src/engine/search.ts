@@ -35,6 +35,20 @@ const FILTERS: ((r: () => number) => Cond)[] = [
 const SIG_KEYS = SIGS.map((s) => s.k);
 
 /** 무작위 전략 하나. 대회 길이·비용·브레이크·기간은 기준 전략 것을 그대로 써요. */
+/** 시간봉·분봉용으로 고치기: 외국인·기관 자료가 없어 빼고, 시장 이평선·보유 기간을 봉 수로 바꿔요. */
+export function forBars(c: Config, mul: number): Config {
+  if (mul <= 1) return c;
+  const per = mul === 100 ? 7 : 72;
+  const flow = (k: string) => k === 'frn' || k === 'inst';
+  return {
+    ...c,
+    rank: c.rank.filter((x) => !flow(x.k)), filters: c.filters.filter((f) => !flow(f.k)),
+    regime: per === 7 ? { ...c.regime, idx: 1, n: Math.min(c.regime.n, 120) * 7 } : { ...c.regime, on: false }, // 봉 자료엔 코스닥 지수가 없어 코스피로
+    hold: c.hold > 0 ? Math.min(c.hold * (per === 7 ? 7 : 8), per === 7 ? 63 : 72) : 0,
+    window: per === 7 ? 63 : 72,
+    range: { ...c.range, minAge: 0, tvDays: Math.min(c.range.tvDays, 20) },
+  };
+}
 export function sample(r: () => number, base: Config = CURRENT_RULE): Config {
   const [, range] = pick(r, RANGES);
   const nRank = r() < 0.15 ? 0 : r() < 0.6 ? 1 : 2;

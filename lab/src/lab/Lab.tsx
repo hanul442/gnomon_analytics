@@ -1,4 +1,5 @@
 // 랩실: 조건을 고르고, 과거 장을 하루씩 재생하며 계좌가 움직이는 모습을 봐요. 전체 시험은 모든 시작일로 9일 대회를 돌려요.
+import { forBars } from '../engine/search';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Market } from '../engine/data';
 import { CURRENT_RULE, run, upgrade, type Config, type DayState } from '../engine/engine';
@@ -27,13 +28,11 @@ const SPEEDS = [1, 2, 4, 8];
 const ORB: Record<DayState, OrbState> = { 'rest-regime': 'breathing', 'rest-pause': 'breathing', 'rest-halt': 'breathing', scan: 'searching', none: 'listening', full: 'working', end: 'composing' };
 
 /** 시간봉·분봉은 따로 저장하고, 처음엔 9일 대회 = 63봉(1시간봉) / 하루 = 72봉(5분봉)으로 맞춰요. */
-const keyOf = (tf: string) => (tf === 'd' ? KEY : `${KEY}:${tf}`);
+const keyOf = (tf: string) => (tf === 'd' ? KEY : `${KEY}:${tf}:v2`);
 const loadFor = (tf: string): Config => {
   try { const s = localStorage.getItem(keyOf(tf)); if (s) return upgrade(JSON.parse(s)); } catch { /* none */ }
   const c = tf === 'd' ? loadConfig() : CURRENT_RULE;
-  if (tf === '1h') return { ...c, window: 63, hold: c.hold > 0 ? c.hold * 7 : 0, regime: { ...c.regime, n: 60 * 7 }, range: { ...c.range, minAge: 0 } };
-  if (tf === '5m') return { ...c, window: 72, hold: 0, regime: { ...c.regime, on: false }, range: { ...c.range, minAge: 0, tvDays: 72 } };
-  return c;
+  return tf === 'd' ? c : forBars(c, tf === '1h' ? 100 : 10000);
 };
 
 export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?: 'd' | '1h' | '5m'; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {

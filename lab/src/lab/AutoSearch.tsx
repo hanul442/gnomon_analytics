@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Market } from '../engine/data';
 import type { Config } from '../engine/engine';
-import { judge, luckLine, nullSample, rng, sample, splitOf, type Found } from '../engine/search';
+import { judge, luckLine, nullSample, rng, sample, splitOf, type Found, forBars } from '../engine/search';
 import { batch } from '../engine/stats';
 import { DotOrb } from '../ui/DotOrb';
 import { pct } from '../ui/format';
@@ -37,8 +37,8 @@ export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse:
     const step = () => {
       const tEnd = performance.now() + 120;
       while (performance.now() < tEnd && i < count + NULLS && !stop.current) {
-        if (i < NULLS) { nulls.push(judge(m, nullSample(r, base)).score); i++; continue; }
-        const c = sample(r, base), key = JSON.stringify(c);
+        if (i < NULLS) { nulls.push(judge(m, forBars(nullSample(r, base), m.mul)).score); i++; continue; }
+        const c = forBars(sample(r, base), m.mul), key = JSON.stringify(c);
         if (!seen.has(key)) { seen.add(key); const f = judge(m, c); if (f.score > -1) { top.push(f); top.sort((a, b) => b.score - a.score); if (top.length > 30) top.length = 30; } }
         i++;
       }

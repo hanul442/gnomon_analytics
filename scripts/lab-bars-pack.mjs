@@ -20,7 +20,7 @@ await mkdir(join(tmp, 'prices'), { recursive: true });
 const ks = (per.get('^KS11') ?? []).sort((a, b) => a[0] - b[0]);
 await writeFile(join(tmp, 'KOSPI.json'), JSON.stringify(ks));
 for (const [s, rows] of per) if (s !== '^KS11') await writeFile(join(tmp, 'prices', `${s}.json`), JSON.stringify(rows.sort((a, b) => a[0] - b[0])));
-try { await writeFile(join(tmp, 'names.json'), await readFile(join(daily, 'names.json'))); } catch { /* none */ }
+for (const f of ['names.json', 'meta-extra.json']) { try { await writeFile(join(tmp, f), await readFile(join(daily, f))); } catch { /* none */ } }
 await rm(out, { recursive: true, force: true });
 execFileSync('node', ['scripts/lab-pack.mjs', tmp, out], { stdio: 'inherit' });
 await rm(tmp, { recursive: true, force: true });

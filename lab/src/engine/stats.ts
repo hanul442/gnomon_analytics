@@ -12,7 +12,7 @@ export interface Summary {
   first: number; top3: number; tradesPer: number;
 }
 export interface Batch {
-  from: number; to: number; starts: number[]; window: number;
+  from: number; to: number; starts: number[]; window: number; bars?: boolean;
   mine: { all: Summary; pre: Summary; post: Summary };
   rows: { s: number; ret: number; kospi: number; idx: number; rank: number }[];
   index: { all: Summary; pre: Summary; post: Summary };
@@ -60,7 +60,9 @@ export function batch(m: Market, c: Config, opts: { rivals?: boolean } = {}): Ba
   const [a, b, note] = testSpan(m, c);
   const w = Math.max(1, Math.round(c.window));
   const starts: number[] = [];
-  for (let s = a; s + w - 1 <= b; s++) starts.push(s);
+  // 시간봉·분봉은 날마다 장 시작 봉에서만 대회를 시작해요(봉마다 하면 너무 느리고 겹쳐요)
+  const mul = m.mul, day = (t: number) => Math.floor(m.cal[t] / mul);
+  for (let s = a; s + w - 1 <= b; s++) if (mul === 1 || day(s) !== day(s - 1)) starts.push(s);
   // 후보는 날짜·조건에만 달려 있어서 한 번만 계산해요(무작위 순위는 매번 새로)
   const cache = new Map<number, number[]>();
   const candidatesOf = c.random ? undefined : (t: number) => { let l = cache.get(t); if (!l) { l = candidates(m, t, c); cache.set(t, l); } return l; };
@@ -76,6 +78,7 @@ export function batch(m: Market, c: Config, opts: { rivals?: boolean } = {}): Ba
   const pre = rows.filter((x) => m.cal[x.s] < SPLIT), post = rows.filter((x) => m.cal[x.s] >= SPLIT);
   const idxRows = (l: typeof rows) => l.map((x) => ({ ret: x.idx, kospi: x.kospi }));
   return {
+    bars: m.mul > 1,
     from: starts.length ? m.cal[starts[0]] : 0, to: starts.length ? m.cal[starts[starts.length - 1] + w - 1] : 0, starts, window: w,
     mine: { all: summarize(rows), pre: summarize(pre), post: summarize(post) },
     index: { all: summarize(idxRows(rows)), pre: summarize(idxRows(pre)), post: summarize(idxRows(post)) },
@@ -112,7 +115,8 @@ export function warnings(b: Batch | null, cont?: Continuous | null): { level: 'w
   const buys = a.tradesPer * a.n;
   if (a.tradesPer < 0.5) out.push({ level: 'warn', text: `대회당 매수가 ${a.tradesPer.toFixed(1)}번이에요. 거의 쉬는 전략이라 평균이 몇 번의 거래로 정해져요` });
   else if (buys < 150) out.push({ level: 'warn', text: `시험 기간 매수가 모두 ${Math.round(buys)}번 정도라 숫자를 믿기 어려워요` });
-  if (!pre.n) out.push({ level: 'info', text: '2023년 전 자료를 안 불러와서 2023년 전후를 못 견줘요. 아래에서 더 오래된 해를 불러오면 같이 보여요' });
+  if (!pre.n && b.mine.all.n && b.bars) out.push({ level: 'info', text: '시간봉·분봉은 2023년 전 자료가 없어요. 위 자동 찾기는 앞 절반·뒤 절반으로 나눠 견줘요' });
+  else if (!pre.n) out.push({ level: 'info', text: '2023년 전 자료를 안 불러와서 2023년 전후를 못 견줘요. 아래에서 더 오래된 해를 불러오면 같이 보여요' });
   else if (post.n) {
     const x = pre.meanRet, y = post.meanRet;
     if (Math.sign(x) !== Math.sign(y) && Math.abs(x - y) > 0.002) out.push({ level: 'warn', text: `2023년 전(${(x * 100).toFixed(2)}%)과 후(${(y * 100).toFixed(2)}%) 성적이 반대예요. 한 시기에만 맞춘 조건일 수 있어요` });
