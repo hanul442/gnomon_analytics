@@ -28,6 +28,26 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.getByRole('button', { name: '끝까지' }).click();
   await page.waitForTimeout(600);
   await page.screenshot({ path: join(out, `${tag}-3-end.png`), fullPage: true });
+  // 거래 하나 눌러 차트로 보기
+  const tr = page.locator('.feed button.tr').first();
+  if (await tr.count()) { await tr.click(); await page.waitForTimeout(300); await page.locator('.tchart').first().screenshot({ path: join(out, `${tag}-3b-trade-chart.png`) }); }
+  // 전략 비교(지금 화면 + 지금 규칙 + 횡보 박스 + 눌림)
+  const cmp = page.locator('section.compare');
+  await cmp.getByRole('button', { name: '횡보 박스(40일 ±5%+60일선 위)' }).click();
+  await cmp.getByRole('button', { name: '눌림(+10% 뒤 -3~8%, 양봉)' }).click();
+  const tc = Date.now();
+  await cmp.getByRole('button', { name: /개 비교하기/ }).click();
+  await cmp.locator('table.cmp').waitFor({ timeout: T });
+  times.push(`${tag}: 전략 4개 비교 ${((Date.now() - tc) / 1000).toFixed(1)}초`);
+  await cmp.screenshot({ path: join(out, `${tag}-3c-compare.png`) });
+  await writeFile(join(out, `${tag}-compare.txt`), await cmp.locator('table.cmp').innerText());
+  // 손절 3~12% 범위로 돌리기
+  const sw = page.locator('section.sweep');
+  const ts = Date.now();
+  await sw.getByRole('button', { name: /칸 돌리기/ }).click();
+  await sw.locator('table.heat').waitFor({ timeout: T });
+  times.push(`${tag}: 손절 10칸 ${((Date.now() - ts) / 1000).toFixed(1)}초`);
+  await sw.screenshot({ path: join(out, `${tag}-3d-sweep.png`) });
   // 블록 다 펼친 모습
   await page.getByRole('button', { name: '다 펼치기' }).click();
   await page.waitForTimeout(300);
@@ -54,7 +74,11 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.waitForTimeout(300);
   await page.screenshot({ path: join(out, `${tag}-7-collapsed.png`), fullPage: true });
   await page.getByRole('tab', { name: '거래실' }).click();
-  await page.getByRole('button', { name: '시작' }).click();
+  await page.getByRole('button', { name: '계좌 만들기' }).click();
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: '+ 계좌 더하기' }).click();
+  await page.locator('.add-acc select').selectOption({ label: '눌림(+10% 뒤 -3~8%, 양봉)' });
+  await page.getByRole('button', { name: '계좌 만들기' }).click();
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(out, `${tag}-8-trade.png`), fullPage: true });
   await page.close();

@@ -6,6 +6,10 @@ import { Chart } from '../ui/Chart';
 import { DotOrb, type OrbState } from '../ui/DotOrb';
 import { dashed, dot, pct, qty, signedWon, toNum, tone, won } from '../ui/format';
 import { Num } from '../ui/Num';
+import { roundTrip, TradeChart } from '../ui/TradeChart';
+import { Compare } from './Compare';
+import { Sweep } from './Sweep';
+import type { Trade } from '../engine/engine';
 import { Builder } from './Builder';
 import { LiveScore } from './LiveScore';
 import { GradeBook } from './GradeBook';
@@ -35,11 +39,12 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(2);
   const [sent, setSent] = useState(false);
+  const [pick, setPick] = useState<Trade | null>(null);
 
   useEffect(() => saveConfig(c), [c]);
   const s = Math.min(Math.max(start, firstStart), lastStart);
   const r = useMemo(() => run(m, c, s, { window: win, capital, whole: true, record: true }), [m, c, s, win, capital]);
-  useEffect(() => { setCursor(0); setPlaying(false); }, [r]);
+  useEffect(() => { setCursor(0); setPlaying(false); setPick(null); }, [r]);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (!playing) return;
@@ -115,6 +120,16 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
         <Chart length={Math.max(2, r.days.length)} upto={cursor} labels={labels} series={[{ label: '코스피', values: kcurve, className: 'kospi' }, { label: '내 계좌', values: curve, className: 'mine' }]} />
       </section>
 
+
+      <section className="card">
+        <h2>거래를 차트로 보기</h2>
+        {(() => {
+          const shown = pick ?? r.trades.find((t) => t.t <= (day?.t ?? -1) && t.side === 'buy') ?? null;
+          const rt = shown ? roundTrip(r.trades, shown) : null;
+          return rt ? <TradeChart m={m} c={c} buy={rt.buy} sells={rt.sells.filter((x) => x.t <= (day?.t ?? r.end))} /> : <p className="empty">재생하다가 거래 내역에서 거래를 누르면 그 종목 차트에 산 자리·판 자리·손절·익절선이 나와요</p>;
+        })()}
+      </section>
+
       <div className="two">
         <section className="card">
           <h2>들고 있는 종목</h2>
@@ -140,13 +155,13 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
                 <li key={d.t}>
                   <p className="d">{dot(m.cal[d.t])}<span className={tone(d.equity / capital - 1)}>{pct(d.equity / capital - 1)}</span></p>
                   {d.trades.map((t, i) => (
-                    <div key={i} className={`tr ${t.side}`}>
+                    <button type="button" key={i} className={`tr ${t.side}${pick === t ? ' sel' : ''}`} onClick={() => setPick(t)} aria-label={`${m.name(t.id)} ${t.side === 'buy' ? '매수' : '매도'} 차트 보기`}>
                       <span className="side">{t.side === 'buy' ? '매수' : '매도'}</span>
                       <span className="nm">{m.name(t.id)}</span>
                       <span className="q">{qty(t.qty)}주 × {won(t.px)}원</span>
                       {t.side === 'sell' && <span className={`pl ${tone(t.pnl ?? 0)}`}>{signedWon(t.pnl ?? 0)}원 ({pct(t.ret ?? 0)})</span>}
                       <span className="why">{t.why}</span>
-                    </div>
+                    </button>
                   ))}
                   <p className="note">{d.next.note}</p>
                 </li>
@@ -156,10 +171,12 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
         </section>
       </div>
 
+      <Compare m={m} current={c} />
+      <Sweep m={m} c={c} onApply={setC} />
       <GradeBook m={m} t={day ? day.t : s - 1} c={c} />
 
       <section className="card send">
-        <p>이 조건을 거래실에서 매일 굴려 볼 수 있어요.</p>
+        <p>이 조건으로 거래실에 종이 계좌를 하나 더 만들어 매일 굴려 볼 수 있어요.</p>
         <button className="ghost" onClick={send}>{sent ? '거래실로 보냈어요' : '거래실로 보내기'}</button>
       </section>
 

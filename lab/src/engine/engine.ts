@@ -41,6 +41,7 @@ export interface RangeCfg {
   capMin: number; capMax: number; // 억(0 = 안 봄)
   sectors: number[]; // 비우면 전부
   noAdmin: boolean; // 관리종목 빼기(지금 목록, 지정일부터)
+  active5?: boolean; // 최근 5거래일 매일 거래된 종목만(거래정지 대신)
 }
 export interface RankItem { k: FeatKey; n: number; desc: boolean; w: number }
 export type CondKey = FeatKey | BoolKey;
@@ -76,16 +77,20 @@ export const CURRENT_RULE: Config = {
   brakes: true, halt: 0.05, fill: false, cost: 0.41,
   window: 9, continuous: false, from: 0, to: 0,
 };
-const sig = (k: SigKey): Sig => ({ k, p: SIG_BY[k].params.map((x) => x.def) });
+const sig = (k: SigKey, p?: number[]): Sig => ({ k, p: p ?? SIG_BY[k].params.map((x) => x.def) });
 const R300 = { ...CURRENT_RANGE, top: 300 };
-export const PRESETS: { id: string; label: string; config: Config }[] = [
-  { id: 'current', label: '지금 규칙(추세+외국인)', config: CURRENT_RULE },
-  { id: 'trend', label: '추세만(300종목)', config: { ...CURRENT_RULE, range: R300, filters: [{ k: 'spike', n: 20, op: 'lt', v: 15 }], stop: 0.1 } },
-  { id: 'harami', label: '양봉 잉태형', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('harami')], regime: { on: false, idx: 1, n: 60 }, hold: 5 } },
-  { id: 'ict', label: 'ICT 오더블록·FVG', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('ob'), sig('fvg')], regime: { on: false, idx: 1, n: 60 }, hold: 5 } },
-  { id: 'trendCandle', label: '추세+외국인+최근 3일 캔들', config: { ...CURRENT_RULE, signals: [sig('harami'), sig('engulf'), sig('hammer'), sig('mstar')], signalDays: 3 } },
-  { id: 'box', label: '박스 돌파(전 종목, 거래대금 10억+)', config: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 0, minTv: 10 }, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('box')], hold: 10, stop: 0.05, tp: 0.15, trail: 0.08 } },
-  { id: 'pull', label: '오른 뒤 20일선 눌림', config: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 500 }, filters: [{ k: 'maOrder', n: 0, op: 'is', v: 0 }], signals: [sig('pull')], hold: 15, tp: 0.12 } },
+/** 전략 조사의 '전 종목' 범위: 20일 평균 거래대금 10억 원 이상, 최근 5일 매일 거래. */
+export const ALL10: RangeCfg = { ...CURRENT_RANGE, top: 0, minTv: 10, active5: true };
+const OFF = { on: false, idx: 1 as const, n: 60 };
+export const PRESETS: { id: string; label: string; note: string; config: Config }[] = [
+  { id: 'current', label: '지금 규칙(추세+외국인)', note: '거래대금 상위 100 · 52주 고가+20일 상승 순 · 외국인 20일 순매수 · 9일 · 손절 7%', config: CURRENT_RULE },
+  { id: 'trendAll', label: '추세+외국인(전 종목 10억+)', note: '조사 전 종목판: 5일 보유 · 손절 7% · 위험 2%', config: { ...CURRENT_RULE, range: ALL10, hold: 5 } },
+  { id: 'boxIn', label: '횡보 박스(40일 ±5%+60일선 위)', note: '조사 횡보 변형 중 시험 구간이 고른 편 · 9일 · 손절 5%', config: { ...CURRENT_RULE, range: ALL10, rank: [], filters: [{ k: 'aboveMA', n: 60, op: 'is', v: 0 }], signals: [sig('boxIn', [40, 5, 0])], hold: 9, stop: 0.05 } },
+  { id: 'pull', label: '눌림(+10% 뒤 -3~8%, 양봉)', note: '외국인 순매수·120일선 위·20일선 상승·급등주 제외 · 9일 · 손절 10%', config: { ...CURRENT_RULE, range: ALL10, rank: [], filters: [{ k: 'frn', n: 20, op: 'gt', v: 0 }, { k: 'aboveMA', n: 120, op: 'is', v: 0 }, { k: 'slope', n: 20, op: 'gt', v: 0 }, { k: 'spike', n: 20, op: 'lt', v: 15 }], signals: [sig('pull', [10, 3, 8, 1])], hold: 9, stop: 0.1 } },
+  { id: 'combo', label: '한서님 조합(일봉)', note: '지금 규칙 후보 안에서 오더블록+잉태형+마더 고점 돌파 뒤 지지(최근 3일). 조사에선 1시간봉이 더 좋았어요', config: { ...CURRENT_RULE, signals: [sig('combo')], signalDays: 3 } },
+  { id: 'trend', label: '추세만(300종목)', note: '외국인 확인 없는 처음 추세 규칙', config: { ...CURRENT_RULE, range: R300, filters: [{ k: 'spike', n: 20, op: 'lt', v: 15 }], stop: 0.1 } },
+  { id: 'harami', label: '양봉 잉태형', note: '거래량 순 · 5일 보유', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('harami')], regime: OFF, hold: 5 } },
+  { id: 'ict', label: 'ICT 오더블록·FVG', note: '거래량 순 · 5일 보유', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('ob'), sig('fvg')], regime: OFF, hold: 5 } },
 ];
 
 /** 예전(1판) 저장 조건을 새 모양으로 바꿔요. 이미 새 모양이면 빠진 칸만 채워요. */
@@ -145,6 +150,7 @@ function rangeRowsNow(m: Market, t: number, r: RangeCfg): number[] {
     if (cap && ((r.capMin && !(cap[k] >= r.capMin)) || (r.capMax && !(cap[k] <= r.capMax)))) continue;
     if (sec && !sec.has(meta.sector[id])) continue;
     if (r.noAdmin && meta.admin[id] && day >= meta.admin[id]) continue;
+    if (r.active5) { let ok = d >= 4; for (let x = 0; x < 5 && ok; x++) ok = m.V[k - x] > 0; if (!ok) continue; }
     out.push(row);
   }
   out.sort((x, y) => tv[y * m.D + d] - tv[x * m.D + d]);
@@ -240,7 +246,7 @@ export interface Day {
   t: number; equity: number; cash: number; kospi: number;
   holdings: { id: number; qty: number; px: number; close: number; value: number; ret: number }[];
   trades: Trade[];
-  next: { state: DayState; picks: number[]; note: string };
+  next: { state: DayState; picks: number[]; note: string; w?: number[] };
 }
 export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; holdings: Holding[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string } }
 export interface RunOpts {
@@ -372,8 +378,8 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     if (c.brakes && eq / prevEq - 1 <= -0.02) pausedUntil = t + 1;
     expo += 1 - cash / eq;
     lastEq = eq; prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
-    let next = { state: 'end' as DayState, picks: [] as number[], note: o.window === 9 ? '대회가 끝났어요' : '기간이 끝났어요' };
-    if (t < end || o.liquidate === false) { const p = plan(t, eq); queue = p.list; next = { state: p.state, picks: p.picks, note: p.note }; }
+    let next: Day['next'] = { state: 'end', picks: [], note: o.window === 9 ? '대회가 끝났어요' : '기간이 끝났어요' };
+    if (t < end || o.liquidate === false) { const p = plan(t, eq); queue = p.list; next = { state: p.state, picks: p.picks, note: p.note, w: p.list.map((x) => x.w) }; }
     if (o.record) {
       days.push({
         t, equity: eq, cash, kospi: K0 * (m.KC[t] / k0) * (1 - ETF_SLIP) * (1 - FEE),

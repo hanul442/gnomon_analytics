@@ -99,3 +99,25 @@ export function continuous(m: Market, c: Config): Continuous | null {
     curve: r.days.map((d) => ({ t: d.t, equity: d.equity, kospi: d.kospi })),
   };
 }
+
+/** 과최적화·운 경고. 숫자를 믿기 어려운 이유를 짧게. */
+export function warnings(b: Batch | null, cont?: Continuous | null): { level: 'warn' | 'info'; text: string }[] {
+  const out: { level: 'warn' | 'info'; text: string }[] = [];
+  if (cont) {
+    if (cont.buys < 30) out.push({ level: 'warn', text: `기간 전체 매수가 ${cont.buys}번뿐이라 운에 크게 흔들려요` });
+    if (cont.maxDD < -0.3) out.push({ level: 'warn', text: `중간에 ${Math.round(-cont.maxDD * 100)}%까지 빠진 적이 있어요` });
+  }
+  if (!b || !b.mine.all.n) return out;
+  const a = b.mine.all, pre = b.mine.pre, post = b.mine.post;
+  const buys = a.tradesPer * a.n;
+  if (a.tradesPer < 0.5) out.push({ level: 'warn', text: `대회당 매수가 ${a.tradesPer.toFixed(1)}번이에요. 거의 쉬는 전략이라 평균이 몇 번의 거래로 정해져요` });
+  else if (buys < 150) out.push({ level: 'warn', text: `시험 기간 매수가 모두 ${Math.round(buys)}번 정도라 숫자를 믿기 어려워요` });
+  if (!pre.n) out.push({ level: 'info', text: '2023년 전 자료를 안 불러와서 2023년 전후를 못 견줘요. 아래에서 더 오래된 해를 불러오면 같이 보여요' });
+  else if (post.n) {
+    const x = pre.meanRet, y = post.meanRet;
+    if (Math.sign(x) !== Math.sign(y) && Math.abs(x - y) > 0.002) out.push({ level: 'warn', text: `2023년 전(${(x * 100).toFixed(2)}%)과 후(${(y * 100).toFixed(2)}%) 성적이 반대예요. 한 시기에만 맞춘 조건일 수 있어요` });
+    else if (x > 0 && y > 0 && Math.max(x, y) > 3 * Math.min(x, y)) out.push({ level: 'info', text: `2023년 전후 둘 다 플러스지만 한쪽(${x > y ? '2023년 전' : '2023년부터'})이 훨씬 좋아요` });
+  }
+  if (a.first < 0.12) out.push({ level: 'info', text: '1등 확률이 운으로 고른 팀(10%)과 거의 같아요' });
+  return out;
+}

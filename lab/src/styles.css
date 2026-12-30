@@ -275,3 +275,60 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
   .stage .kv, .live .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .num input { width: 70px; }
 }
+
+/* 3판: 여러 전략 색, 거래 차트, 색깔 표, 경고, 거래실 계좌 */
+:root { --s0: #f2eee5; --s1: #f0a35e; --s2: #5ec8b8; --s3: #c48cf2; --s4: #f2d35e; }
+.chart .s0 polyline { stroke: var(--s0); stroke-width: 2.5; } .chart .s0 circle { fill: var(--s0); }
+.chart .s1 polyline { stroke: var(--s1); stroke-width: 2.2; } .chart .s1 circle { fill: var(--s1); }
+.chart .s2 polyline { stroke: var(--s2); stroke-width: 2.2; } .chart .s2 circle { fill: var(--s2); }
+.chart .s3 polyline { stroke: var(--s3); stroke-width: 2.2; } .chart .s3 circle { fill: var(--s3); }
+.chart .s4 polyline { stroke: var(--s4); stroke-width: 2.2; } .chart .s4 circle { fill: var(--s4); }
+.legend.multi { flex-wrap: wrap; gap: 6px 14px; }
+.legend .s0::before { background: var(--s0); } .legend .s1::before { background: var(--s1); } .legend .s2::before { background: var(--s2); } .legend .s3::before { background: var(--s3); } .legend .s4::before { background: var(--s4); }
+th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s2, .link.s2 { color: var(--s2); } th.s3, .link.s3 { color: var(--s3); } th.s4, .link.s4 { color: var(--s4); }
+.bt.cmp td.win { color: var(--text); font-weight: 800; }
+.bt.cmp td { font-weight: 500; color: var(--muted); }
+.bt.cmp td.up { color: var(--up); } .bt.cmp td.down { color: var(--down); }
+.tr { width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 6px 6px; cursor: pointer; }
+.tr:hover { background: var(--card2); }
+.tr.sel { background: var(--card2); outline: 1px solid var(--accent); }
+.tchart figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; margin-bottom: 6px; }
+.tchart figcaption small { color: var(--muted); }
+.tchart figcaption span { color: var(--muted); }
+.tchart figcaption span.up { color: var(--up); font-weight: 700; } .tchart figcaption span.down { color: var(--down); font-weight: 700; }
+.tchart svg { width: 100%; height: auto; display: block; max-height: 380px; }
+.tchart .grid { stroke: var(--line); }
+.tchart .ax { fill: var(--faint); font-size: 11px; }
+.tchart .cu line { stroke: var(--up); } .tchart .cu rect { fill: var(--up); }
+.tchart .cd line { stroke: var(--down); } .tchart .cd rect { fill: var(--down); }
+.tchart .lvl line { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tchart .lvl text { font-size: 12px; font-weight: 700; }
+.tchart .lvl.entry line { stroke: var(--text); } .tchart .lvl.entry text { fill: var(--text); }
+.tchart .lvl.stop line { stroke: #7fa8ff; } .tchart .lvl.stop text { fill: #7fa8ff; }
+.tchart .lvl.tp line { stroke: #ff8a8e; } .tchart .lvl.tp text { fill: #ff8a8e; }
+.tchart .mk path { stroke: var(--bg); stroke-width: 1; } .tchart .mk text { font-size: 12px; font-weight: 800; }
+.tchart .mk.buy path { fill: #ffd25e; } .tchart .mk.buy text { fill: #ffd25e; }
+.tchart .mk.sell path { fill: #6ee0ff; } .tchart .mk.sell text { fill: #6ee0ff; }
+.heat { border-collapse: separate; border-spacing: 3px; font-size: 13px; font-variant-numeric: tabular-nums; margin: 8px 0; }
+.heat th { color: var(--muted); font-weight: 600; padding: 4px 6px; text-align: center; white-space: nowrap; }
+.heat tbody th { text-align: right; }
+.heat td button { width: 100%; min-width: 64px; min-height: 36px; border: 1px solid transparent; border-radius: 8px; background: var(--card2); color: var(--text); font-weight: 700; font-size: 13px; }
+.heat td button.cur { border-color: var(--text); }
+.warns { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; gap: 6px; }
+.warns li { font-size: 14px; border-radius: 10px; padding: 8px 10px; background: var(--card2); }
+.warns li.warn { border-left: 3px solid #ffb35e; color: var(--text); }
+.warns li.info { border-left: 3px solid var(--line); color: var(--muted); }
+.ok-line { color: var(--muted); font-size: 13px; margin: 10px 0 4px; }
+.warn-line { color: #ffcf8a; font-size: 14px; margin: 6px 0; }
+.accs tbody tr { cursor: pointer; }
+.accs tbody tr.on { background: var(--card2); }
+.accs td { font-weight: 500 !important; }
+.plan th small { color: var(--faint); margin-left: 6px; font-weight: 400; font-size: 12px; }
+.plan .side { display: inline-block; }
+.plan tr.buy .side { background: #3a1a1c; color: var(--up); } .plan tr.sell .side { background: #16233d; color: var(--down); }
+.plan-why { list-style: none; padding: 0; margin: 8px 0; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+.plan-why b { color: var(--text); font-weight: 600; margin-right: 4px; }
+.add-acc { display: grid; gap: 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 8px 0 12px; }
+.txtin { width: 180px; background: none; border: 0; color: var(--text); font: inherit; font-size: 15px; padding: 8px 10px; }
+.txtin:focus { outline: none; }
+.primary:disabled { opacity: 0.5; }

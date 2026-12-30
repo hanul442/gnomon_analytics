@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Market } from '../engine/data';
 import { costText, CURRENT_RULE, type Config } from '../engine/engine';
-import { batch, continuous, type Batch, type Continuous } from '../engine/stats';
+import { batch, continuous, warnings, type Batch, type Continuous } from '../engine/stats';
 import { Chart } from '../ui/Chart';
 import { DotOrb } from '../ui/DotOrb';
 import { dot, pct, plainPct, tone } from '../ui/format';
@@ -68,6 +68,7 @@ export function LiveScore({ m, c, more: moreYears }: { m: Market; c: Config; mor
             <div><dt>2023년 전 평균</dt><dd className={tone(b.mine.pre.meanRet)}>{b.mine.pre.n ? pct(b.mine.pre.meanRet) : '-'}</dd></div>
             <div><dt>2023년부터 평균</dt><dd className={tone(b.mine.post.meanRet)}>{b.mine.post.n ? pct(b.mine.post.meanRet) : '-'}</dd></div>
           </dl>
+          <Warnings list={warnings(b)} />
           {alt && alt.mine.all.n > 0 && <Brakes on={c.brakes ? b : alt} off={c.brakes ? alt : b} halt={c.halt ?? 0.05} using={c.brakes} w={w} />}
           {ref && <Hist mine={b.rows.map((r) => r.ret)} other={ref.rows.map((r) => r.ret)} />}
           <button type="button" className="link" onClick={() => setMore(!more)}>{more ? '접기' : '자세히 보기'}</button>
@@ -105,6 +106,7 @@ function ContinuousView({ m, r, ref_, busy }: { m: Market; r: Continuous | null;
         <div><dt>수익 낸 매도</dt><dd>{plainPct(win)}</dd></div>
         <div><dt>평균 주식 비중</dt><dd>{plainPct(r.expo)}</dd></div>
       </dl>
+      <Warnings list={warnings(null, r)} />
       <div className="legend"><span className="mine">내 계좌</span><span className="kospi">코스피</span></div>
       <Chart length={Math.max(2, pts.length)} upto={pts.length} labels={pts.map((p) => dot(m.cal[p.t]).slice(2))} series={[{ label: '코스피', values: pts.map((p) => p.kospi - 1), className: 'kospi' }, { label: '내 계좌', values: pts.map((p) => p.equity - 1), className: 'mine' }]} />
     </>
@@ -167,4 +169,9 @@ function Table({ b, ref_, w }: { b: Batch; ref_: Batch; w: number }) {
       </tbody>
     </table></div>
   );
+}
+
+function Warnings({ list }: { list: { level: 'warn' | 'info'; text: string }[] }) {
+  if (!list.length) return <p className="ok-line">✓ 거래 수, 2023년 전후 성적에 눈에 띄는 문제는 없어요</p>;
+  return <ul className="warns">{list.map((w, i) => <li key={i} className={w.level}>{w.level === 'warn' ? '⚠ ' : 'ⓘ '}{w.text}</li>)}</ul>;
 }

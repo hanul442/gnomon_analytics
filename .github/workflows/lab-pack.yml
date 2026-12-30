@@ -36,7 +36,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           mkdir -p ../data/eval/lab
-          node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata ../data/eval/hackathon/strategies.json ../data/eval/lab/validate.md
+          git fetch -q origin hackathon-backtest && git show FETCH_HEAD:data/eval/hackathon/setups/all-041/strategies.json > /tmp/setups-all.json || echo '{}' > /tmp/setups-all.json
+          node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata ../data/eval/hackathon/strategies.json ../data/eval/lab/validate.md /tmp/setups-all.json
           cat ../data/eval/lab/validate.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the check
         run: |
