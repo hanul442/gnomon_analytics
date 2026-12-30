@@ -141,7 +141,7 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .g { display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 6px; border-radius: 7px; font-weight: 800; font-size: 12px; background: var(--card2); }
 .g-S { background: var(--accent); color: var(--bg); } .g-A { background: #3a3324; color: var(--accent); } .g-B { background: #23262c; color: var(--text); }
 .g-C, .g-D { color: var(--muted); } .g-E, .g-F { color: var(--faint); }
-.book { list-style: none; margin: 0; padding: 0; }
+ul.book { list-style: none; margin: 0; padding: 0; }
 .book > li { border-top: 1px solid var(--line); } .book > li:first-child { border-top: 0; }
 .row-btn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; background: none; border: 0; padding: 9px 0; text-align: left; }
 .checks-list { list-style: none; margin: 0 0 10px 44px; padding: 0; font-size: 13px; display: grid; gap: 2px; }
@@ -450,4 +450,10 @@ details.note-card[open] > summary::after { content: ' 접기'; }
   .tpane-mine .t-book, .tpane-mine .t-device, .tpane-mine .note-card,
   .tpane-device .t-book, .tpane-device .t-mine { display: none; }
   .trade .pane-bar { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 899px) {
+  .hero { grid-template-columns: 92px minmax(0, 1fr); align-items: start; }
+  .orb-lg { width: 92px; }
+  .orb-note { font-size: 13px; text-align: center; }
+  section.book .row.between { flex-wrap: wrap; gap: 4px; }
 }
