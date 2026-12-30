@@ -388,3 +388,7 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .found-h .fv b { font-size: 16px; font-variant-numeric: tabular-nums; }
 .found-h .tag { margin-left: auto; }
 .found-b { padding: 0 12px 12px; display: grid; gap: 8px; }
+.tf-switch { display: flex; justify-content: center; margin: 0 0 12px; }
+.tf-switch .seg button { min-width: 84px; min-height: 40px; font-size: 15px; }
+.tf-note { grid-column: 1 / -1; font-size: 15px; }
+.empty.pad { padding: 24px; text-align: center; }

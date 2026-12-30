@@ -26,8 +26,18 @@ const WINDOWS = [9, 20, 60, 250];
 const SPEEDS = [1, 2, 4, 8];
 const ORB: Record<DayState, OrbState> = { 'rest-regime': 'breathing', 'rest-pause': 'breathing', 'rest-halt': 'breathing', scan: 'searching', none: 'listening', full: 'working', end: 'composing' };
 
-export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {
-  const [c, setC] = useState<Config>(loadConfig);
+/** 시간봉·분봉은 따로 저장하고, 처음엔 9일 대회 = 63봉(1시간봉) / 하루 = 72봉(5분봉)으로 맞춰요. */
+const keyOf = (tf: string) => (tf === 'd' ? KEY : `${KEY}:${tf}`);
+const loadFor = (tf: string): Config => {
+  try { const s = localStorage.getItem(keyOf(tf)); if (s) return upgrade(JSON.parse(s)); } catch { /* none */ }
+  const c = tf === 'd' ? loadConfig() : CURRENT_RULE;
+  if (tf === '1h') return { ...c, window: 63, hold: c.hold > 0 ? c.hold * 7 : 0, regime: { ...c.regime, n: 60 * 7 }, range: { ...c.range, minAge: 0 } };
+  if (tf === '5m') return { ...c, window: 72, hold: 0, regime: { ...c.regime, on: false }, range: { ...c.range, minAge: 0, tvDays: 72 } };
+  return c;
+};
+
+export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?: 'd' | '1h' | '5m'; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {
+  const [c, setC] = useState<Config>(() => loadFor(tf));
   const [mode, setModeS] = useState<'ask' | 'blocks'>(() => (localStorage.getItem('gnomon-lab:mode') === 'blocks' ? 'blocks' : 'ask'));
   const setMode = (v: 'ask' | 'blocks') => { setModeS(v); localStorage.setItem('gnomon-lab:mode', v); };
   const [capital, setCapital] = useState(10_000_000);
@@ -46,7 +56,7 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
   const [sent, setSent] = useState(false);
   const [pick, setPick] = useState<Trade | null>(null);
 
-  useEffect(() => saveConfig(c), [c]);
+  useEffect(() => { if (tf === 'd') saveConfig(c); else localStorage.setItem(keyOf(tf), JSON.stringify(c)); }, [c, tf]);
   const s = Math.min(Math.max(start, firstStart), lastStart);
   const r = useMemo(() => run(m, c, s, { window: win, capital, whole: true, record: true }), [m, c, s, win, capital]);
   useEffect(() => { setCursor(0); setPlaying(false); setPick(null); }, [r]);
@@ -78,6 +88,12 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
   return (
     <main className="lab lab-grid">
       <div className="auto-area">
+        {tf !== 'd' && (
+          <div className="tf-note card">
+            <b>{tf === '1h' ? '1시간봉' : '5분봉'}</b> · {dot(m.cal[0])} ~ {dot(m.cal[m.T - 1])} · {m.meta.days ?? '-'}일치 · 종목 {m.meta.symbols.length}개(오늘 거래대금 상위)
+            <p className="hint">여기서는 화면의 "일"을 "봉"으로 읽어 주세요. {tf === '1h' ? '하루 7봉이라 9일 대회 = 63봉이에요.' : `하루 72봉(9:00~14:55, 15시 이후 봉은 야후에 없어요)이라 대회 하나 = 하루예요. 처음 받은 날(${m.meta.firstFetch ?? '-'}) 뒤로 매일 쌓여요.`} 2023년 전후 비교는 못 하고, 앞 절반·뒤 절반으로 나눠 봐요. 일봉 순위와 섞지 않아요.{m.meta.gaps?.length ? ` 빠진 날 ${m.meta.gaps.length}일: ${m.meta.gaps.slice(-5).map((d: number) => dot(d).slice(5)).join(', ')}` : ''}</p>
+          </div>
+        )}
         <AutoSearch m={m} base={c} onUse={(x) => { setC(x); setMode('blocks'); setTimeout(() => document.querySelector('.live-area')?.scrollIntoView({ behavior: 'smooth' }), 50); }} />
       </div>
       <aside className="side">

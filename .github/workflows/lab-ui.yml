@@ -13,7 +13,7 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: lab
@@ -32,7 +32,9 @@ jobs:
         working-directory: .
         env:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-        run: scripts/lab-data.sh 0 lab/public/data
+        run: |
+          scripts/lab-data.sh 0 lab/public/data
+          mkdir -p lab/public/book lab/public/search && cp data/lab/ledger.json data/lab/accounts.json lab/public/book/ 2>/dev/null; cp data/lab/search/latest.json lab/public/search/ 2>/dev/null; true
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build

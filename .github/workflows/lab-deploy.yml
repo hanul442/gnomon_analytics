@@ -37,6 +37,13 @@ jobs:
         env:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
         run: scripts/lab-data.sh 1 lab/public/data
+      - name: Hourly and 5-minute bar packs (branch lab-bars, loaded only when picked)
+        run: |
+          if git fetch -q origin lab-bars; then
+            git worktree add -q /tmp/bars FETCH_HEAD
+            for iv in 1h 5m; do [ -d /tmp/bars/$iv ] && node scripts/lab-bars-pack.mjs /tmp/bars/$iv .cache/eval lab/public/data/$iv || true; done
+            du -sh lab/public/data/1h lab/public/data/5m 2>/dev/null || true
+          else echo "no lab-bars branch yet"; fi
       - name: Keep the refreshed cache for the next day
         uses: actions/cache/save@v4
         with:
@@ -75,4 +82,6 @@ jobs:
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run lab-search.yml --ref strategy-lab || echo "night search not started" 
+        run: |
+          gh workflow run lab-search.yml --ref strategy-lab || echo "night search not started"
+          gh workflow run lab-bars.yml --ref strategy-lab || echo "bars not started"

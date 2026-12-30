@@ -26,7 +26,7 @@ export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse:
   const [saved, setSaved] = useState('');
   const stop = useRef(false);
 
-  useEffect(() => { fetch('./search/latest.json').then((r) => (r.ok ? r.json() : null)).then(setNight).catch(() => setNight(null)); }, []);
+  useEffect(() => { if (m.mul > 1) return; fetch('./search/latest.json').then((r) => (r.ok ? r.json() : null)).then(setNight).catch(() => setNight(null)); }, []);
 
   const start = () => {
     stop.current = false; setState('run'); setDone(0); setFound([]); setSaved('');
@@ -71,7 +71,7 @@ export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse:
           <div className="seg small" role="group">{COUNTS.map((n) => <button type="button" key={n} className={n === count ? 'on' : ''} aria-pressed={n === count} disabled={state === 'run'} onClick={() => setCount(n)}>{n.toLocaleString('ko-KR')}개</button>)}</div>
           {state === 'run' ? <button type="button" className="ghost" onClick={() => { stop.current = true; }}>멈추기</button> : <button type="button" className="primary" onClick={start}>{state === 'done' ? '다시 찾기' : '찾기 시작'}</button>}
         </div>
-        <p className="hint">한 개에 보통 0.1~0.5초라 1,000개면 몇 분 걸려요. 폰은 더 느려요. 대회 길이·기간·비용은 지금 화면 전략 것을 써요. 수만 개는 밤마다 GitHub에서 돌려 위에 띄워요.</p>
+        <p className="hint">{m.mul > 1 ? '시간봉·분봉 결과는 일봉 순위와 따로예요. ' : ''}한 개에 보통 0.1~0.5초라 1,000개면 몇 분 걸려요. 폰은 더 느려요. 대회 길이·기간·비용은 지금 화면 전략 것을 써요. 수만 개는 밤마다 GitHub에서 돌려 위에 띄워요.</p>
         {state !== 'idle' && (<>
           <div className="progress"><span style={{ width: `${(done / count) * 100}%` }} /></div>
           <p className="facts-line">{done.toLocaleString('ko-KR')} / {count.toLocaleString('ko-KR')}개{state === 'run' && Number.isFinite(eta) ? ` · 남은 시간 약 ${mins(eta)}` : ''}{Number.isFinite(luck) ? ` · 운 선 ${pct(luck)}` : ''}</p>

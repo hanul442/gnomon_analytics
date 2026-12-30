@@ -20,6 +20,16 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.getByText('일 대회 평균 수익').first().waitFor({ timeout: T });
   times.push(`${tag}: 화면 ${((tReady - t0) / 1000).toFixed(1)}초, 성적 ${((Date.now() - t0) / 1000).toFixed(1)}초`);
   await page.screenshot({ path: join(out, `${tag}-1-start.png`) });
+  // 자동 찾기 200개
+  const au = page.locator('section.auto');
+  await au.getByRole('button', { name: '200개' }).click();
+  const ts0 = Date.now();
+  await au.getByRole('button', { name: '찾기 시작' }).click();
+  await au.getByRole('button', { name: '다시 찾기' }).waitFor({ timeout: 600000 });
+  times.push(`${tag}: 자동 찾기 200개 ${((Date.now() - ts0) / 1000).toFixed(0)}초`);
+  const first = au.locator('.found-h').first();
+  if (await first.count()) await first.click();
+  await au.screenshot({ path: join(out, `${tag}-1b-auto.png`) });
   if (!full) { await page.screenshot({ path: join(out, `${tag}-2-full.png`), fullPage: true }); await page.close(); continue; }
   await page.getByRole('button', { name: '하루 넘기기' }).click();
   await page.getByRole('button', { name: '하루 넘기기' }).click();
@@ -103,9 +113,16 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.getByRole('button', { name: '지금 규칙으로 돌아가기' }).click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: join(out, `${tag}-7-collapsed.png`), fullPage: true });
+  for (const [tf, nm] of [['1h', '1시간봉'], ['5m', '5분봉']]) {
+    await page.getByRole('button', { name: nm, exact: true }).click();
+    await page.locator('.tf-note, .empty.pad').first().waitFor({ timeout: T });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: join(out, `${tag}-9-${tf}.png`) });
+  }
+  await page.getByRole('button', { name: '일봉', exact: true }).click();
   await page.getByRole('tab', { name: '거래실' }).click();
-  await page.getByRole('button', { name: '계좌 만들기' }).click();
-  await page.waitForTimeout(500);
+  await page.locator('section.book, .card h2').first().waitFor({ timeout: T });
+  await page.screenshot({ path: join(out, `${tag}-8a-book.png`), fullPage: true });
   await page.getByRole('button', { name: '+ 계좌 더하기' }).click();
   await page.locator('.add-acc select').selectOption({ label: '눌림(+10% 뒤 -3~8%, 양봉)' });
   await page.getByRole('button', { name: '계좌 만들기' }).click();

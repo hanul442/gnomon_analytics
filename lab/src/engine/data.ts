@@ -12,6 +12,8 @@ export interface Meta {
   sectors: string[]; sector: number[]; // 지금 업종(-1 모름)
   shares: number[]; // 지금 상장 주식 수(대략, 0 모름)
   admin: number[]; // 지금 관리종목이면 지정일 yyyymmdd(0 아님)
+  /** 시간봉·분봉 묶음만: 빠진 날, 처음 받은 날, 날 수. */
+  gaps?: number[]; firstFetch?: number | null; days?: number; fromDay?: number; toDay?: number;
   chunks: ChunkInfo[];
 }
 interface Raw {
@@ -159,9 +161,11 @@ export class Market {
 
   name(id: number) { return (this.meta.names[id] ?? this.meta.symbols[id]).replace(/&amp;/g, '&'); }
   sym(id: number) { return this.meta.symbols[id]; }
-  date(t: number) { const d = this.cal[t]; return `${Math.floor(d / 10000)}-${String(Math.floor(d / 100) % 100).padStart(2, '0')}-${String(d % 100).padStart(2, '0')}`; }
+  date(t: number) { const d = Math.floor(this.cal[t] / this.mul); return `${Math.floor(d / 10000)}-${String(Math.floor(d / 100) % 100).padStart(2, '0')}-${String(d % 100).padStart(2, '0')}`; }
   /** yyyymmdd 이후 첫 거래일 t. */
-  indexOf(day: number) { let lo = 0, hi = this.T - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (this.cal[m] < day) lo = m + 1; else hi = m; } return lo; }
+  /** 시간봉·분봉은 날짜 칸이 YYYYMMDDHH(MM)이에요. 날짜(YYYYMMDD)를 주면 그날 첫 봉부터로 맞춰요. */
+  get mul() { const c = this.cal[0] ?? 0; return c >= 1e11 ? 10000 : c >= 1e9 ? 100 : 1; }
+  indexOf(day: number) { if (day < 1e9 && this.mul > 1) day *= this.mul; let lo = 0, hi = this.T - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (this.cal[m] < day) lo = m + 1; else hi = m; } return lo; }
   /** 받은 해들의 크기(MB, 압축 기준). */
   mb(years: number[]) { return this.meta.chunks.filter((c) => years.includes(c.year)).reduce((a, c) => a + c.bytes, 0) / 1e6; }
 }

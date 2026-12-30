@@ -73,8 +73,10 @@ export interface Found {
 }
 /** 구간 나누기: 2023년 전 자료가 있으면 2023 전/후, 없으면 불러온 기간의 앞 절반/뒤 절반. */
 export function splitOf(m: Market, b: Batch): { at: number; label: [string, string] } {
+  const ff = m.meta.firstFetch;
+  if (ff && m.mul > 1) { const at = m.indexOf(ff + 1); const after = b.starts.filter((x) => x >= at).length; if (after >= 5 && after < b.starts.length - 5) return { at, label: ['처음 받은 60일', '그 뒤 쌓인 날'] }; }
   const s = m.indexOf(SPLIT);
-  if (b.starts.length && b.starts[0] < s - 60 && b.starts[b.starts.length - 1] > s + 60) return { at: s, label: ['2023 전', '2023~'] };
+  if (m.mul === 1 && b.starts.length && b.starts[0] < s - 60 && b.starts[b.starts.length - 1] > s + 60) return { at: s, label: ['2023 전', '2023~'] };
   const mid = b.starts[Math.floor(b.starts.length / 2)] ?? 0;
   return { at: mid, label: ['앞 절반', '뒤 절반'] };
 }
