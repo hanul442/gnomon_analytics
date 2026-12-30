@@ -1,0 +1,51 @@
+name: Hackathon sideways and pullback setups
+# 한서님 12/30: sideways boxes and pullbacks without the 52-week-high condition, with moving-average filters,
+# every variant (scripts/lib-setups.mjs). Pass 1 screens all of them as event studies and shortlists on the years
+# before 2023 only; pass 2 runs the shortlist in nine-session contests for every stock over 10억 won a day at
+# 0.23%, 0.41% and 0.90% round trips. Rules only, no AI, no paid data. Commits data/eval/hackathon/setups/.
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['scripts/lib-setups.mjs', '.github/workflows/hackathon-setups.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-setups
+  cancel-in-progress: true
+jobs:
+  setups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Pass 1, screen every variant and shortlist on 2016-2022
+        run: |
+          mkdir -p .cache/setups
+          UNIV=all MINTV=1e9 SETUP_SCREEN=.cache/setups/short.json node --max-old-space-size=7000 scripts/hackathon-strategies.mjs .cache/eval data/eval/hackathon/setups | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Pass 2, nine-session contests for the shortlist
+        run: |
+          set -e
+          FAMS="trendflow100,trend2,pullback,ma_sup,support,$(node -e 'console.log(JSON.parse(require("fs").readFileSync(".cache/setups/short.json")).map((i) => "st" + i).join(","))')"
+          for C in 023 041 090; do
+            case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+            O=data/eval/hackathon/setups/all-$C
+            UNIV=all MINTV=1e9 FEE=$F TAX=$X SLIP=$S FAMS=$FAMS SETUPS_FILE=.cache/setups/short.json node --max-old-space-size=7000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+            head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+          done
+          cp .cache/setups/short.json data/eval/hackathon/setups/shortlist.json
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon/setups
+          git commit -m "data: hackathon sideways and pullback setups $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

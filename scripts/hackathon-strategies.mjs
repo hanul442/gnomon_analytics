@@ -8,7 +8,9 @@
 //   node --max-old-space-size=6000 scripts/hackathon-strategies.mjs [cacheDir] [outDir]
 
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import * as SU from './lib-setups.mjs';
 
 const CACHE = process.argv[2] ?? '.cache/eval';
 const OUT = process.argv[3] ?? 'data/eval/hackathon';
@@ -330,10 +332,87 @@ const families = {
   cnn: { name: '차트 이미지 CNN 점수 상위(5일 뒤 상승 확률)', src: 'Jiang·Kelly·Xiu 2023', needs: 'cnn', list: (u, t) => u.filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0).sort((a, b) => stocks[b].cnn[t] - stocks[a].cnn[t]) },
   tf_cnn: { name: '지금 규칙(추세+외국인) 후보를 CNN 점수 순으로', src: '추세 + 수급 + CNN', needs: 'cnn', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0).sort((a, b) => stocks[b].cnn[t] - stocks[a].cnn[t]) },
   tf_cnn55: { name: '지금 규칙 후보 중 CNN 점수 0.55 이상만', src: '추세 + 수급 + CNN 거르기', needs: 'cnn', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0.55) },
+  ...(() => {
+    // shortlisted sideways-box and pullback setups (scripts/lib-setups.mjs), lists filled once per day in stCache
+    if (!process.env.SETUPS_FILE) return {};
+    const ids = JSON.parse(readFileSync(process.env.SETUPS_FILE, 'utf8'));
+    return Object.fromEntries(ids.map((id) => { const sp = SU.SETUPS[id]; return ['st' + id, { name: SU.label(sp), src: '횡보·눌림(한서님 12/30)', needs: sp.flow ? 'flow' : undefined, setup: sp, list: () => stCache.get(id) ?? [] }]; }));
+  })(),
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
+const USE_SETUPS = !!(process.env.SETUP_SCREEN || process.env.SETUPS_FILE);
+if (USE_SETUPS) { for (const s of stocks) SU.prep(s, T); log('setup features'); }
+let stCache = new Map();
 const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t]) && (UNIV !== 'all' || (s.tv20[t] >= MINTV && s.V[t] > 0 && s.V[t - 1] > 0 && s.V[t - 2] > 0 && s.V[t - 3] > 0 && s.V[t - 4] > 0))) l.push(si); } return l; };
 let liveCache = new Map();
+
+if (process.env.SETUP_SCREEN) {
+  // pass 1: every setup as an event study (buy next open, sell the close 3 or 9 sessions later), excess over the
+  // same day's universe average, t from day averages. Used to shortlist on the years before 2023 only.
+  const HOLDS = [3, 9], NS = SU.SETUPS.length, K = NS * 2 * 2; // setup x hold x period
+  const st = { n: new Float64Array(K), raw: new Float64Array(K), ex: new Float64Array(K), dm: new Float64Array(K), dq: new Float64Array(K), days: new Float64Array(K) };
+  const dsum = new Float64Array(NS * 2), dcnt = new Float64Array(NS * 2), dex = new Float64Array(NS * 2);
+  const exitPx = (s, t, h) => { for (let k = Math.min(T - 1, t + h); k > t; k--) if (!Number.isNaN(s.C[k])) return k === t + h || s.last < t + h ? s.C[k] : NaN; return NaN; };
+  let uSum = 0, uDays = 0, base = { pre: [[], []], post: [[], []] };
+  for (let t = 260; t < T - 10; t++) {
+    const u = live(t), per = cal[t] < SPLIT ? 0 : 1;
+    uSum += u.length; uDays++;
+    const rets = u.map((si) => { const s = stocks[si], o = s.O[t + 1]; return HOLDS.map((h) => { const x = exitPx(s, t, h); return o > 0 && x > 0 ? x / o - 1 : NaN; }); });
+    const bm = HOLDS.map((_, j) => { let a = 0, c = 0; for (const r of rets) if (!Number.isNaN(r[j])) { a += r[j]; c++; } return c ? a / c : NaN; });
+    bm.forEach((v, j) => base[per ? 'post' : 'pre'][j].push(v));
+    const touched = [];
+    u.forEach((si, ui) => {
+      const s = stocks[si], bs = SU.basesAt(s, t); if (!bs.length) return;
+      const [fl, ab, sl, di] = SU.optsAt(s, t);
+      for (const b of bs) for (const f of fl) for (const a of ab) for (const g of sl) for (const d of di) {
+        const id = SU.setupId(b, f, a, g, d);
+        for (let j = 0; j < 2; j++) { const r = rets[ui][j]; if (Number.isNaN(r)) continue; const q = id * 2 + j; if (!dcnt[q]) touched.push(q); dsum[q] += r; dex[q] += r - bm[j]; dcnt[q]++; }
+      }
+    });
+    for (const q of touched) {
+      const k = q * 2 + per;
+      st.n[k] += dcnt[q]; st.raw[k] += dsum[q]; st.ex[k] += dex[q]; const m = dex[q] / dcnt[q]; st.dm[k] += m; st.dq[k] += m * m; st.days[k]++;
+      dsum[q] = 0; dex[q] = 0; dcnt[q] = 0;
+    }
+    if (t % 250 === 0) log('screen', cal[t]);
+  }
+  const cell = (id, j, p) => { const k = (id * 2 + j) * 2 + p, n = st.n[k], d = st.days[k]; if (!n) return null; const m = st.dm[k] / d, v = st.dq[k] / d - m * m; return { n, days: d, raw: st.raw[k] / n, exTrade: st.ex[k] / n, ex: m, t: d > 2 && v > 0 ? m / Math.sqrt(v / (d - 1)) : NaN }; };
+  const rows = SU.SETUPS.map((sp) => ({ id: sp.id, label: SU.label(sp), sp, h: HOLDS.map((h, j) => ({ hold: h, pre: cell(sp.id, j, 0), post: cell(sp.id, j, 1) })) }));
+  const COSTS = { '0.23%': 0.0023, '0.41%': 0.0041, '0.90%': 0.009 };
+  const ok = (c, minN) => c && c.n >= minN && c.days >= 30;
+  const dist = HOLDS.map((h, j) => {
+    const rs = rows.filter((r) => ok(r.h[j].pre, 100) && ok(r.h[j].post, 100));
+    const share = (f) => rs.filter(f).length / (rs.length || 1);
+    return { hold: h, setups: rs.length, exBoth: share((r) => r.h[j].pre.ex > 0 && r.h[j].post.ex > 0), net: Object.fromEntries(Object.entries(COSTS).map(([k, c]) => [k, share((r) => r.h[j].pre.raw - c > 0 && r.h[j].post.raw - c > 0)])),
+      byKind: Object.fromEntries(['box', 'pb'].map((kd) => { const x = rs.filter((r) => r.sp.kind === kd); return [kd, { n: x.length, exBoth: x.filter((r) => r.h[j].pre.ex > 0 && r.h[j].post.ex > 0).length / (x.length || 1) }]; })) };
+  });
+  // shortlist on the years before 2023 only: best day-clustered t of excess, at least 300 trades on 60 days
+  const scoreOf = (r) => Math.max(...r.h.map((x) => (ok(x.pre, 300) && x.pre.days >= 60 ? x.pre.t : -Infinity)));
+  const ranked = rows.filter((r) => scoreOf(r) > -Infinity).sort((a, b) => scoreOf(b) - scoreOf(a));
+  // skip a setup whose pre-2023 trades are exactly another's (a wider box that adds no new days, say)
+  const seenSig = new Set(), uniq = ranked.filter((r) => { const sig = r.h.map((x) => `${x.pre?.n}|${x.pre?.raw?.toFixed(6)}`).join(','); if (seenSig.has(sig)) return false; seenSig.add(sig); return true; });
+  const short = uniq.slice(0, 24).map((r) => r.id);
+  for (const e of ['break', 'in', 'inlow', 'now', 'bull', 's5', 's20', 's60', 's120']) { const best = uniq.find((r) => r.sp.entry === e); if (best && !short.includes(best.id)) short.push(best.id); }
+  const nb = (r) => { const ns = SU.neighbours(r.sp).map((x) => rows[x.id]); const j = r.h[1].pre && r.h[1].pre.t >= (r.h[0].pre?.t ?? -9) ? 1 : 0; const v = ns.filter((x) => ok(x.h[j].pre, 100) && ok(x.h[j].post, 100)); return { hold: HOLDS[j], n: v.length, preEx: v.filter((x) => x.h[j].pre.ex > 0).length / (v.length || 1), postEx: v.filter((x) => x.h[j].post.ex > 0).length / (v.length || 1) }; };
+  const pc = (x) => (x == null || !Number.isFinite(x) ? '-' : `${(x * 100).toFixed(2)}%`), f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : '-');
+  const md = [`# 횡보·눌림 변형 1차 거르기 (${new Date().toISOString().slice(0, 10)})`, '',
+    `**종목 범위: 전 종목 중 20일 평균 거래대금 ${(MINTV / 1e8).toFixed(0)}억 원 이상·최근 5일 매일 거래(하루 평균 ${Math.round(uSum / uDays)}종목, 상장폐지 포함) · 비용: 왕복 0.23%·0.41%·0.90% · 기간: ${cal[260]}~${cal[T - 11]}, 2023 전으로 고르고 2023~로 확인 · 변형 ${SU.SETUPS.length}개 × 보유 3·9일 = ${SU.SETUPS.length * 2}개**`, '',
+    '52주 고가 조건은 없어요. 다음 날 시가에 사서 3일·9일째 종가에 판 수익을, 같은 날 같은 범위 전 종목에 산 경우와 비교했어요(손절 없음, 손절은 2차 대회에서). \'전 종목 대비\'와 t는 날짜별 평균으로 계산해 신호가 몰린 날이 부풀지 않게 했어요. 2023 전 성적이 똑같은 변형(넓은 박스가 새 날을 더하지 않는 경우 등)은 하나만 남겼어요.', '',
+    '## 변형 분포 (두 기간 모두 100건 이상인 변형)', '',
+    '| 보유 | 변형 수 | 두 기간 모두 전 종목보다 나음 | 박스만 | 눌림만 | 두 기간 모두 비용 뒤 플러스(0.23%) | (0.41%) | (0.90%) |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ...dist.map((d) => `| ${d.hold}일 | ${d.setups} | ${pc(d.exBoth)} | ${pc(d.byKind.box.exBoth)} | ${pc(d.byKind.pb.exBoth)} | ${pc(d.net['0.23%'])} | ${pc(d.net['0.41%'])} | ${pc(d.net['0.90%'])} |`), '',
+    `같은 기간 전 종목 평균(비용 전): 3일 ${pc(mean(base.pre[0]))}→${pc(mean(base.post[0]))}, 9일 ${pc(mean(base.pre[1]))}→${pc(mean(base.post[1]))} (2023 전→2023~).`, '',
+    '## 2023 전 성적 상위 15개와 2023~ 결과 (2차 대회로 넘긴 것 포함)', '',
+    '| 변형 | 보유 | 2023 전 건수 | 2023 전 전 종목 대비 | t | 2023~ 건수 | 2023~ 전 종목 대비 | t | 2023~ 비용 0.90% 뒤 | 이웃 변형 2023~ 나음 비율 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ...uniq.slice(0, 15).map((r) => { const j = r.h[1].pre && ok(r.h[1].pre, 300) && r.h[1].pre.t >= (ok(r.h[0].pre, 300) ? r.h[0].pre.t : -9) ? 1 : 0; const x = r.h[j], n = nb(r); return `| ${r.label} | ${HOLDS[j]}일 | ${x.pre.n} | ${pc(x.pre.ex)} | ${f1(x.pre.t)} | ${x.post?.n ?? 0} | ${pc(x.post?.ex)} | ${f1(x.post?.t)} | ${pc(x.post ? x.post.raw - 0.009 : NaN)} | ${pc(n.postEx)} (${n.n}개) |`; }), ''];
+  await mkdir(OUT, { recursive: true });
+  await writeFile(join(OUT, 'stage1.md'), md.join('\n') + '\n');
+  await writeFile(join(OUT, 'stage1.json'), JSON.stringify({ method: 'gnm-hackathon-setups-v1', dist, short, base, rows: rows.map((r) => ({ id: r.id, label: r.label, h: r.h })) }));
+  await writeFile(process.env.SETUP_SCREEN, JSON.stringify(short));
+  console.log(md.join('\n'));
+  log('screen done, shortlist', short.length);
+  process.exit(0);
+}
 // 한서님 12/30: every condition that holds adds a point (OR), stocks meeting several kinds add more (AND),
 // and every stock gets a daily grade S, A+/A0/A-, B+/B0/B-, C, D, E, F by its score rank in the universe.
 const COND_GROUPS = [['hi52', 'r20'], ['masup', 'magc', 'madisp', 'maslope'], ['candle', 'ict', 'rsi'], ['f20', 'news']];
@@ -387,6 +466,16 @@ for (let t = 253; t < T; t++) {
   const l = live(t); liveCache = new Map([[t, l]]);
   l.sort((a, b) => stocks[b].tv20[t] - stocks[a].tv20[t]);
   const u = l.slice(0, UNIVERSE);
+  if (process.env.SETUPS_FILE) {
+    stCache = new Map();
+    const want = famKeys.filter((k) => families[k].setup).map((k) => families[k].setup);
+    for (const si of u) {
+      const s = stocks[si], bs = SU.basesAt(s, t); if (!bs.length) continue;
+      let op = null;
+      for (const sp of want) { if (!bs.includes(sp.b)) continue; op ??= SU.optsAt(s, t); const [fl, ab, sl, di] = op;
+        if (fl.includes(SU.OPTS.flow.indexOf(sp.flow)) && ab.includes(SU.OPTS.above.indexOf(sp.above)) && sl.includes(SU.OPTS.slope.indexOf(sp.slope)) && di.includes(SU.OPTS.disp.indexOf(sp.disp))) { const l2 = stCache.get(sp.id) ?? []; l2.push(si); stCache.set(sp.id, l2); } }
+    }
+  }
   if (t + 9 < T) for (const ver of ['cnt', 'bonus', ...(flowCount ? ['cntf', 'bonusf'] : [])]) {
     if (ver.endsWith('f') && cal[t] < 20200301) continue;
     const l = scoreList(u, t, ver), per = cal[t] < SPLIT ? 'pre' : 'post';
