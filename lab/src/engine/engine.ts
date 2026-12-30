@@ -152,7 +152,7 @@ export interface Day {
   trades: Trade[];
   next: { state: DayState; picks: number[]; note: string }; // 장 끝나고 내일 무엇을 할지
 }
-export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string } }
+export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; holdings: Holding[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string } }
 
 export interface RunOpts {
   window: number; // 거래일 수(대회는 9)
@@ -161,13 +161,14 @@ export interface RunOpts {
   record: boolean; // 화면용 하루 기록을 남길지
   allin?: boolean; // 무작위 상대 팀용: 20%씩, 브레이크 없음
   candidatesOf?: (t: number) => number[]; // 같은 조건을 여러 번 돌릴 때 후보를 미리 계산해 둔 것
+  liquidate?: boolean; // 마지막 날 다 팔지(기본 예). 거래실 종이 매매는 들고 있는 채로 둬요
 }
 
 /** 한 번의 대회(start부터 window 거래일)를 돌려요. 신호는 start-1 장 마감 기준. */
 export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
   const end = Math.min(m.T - 1, start + o.window - 1);
   const K0 = o.capital;
-  let cash = K0, pos: Holding[] = [], queue: { id: number; w: number; why: string }[] = [], pausedUntil = -1, peak = K0, prevEq = K0, maxDD = 0, expo = 0;
+  let lastEq = K0, cash = K0, pos: Holding[] = [], queue: { id: number; w: number; why: string }[] = [], pausedUntil = -1, peak = K0, prevEq = K0, maxDD = 0, expo = 0;
   const wBase = o.allin ? 0.2 : Math.min(c.cap, c.risk / c.stop);
   const trades: Trade[] = [], days: Day[] = [];
   let dayTrades: Trade[] = [];
@@ -230,7 +231,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       keep.push(p);
     }
     pos = keep;
-    if (t === end) {
+    if (t === end && o.liquidate !== false) {
       for (const p of pos) { const cl = m.C(p.id, end); const ls = m.last(p.id, end); sell(p, Number.isNaN(cl) ? (ls >= 0 && ls < end ? m.C(p.id, ls) : p.px) : cl, end, o.window === 9 ? '대회 끝 정리' : '기간 끝 정리'); }
       pos = [];
       if (c.fill) cash *= 1 - ETF_SLIP - FEE;
@@ -238,9 +239,9 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     const eq = cash + pos.reduce((a, p) => { const cl = m.C(p.id, t); return a + p.qty * (Number.isNaN(cl) ? p.px : cl); }, 0);
     if (c.brakes && eq / prevEq - 1 <= -0.02) pausedUntil = t + 1;
     expo += 1 - cash / eq;
-    prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
+    lastEq = eq; prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
     let next = { state: 'end' as DayState, picks: [] as number[], note: o.window === 9 ? '대회가 끝났어요' : '기간이 끝났어요' };
-    if (t < end) { const p = plan(t, eq); queue = p.list; next = { state: p.state, picks: p.picks, note: p.note }; }
+    if (t < end || o.liquidate === false) { const p = plan(t, eq); queue = p.list; next = { state: p.state, picks: p.picks, note: p.note }; }
     if (o.record) {
       days.push({
         t, equity: eq, cash, kospi: K0 * (m.KC[t] / k0) * (1 - ETF_SLIP) * (1 - FEE),
@@ -249,7 +250,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       });
     }
   }
-  return { start, end, capital: K0, days, trades, ret: cash / K0 - 1, kospi: m.KC[end] / m.KC[start - 1] - 1, maxDD, expo: expo / (end - start + 1), first: { state: first.state, picks: first.picks, note: first.note } };
+  return { start, end, capital: K0, days, trades, ret: lastEq / K0 - 1, holdings: pos, kospi: m.KC[end] / m.KC[start - 1] - 1, maxDD, expo: expo / (end - start + 1), first: { state: first.state, picks: first.picks, note: first.note } };
 }
 
 /** 코스피 ETF를 첫날 시가에 사서 마지막 날 종가에 판 수익(비용 포함). */
