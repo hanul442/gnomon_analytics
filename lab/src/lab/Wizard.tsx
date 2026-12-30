@@ -174,8 +174,8 @@ export function Wizard({ c, onChange, onBlocks }: { c: Config; onChange: (c: Con
 
       {step === 'where' && <Choices opts={WHERE} value={a.where} onPick={(v) => put({ where: v })} />}
       {step === 'first' && (<>
-        <Choices multi opts={FIRST} value={a.first} onPick={pickFirst} />
         <p className="wz-how">지금 순서: {a.first.includes('none') ? '거래대금 많은 순' : a.first.map((f) => FIRST.find((o) => o[0] === f)?.[1]).join(' + ')}{a.first.length > 1 ? ' (순위를 같은 무게로 더해요)' : ''}</p>
+        <Choices multi opts={FIRST} value={a.first} onPick={pickFirst} />
       </>)}
       {step === 'must' && <Choices multi opts={MUST} value={a.must} onPick={(v) => put({ must: toggle(a.must, v) })} />}
       {step === 'buy' && <Choices multi opts={BUY} value={a.buy} onPick={pickBuy} />}

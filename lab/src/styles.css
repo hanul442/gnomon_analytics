@@ -410,7 +410,7 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .mine-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
 .mine-list li { border-top: 1px solid var(--line); padding-top: 10px; }
 .link.danger { color: var(--up); }
-.wz-how { font-size: 14px; color: var(--text); background: var(--card2); border-radius: 10px; padding: 8px 12px; margin: 8px 0 0; }
+.wz-how { font-size: 14px; color: var(--text); background: var(--card2); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
 .wz-warn { margin: 8px 0; padding: 8px 12px 8px 28px; background: #2a2414; border-radius: 10px; color: #f2d35e; font-size: 14px; display: grid; gap: 4px; }
 
 /* 좁은 화면(폰·폴드 바깥·펼쳐서 나눠 쓰기·펼친 안쪽 세로): 한 번에 한 칸 + 아래 칸 바 */
