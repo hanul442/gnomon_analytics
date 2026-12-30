@@ -1000,3 +1000,4 @@
 {"symbol":"BE","date":"2026-12-29","open":213,"high":219.43,"low":207.92,"close":208.51,"volume":7182742,"source":"naver:world:day","retrievedAt":"2026-12-30T09:30:43.711Z"}
 {"symbol":"BE","date":"2026-12-30","open":209.69,"high":218.25,"low":207.72,"close":208.7507,"volume":3572577,"source":"naver:world:day","retrievedAt":"2026-12-30T17:14:46.921Z"}
 {"symbol":"BE","date":"2026-12-30","open":209.69,"high":218.25,"low":206.29,"close":207.5,"volume":4638069,"source":"naver:world:day","retrievedAt":"2026-12-30T19:27:00.223Z"}
+{"symbol":"BE","date":"2026-12-30","open":209.69,"high":218.25,"low":206.29,"close":210.545,"volume":5995681,"source":"naver:world:day","retrievedAt":"2026-12-30T20:53:08.542Z"}
