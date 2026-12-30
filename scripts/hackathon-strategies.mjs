@@ -271,7 +271,7 @@ const families = {
   candle: { name: '캔들 반전 4종 중 아무거나', src: 'Nison 1991; Marshall·Young·Rose 2006', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].pat[t]), t) },
   fvg: { name: 'ICT 상승 FVG 되돌림', src: 'ICT(공개 강의, 논문 검증 없음)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 1), t) },
   ob: { name: 'ICT 상승 오더블록 되돌림', src: 'ICT(공개 강의, 논문 검증 없음)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 2), t) },
-  sweep: { name: 'ICT 유동성 사냥(20일 저가 깨고 회복)', src: 'ICT·스톱 헌팅; Osler 2003(외환)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 4), t) },
+  lsweep: { name: 'ICT 유동성 사냥(20일 저가 깨고 회복)', src: 'ICT·스톱 헌팅; Osler 2003(외환)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ict[t] & 4), t) },
   macross: { name: '5·20일선 골든크로스(20일선 상승)', src: 'Brock·Lakonishok·LeBaron 1992', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 1), t) },
   ma20b: { name: '상승 20일선 지지 반등', src: '이평선 눌림', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 2), t) },
   support: { name: '60일 지지선 지키고 양봉', src: '지지·저항(Osler 2000)', chart: 1, list: (u, t) => byVr(u.filter((si) => stocks[si].ind[t] & 4), t) },
