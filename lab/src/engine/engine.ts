@@ -153,7 +153,13 @@ function rangeRowsNow(m: Market, t: number, r: RangeCfg): number[] {
 
 /** 순위: 기준마다 줄 세운 자리(0부터)에 가중치를 곱해 더하고, 작은 순. */
 function ranked(m: Market, u: number[], t: number, c: Config): number[] {
-  if (c.random) { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  if (c.random) {
+    const a = [...u];
+    // 거르기·신호가 없으면 앞 KEEP개만 섞으면 돼요(무작위 상대 팀이 수만 번 불러서)
+    const upto = c.filters.length || c.signals.length ? a.length : Math.min(a.length, KEEP);
+    for (let i = 0; i < upto; i++) { const j = i + Math.floor(rnd() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
   const items = c.rank.filter((x) => x.w > 0);
   if (!items.length) return u;
   const d = t - m.A, D = m.D;

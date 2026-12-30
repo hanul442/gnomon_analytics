@@ -90,13 +90,15 @@ export function feature(m: Market, k: FeatKey, n: number): F {
     case 'slope': { const a = ma(m, n); return each(m, `slope:${n}`, n + 4, (b, d) => a[b + d] / a[b + d - 5] - 1); }
     case 'rsi': return rsi(m, n);
     case 'vol': return m.memo(`vol:${n}`, () => {
-      const out = nanArr(m), { D } = m, need = Math.floor((n * 2) / 3);
+      // 창 안(오늘 포함 n개)의 하루 로그 수익(이틀 다 있는 날만) 표준편차, 3분의 2 넘게 있어야
+      const out = nanArr(m), { D } = m, need = Math.floor((n * 2) / 3), L = new Float64Array(D), ok = new Uint8Array(D);
       for (let r = 0; r < m.R; r++) {
-        const b = r * D;
-        for (let d = n; d < D; d++) {
-          let s = 0, q = 0, c2 = 0;
-          for (let x = d - n + 1; x <= d; x++) { const a = C[b + x], p = C[b + x - 1]; if (Number.isNaN(a) || Number.isNaN(p)) continue; const l = Math.log(a / p); s += l; q += l * l; c2++; }
-          if (c2 > need) { s /= c2; out[b + d] = Math.sqrt(Math.max(0, q / c2 - s * s)); }
+        const b = r * D; let s = 0, q = 0, c2 = 0;
+        for (let d = 1; d < D; d++) {
+          const a = C[b + d], p = C[b + d - 1];
+          if (!Number.isNaN(a) && !Number.isNaN(p)) { const l = Math.log(a / p); L[d] = l; ok[d] = 1; s += l; q += l * l; c2++; } else ok[d] = 0;
+          const o = d - n; if (o >= 1 && ok[o]) { s -= L[o]; q -= L[o] * L[o]; c2--; }
+          if (d >= n && c2 > need) { const mu = s / c2; out[b + d] = Math.sqrt(Math.max(0, q / c2 - mu * mu)); }
         }
       }
       return out;
@@ -113,21 +115,48 @@ export function feature(m: Market, k: FeatKey, n: number): F {
       }
       return out;
     });
-    case 'vr': return each(m, `vr:${n}`, n, (b, d) => { let s = 0; for (let x = d - n; x < d; x++) s += V[b + x]; return s > 0 ? V[b + d] / (s / n) : NaN; });
-    case 'frn': case 'inst': return m.memo(`${k}:${n}`, () => {
-      const out = nanArr(m), { D } = m, src = k === 'frn' ? m.FN : m.IN, need = Math.ceil(n * 0.75);
+    case 'vr': return m.memo(`vr:${n}`, () => {
+      // 오늘 거래량 ÷ 어제까지 n일 평균(빠진 날이 있으면 NaN)
+      const out = nanArr(m), { D } = m;
       for (let r = 0; r < m.R; r++) {
-        const fr = m.flowRow[r]; if (fr < 0) continue;
-        const b = r * D, fb = fr * D;
-        for (let d = n - 1; d < D; d++) {
-          let f = 0, cnt = 0, vs = 0, ok = true;
-          for (let x = d - n + 1; x <= d; x++) { if (Number.isNaN(C[b + x])) { ok = false; break; } vs += V[b + x]; const y = src[fb + x]; if (!Number.isNaN(y)) { f += y; cnt++; } }
-          if (ok && cnt >= need && vs > 0) out[b + d] = f / vs;
+        const b = r * D; let s = 0, miss = 0;
+        for (let d = 0; d < D; d++) {
+          if (d >= n) { const v = V[b + d], pv = s; if (miss === 0 && pv > 0) out[b + d] = v / (pv / n); }
+          const add = V[b + d]; if (Number.isNaN(add)) miss++; else s += add;
+          if (d - n >= 0) { const o = V[b + d - n]; if (Number.isNaN(o)) miss--; else s -= o; }
         }
       }
       return out;
     });
-    case 'spike': return each(m, `spike:${n}`, n, (b, d) => { let mx = 0; for (let x = d - n + 1; x <= d; x++) { const a = C[b + x], p = C[b + x - 1]; if (Number.isNaN(a) || Number.isNaN(p)) continue; const l = Math.log(a / p); if (l > mx) mx = l; } return Math.exp(mx) - 1; });
+    case 'frn': case 'inst': return m.memo(`${k}:${n}`, () => {
+      const out = nanArr(m), { D } = m, src = k === 'frn' ? m.FN : m.IN, need = Math.ceil(n * 0.75);
+      for (let r = 0; r < m.R; r++) {
+        const fr = m.flowRow[r]; if (fr < 0) continue;
+        const b = r * D, fb = fr * D; let f = 0, cnt = 0, vs = 0, missC = 0;
+        for (let d = 0; d < D; d++) {
+          const c = C[b + d]; if (Number.isNaN(c)) missC++; else vs += V[b + d];
+          const y = src[fb + d]; if (!Number.isNaN(y)) { f += y; cnt++; }
+          const o = d - n;
+          if (o >= 0) { if (Number.isNaN(C[b + o])) missC--; else vs -= V[b + o]; const z = src[fb + o]; if (!Number.isNaN(z)) { f -= z; cnt--; } }
+          if (d >= n - 1 && missC === 0 && cnt >= need && vs > 0) out[b + d] = f / vs;
+        }
+      }
+      return out;
+    });
+    case 'spike': return m.memo(`spike:${n}`, () => {
+      // 창 안(오늘 포함 n개) 하루 상승 중 가장 큰 것(없으면 0)
+      const out = nanArr(m), { D } = m, L = new Float64Array(D), q = new Int32Array(D);
+      for (let r = 0; r < m.R; r++) {
+        const b = r * D; let h = 0, t = 0;
+        for (let d = 1; d < D; d++) {
+          const a = C[b + d], p = C[b + d - 1];
+          if (!Number.isNaN(a) && !Number.isNaN(p)) { L[d] = Math.log(a / p); while (t > h && L[q[t - 1]] <= L[d]) t--; q[t++] = d; }
+          while (t > h && q[h] <= d - n) h++;
+          if (d >= n) out[b + d] = Math.exp(t > h ? Math.max(0, L[q[h]]) : 0) - 1;
+        }
+      }
+      return out;
+    });
     case 'day': return each(m, 'day', 1, (b, d) => C[b + d] / C[b + d - 1] - 1);
     case 'body': return each(m, 'body', 0, (b, d) => C[b + d] / O[b + d] - 1);
     case 'opengap': return each(m, 'opengap', 1, (b, d) => O[b + d] / C[b + d - 1] - 1);
@@ -138,7 +167,13 @@ export function feature(m: Market, k: FeatKey, n: number): F {
 }
 
 /** 지수 n일선(1 코스피, 2 코스닥). */
+const idxCache = new WeakMap<Market, Map<string, Float64Array>>();
 export function indexMA(m: Market, idx: number, n: number): Float64Array {
+  let c = idxCache.get(m); if (!c) { c = new Map(); idxCache.set(m, c); }
+  const hit = c.get(`${idx}:${n}`); if (hit) return hit;
+  const v = indexMAnow(m, idx, n); c.set(`${idx}:${n}`, v); return v;
+}
+function indexMAnow(m: Market, idx: number, n: number): Float64Array {
   const src = idx === 2 ? m.QC : m.KC, out = new Float64Array(m.T).fill(NaN);
   let s = 0;
   for (let t = 0; t < m.T; t++) { s += src[t]; if (t >= n) s -= src[t - n]; if (t >= n - 1) out[t] = s / n; }
