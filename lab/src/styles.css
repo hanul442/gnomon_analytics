@@ -1,17 +1,17 @@
 /* 랩실·거래실. 어두운 바탕, 따뜻한 흰 글자, 큰 숫자는 Doto. 오르면 빨강, 내리면 파랑(한국 증시 관례). */
 :root {
-  --bg: #0b0c0e; --card: #141519; --card2: #1b1d22; --line: #2a2c33; --text: #ece7dc; --muted: #9a968d; --faint: #5f5c56;
+  --bg: #0b0c0e; --card: #141519; --card2: #1d1f25; --line: #33363e; --text: #f2eee5; --muted: #b7b2a7; --faint: #8f8a80;
   --accent: #d8c7a0; --up: #ff5a5f; --down: #4f8dff; --mine: #ece7dc; --kospi: #6f6b64;
   --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --digit: "Doto", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.45; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.app { max-width: 1080px; margin: 0 auto; padding: 12px 14px 40px; padding-top: max(12px, env(safe-area-inset-top)); }
+.app { max-width: 1320px; margin: 0 auto; padding: 12px 14px 40px; padding-top: max(12px, env(safe-area-inset-top)); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px 14px; }
 .brand { font-weight: 700; letter-spacing: 0.18em; font-size: 13px; }
 .brand span { color: var(--accent); }
@@ -22,7 +22,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 h2 { font-size: 15px; margin: 0 0 10px; font-weight: 700; }
 h3 { font-size: 13px; margin: 18px 0 8px; color: var(--muted); font-weight: 600; }
 h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
-.hint { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.hint { color: var(--muted); font-size: 14px; margin: 6px 0; }
 .empty { color: var(--faint); font-size: 14px; margin: 4px 0; }
 .error { color: var(--up); background: #2a1416; border-radius: 12px; padding: 10px 14px; }
 .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
@@ -44,7 +44,7 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 @media (min-width: 720px) { .kv { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kv div { background: var(--card2); border-radius: 12px; padding: 8px 10px; }
-.kv dt { color: var(--muted); font-size: 12px; } .kv dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kv dt { color: var(--muted); font-size: 13px; } .kv dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .controls .row { margin-bottom: 10px; } .controls .row:last-child { margin-bottom: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -149,7 +149,7 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 
 /* 전략 만들기 + 바로 바뀌는 성적 */
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 12px; align-items: start; }
-@media (min-width: 1000px) { .lab-grid { grid-template-columns: 400px minmax(0, 1fr); } .side { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; } }
+@media (min-width: 1180px) { .lab-grid { grid-template-columns: 440px minmax(0, 1fr); } .side { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; } }
 .orb-xs { width: 28px; aspect-ratio: 1; display: block; }
 .mine-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .chip { display: inline-flex; align-items: center; gap: 4px; background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 13px; }
@@ -160,16 +160,6 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .chip.mine { padding: 0; }
 .chip.mine > button:first-child { background: none; border: 0; padding: 5px 4px 5px 11px; }
 .chip .x { background: none; border: 0; color: var(--faint); padding: 0 8px 0 2px; font-size: 15px; line-height: 1; }
-.stack { list-style: none; margin: 0; padding: 0; position: relative; }
-.stack::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
-.blk { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 8px 0; position: relative; }
-.blk .no { width: 28px; height: 28px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent); z-index: 1; }
-.blk .body { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; }
-.blk .t { margin: 0; font-weight: 700; font-size: 14px; }
-.blk .t small { color: var(--faint); font-weight: 400; margin-left: 6px; font-size: 12px; }
-.blk .chips { gap: 6px; align-items: center; }
-.sig { display: inline-flex; align-items: center; gap: 6px; }
-.sig em { font-style: normal; color: var(--faint); font-size: 12px; }
 .picker { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
 .pick-g { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .g-lbl { width: 100%; color: var(--faint); font-size: 12px; }
@@ -177,7 +167,6 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .sels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (min-width: 560px) and (max-width: 999px) { .sels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sel { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
-.blk .switch { margin: 0; background: var(--card); }
 .save-row { display: flex; gap: 8px; margin-top: 12px; }
 .save-row .name { flex: 1; min-width: 0; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font: inherit; }
 .live-top { display: flex; flex-wrap: wrap; gap: 24px; margin: 8px 0 12px; }
@@ -193,7 +182,7 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .sw.mine { background: linear-gradient(90deg, var(--down), var(--up)); } .sw.ref { border-top: 2px dashed var(--text); height: 0; margin-left: 8px; }
 .lab-grid { grid-template-areas: "side" "live" "stage"; }
 .side { grid-area: side; } .live-area { grid-area: live; } .stage { grid-area: stage; min-width: 0; }
-@media (min-width: 1000px) {
+@media (min-width: 1180px) {
   .lab-grid { grid-template-areas: "side live" "side stage"; grid-template-rows: auto 1fr; }
   .stage .big { font-size: clamp(38px, 4.4vw, 56px); }
   .stage .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -205,3 +194,69 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .brakes-t thead th.cur { color: var(--accent); }
 .brakes-t td { font-weight: 500 !important; color: var(--muted) !important; }
 .brakes-t td.win { color: var(--text) !important; font-weight: 700 !important; }
+
+
+/* 2판: 블록 접기, 숫자 칸, 결과 첫 줄, 표 가로 넘김. 사지방 PC(1024~1366px)와 폰 세로(360px~) 둘 다 */
+.builder h2 { margin: 0; }
+.now { font-size: 14px; color: var(--muted); margin: 6px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.now b { color: var(--text); }
+.presets { margin-bottom: 10px; }
+.blk { border: 1px solid var(--line); border-radius: 14px; background: var(--card2); margin-bottom: 8px; overflow: hidden; }
+.blk.open { border-color: #4a4d56; }
+.blk-h { display: grid; grid-template-columns: 30px minmax(0, 1fr) 24px; gap: 10px; align-items: center; width: 100%; background: none; border: 0; padding: 11px 12px; text-align: left; min-height: 52px; }
+.blk-h .no { width: 28px; height: 28px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--accent); }
+.blk-t { display: flex; flex-direction: column; min-width: 0; }
+.blk-t b { font-size: 15px; }
+.blk-s { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.chev { font-size: 22px; color: var(--muted); text-align: center; line-height: 1; }
+.blk-b { padding: 2px 12px 12px; display: grid; gap: 10px; border-top: 1px solid var(--line); }
+.blk-b > .hint:first-child { margin-top: 10px; }
+.frow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; }
+.flbl { font-size: 13px; color: var(--muted); width: 100%; }
+.crow { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; position: relative; padding-right: 40px; }
+.crow .x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 8px; background: none; border: 0; color: var(--muted); font-size: 20px; }
+.crow .x:hover { color: var(--up); background: var(--card2); }
+.crow.sig .sig-n { width: 100%; display: flex; flex-direction: column; }
+.crow.sig .sig-n small { color: var(--muted); font-size: 12px; }
+.fsel, .add-sel select { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 15px; min-height: 40px; max-width: 100%; color-scheme: dark; flex: 1 1 200px; }
+.add-sel { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--accent); font-weight: 600; flex: 1 1 220px; }
+.num { display: inline-flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.num-l { white-space: nowrap; }
+.num-box { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px 0 0; min-height: 40px; }
+.blk-b .crow .num-box { background: var(--card2); }
+.num-box:focus-within { border-color: var(--accent); }
+.num input { width: 84px; background: none; border: 0; color: var(--text); font: inherit; font-size: 16px; font-weight: 700; padding: 8px 4px 8px 10px; font-variant-numeric: tabular-nums; color-scheme: dark; }
+.num input[type="date"] { width: auto; font-weight: 500; font-size: 15px; }
+.num.wide input { width: 120px; }
+.num input:focus { outline: none; }
+.num-u { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tog { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 36px; }
+.tog input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: none; }
+.txt { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 15px; min-width: 0; width: 100%; }
+.sec { display: grid; gap: 6px; }
+.save { display: flex; gap: 8px; margin: 12px 0 8px; }
+.save .txt { flex: 1; }
+.saved .chip { padding: 0 0 0 12px; }
+.saved .chip .x { padding: 6px 10px; }
+.chip { min-height: 34px; font-size: 14px; }
+.seg button { min-height: 34px; font-size: 14px; }
+.ghost.sm { padding: 6px 12px; font-size: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 10px; padding: 8px 10px; background: var(--card2); border-radius: 10px; font-size: 13px; color: var(--muted); }
+.facts b { color: var(--text); font-weight: 700; margin-right: 4px; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+.tscroll .bt { min-width: 420px; }
+.bt { font-size: 14px; }
+.more-years { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.delta { font-size: 13px; }
+.lbl { font-size: 13px; }
+.q, .tr .why, .feed .note, .orders .why { font-size: 13px; }
+.cond-sum { font-size: 14px; }
+@media (max-width: 480px) {
+  .app { padding: 10px 10px 32px; }
+  .card { padding: 14px 12px; border-radius: 16px; }
+  .num input { width: 72px; }
+  .live-top { gap: 14px; }
+  .crow { padding: 8px; padding-right: 38px; }
+  .fsel { flex-basis: 100%; }
+}
+@media (min-width: 1180px) and (max-width: 1400px) { .lab-grid { grid-template-columns: 400px minmax(0, 1fr); } }

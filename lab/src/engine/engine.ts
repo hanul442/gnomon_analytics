@@ -118,7 +118,19 @@ export const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return se
 export const needsFlow = (c: Config) => c.rank.some((r) => r.k === 'frn' || r.k === 'inst') || c.filters.some((f) => f.k === 'frn' || f.k === 'inst');
 
 /** 그날 종목 범위(row 번호), 거래대금 많은 순. */
+const rangeKey = new WeakMap<RangeCfg, string>();
 export function rangeRows(m: Market, t: number, r: RangeCfg): number[] {
+  let rk = rangeKey.get(r);
+  if (!rk) { rk = JSON.stringify(r); rangeKey.set(r, rk); }
+  const key = `${rk}@${t}`;
+  const hit = m.lists.get(key);
+  if (hit) return hit;
+  if (m.lists.size > 30000) m.lists.clear();
+  const l = rangeRowsNow(m, t, r);
+  m.lists.set(key, l);
+  return l;
+}
+function rangeRowsNow(m: Market, t: number, r: RangeCfg): number[] {
   const d = t - m.A;
   if (d < 0 || t > m.B || t < m.warm() - 1) return [];
   const tv = feature(m, 'tv', r.tvDays), vol = feature(m, 'vol', 60), cap = r.capMin || r.capMax ? feature(m, 'cap', 0) : null;

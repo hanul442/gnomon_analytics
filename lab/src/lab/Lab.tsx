@@ -1,16 +1,17 @@
 // 랩실: 조건을 고르고, 과거 장을 하루씩 재생하며 계좌가 움직이는 모습을 봐요. 전체 시험은 모든 시작일로 9일 대회를 돌려요.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Market } from '../engine/data';
-import { CURRENT_RULE, FILTERS, RANKS, SIGNALS, run, type Config, type DayState } from '../engine/engine';
+import { CURRENT_RULE, run, upgrade, type Config, type DayState } from '../engine/engine';
 import { Chart } from '../ui/Chart';
 import { DotOrb, type OrbState } from '../ui/DotOrb';
 import { dashed, dot, pct, qty, signedWon, toNum, tone, won } from '../ui/format';
+import { Num } from '../ui/Num';
 import { Builder } from './Builder';
 import { LiveScore } from './LiveScore';
 import { GradeBook } from './GradeBook';
 
 const KEY = 'gnomon-lab:config';
-export const loadConfig = (): Config => { try { const c = JSON.parse(localStorage.getItem(KEY) ?? ''); return { ...CURRENT_RULE, ...c }; } catch { return CURRENT_RULE; } };
+export const loadConfig = (): Config => { try { return upgrade(JSON.parse(localStorage.getItem(KEY) ?? '')); } catch { return CURRENT_RULE; } };
 const saveConfig = (c: Config) => localStorage.setItem(KEY, JSON.stringify(c));
 export const TRADE_KEY = 'gnomon-lab:trade-config';
 
@@ -18,22 +19,12 @@ const WINDOWS = [9, 20, 60, 250];
 const SPEEDS = [1, 2, 4, 8];
 const ORB: Record<DayState, OrbState> = { 'rest-regime': 'breathing', 'rest-pause': 'breathing', 'rest-halt': 'breathing', scan: 'searching', none: 'listening', full: 'working', end: 'composing' };
 
-export function summary(c: Config) {
-  const bits = [RANKS.find((r) => r.id === c.rank)!.label.replace(/\(.*\)/, ''), `상위 ${c.universe}`];
-  for (const f of c.filters) bits.push(FILTERS.find((x) => x.id === f)!.label.replace(/\(.*\)/, ''));
-  if (c.signals.length) bits.push(c.signals.map((s) => SIGNALS.find((x) => x.id === s)!.label).join('·') + (c.signalDays > 1 ? ' 3일 안' : ''));
-  if (c.regime) bits.push('60일선');
-  bits.push(`${c.hold}일 보유`, `손절 ${Math.round(c.stop * 100)}%`, `위험 ${c.risk * 100}%`);
-  if (!c.brakes) bits.push('브레이크 끔'); else if ((c.halt ?? 0.05) !== 0.05) bits.push(`누적 -${Math.round((c.halt ?? 0.05) * 100)}%에서 멈춤`);
-  return bits.join(' · ');
-}
-
-export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: number[]; onLoadAll: () => void; onSend: () => void }) {
+export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {
   const [c, setC] = useState<Config>(loadConfig);
   const [capital, setCapital] = useState(10_000_000);
-  const [win, setWin] = useState(9);
-  const [lo, hi] = m.span();
-  const firstStart = Math.max(lo + 1, m.meta.from + 1);
+  const [win, setWin] = useState(() => (c.window > 0 ? c.window : 9));
+  const [, hi] = m.span();
+  const firstStart = Math.min(m.warm() + 1, hi);
   const lastStart = Math.max(firstStart, hi - win + 1);
   // 처음 열 때는 이 조건으로 실제로 사고판 가장 최근 대회를 보여 줘요(쉬기만 한 대회는 볼 게 없어서)
   const [start, setStart] = useState(() => {
@@ -77,10 +68,10 @@ export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: n
   return (
     <main className="lab lab-grid">
       <aside className="side">
-        <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} />
+        <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} sectors={m.meta.sectors ?? []} span={[m.cal[firstStart], m.cal[hi]]} />
       </aside>
       <div className="live-area">
-        <LiveScore m={m} c={c} onLoadAll={onLoadAll} canLoadAll={m.years.size < allYears.length} />
+        <LiveScore m={m} c={c} more={<MoreYears m={m} allYears={allYears} onLoad={onLoad} />} />
       </div>
       <div className="stage">
       <section className="hero card">
@@ -114,7 +105,8 @@ export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: n
             <input type="date" value={dashed(m.cal[s])} min={dashed(m.cal[firstStart])} max={dashed(m.cal[lastStart])} onChange={(e) => e.target.value && setStart(m.indexOf(toNum(e.target.value)))} />
           </label>
           <button className="ghost" onClick={random}>🎲 아무 날</button>
-          <div className="seg small">{WINDOWS.map((w) => <button key={w} className={w === win ? 'on' : ''} onClick={() => setWin(w)}>{w === 9 ? '9일 대회' : w === 250 ? '1년' : `${w}일`}</button>)}</div>
+          <div className="seg small">{WINDOWS.map((w) => <button key={w} className={w === win ? 'on' : ''} onClick={() => setWin(w)}>{w === 9 ? '9일' : w === 250 ? '1년' : `${w}일`}</button>)}</div>
+          <Num label="재생 길이" value={win} unit="거래일" min={1} max={2000} onChange={(v) => setWin(Math.round(v))} />
         </div>
       </section>
 
@@ -176,3 +168,19 @@ export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: n
   );
 }
 
+/** 더 오래된 해 불러오기. 받을 크기를 미리 보여 줘요. */
+function MoreYears({ m, allYears, onLoad }: { m: Market; allYears: number[]; onLoad: (years: number[]) => void }) {
+  const have = [...m.years].sort();
+  if (have.length >= allYears.length) return <p className="hint">{have[0]}년부터 {have.at(-1)}년까지 다 불러왔어요(첫 1년은 지표 계산용).</p>;
+  const last = allYears.at(-1)!;
+  const opts = [6, 11].map((n) => allYears.filter((y) => y > last - n)).filter((ys) => ys.length > have.length);
+  return (
+    <div className="more-years">
+      <p className="hint">지금은 {have[0]}년부터 불러왔어요(첫 1년은 지표 계산용이라 시험은 {have[0] + 1}년부터). 더 긴 기간을 보려면:</p>
+      <div className="chips">
+        {opts.map((ys) => { const add = ys.filter((y) => !m.years.has(y)); return <button type="button" key={ys[0]} className="chip" onClick={() => onLoad(ys)}>{ys[0] + 1}년부터 (+{m.mb(add).toFixed(0)}MB)</button>; })}
+      </div>
+      <p className="hint">폰에서는 10년치가 무거울 수 있어요. 그럴 땐 시험 기간을 짧게 골라 주세요.</p>
+    </div>
+  );
+}

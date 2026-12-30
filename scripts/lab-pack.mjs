@@ -139,4 +139,10 @@ const meta = {
   chunks,
 };
 await writeFile(join(OUT, 'meta.json'), JSON.stringify(meta));
+{ // 마지막 해에 거래된 종목을 시장별로 세어 봐요(시장 모름 = 상장폐지·우선주 등)
+  const last = chunks.at(-1), cnt = [0, 0, 0], unk = [];
+  const lastIds = new Set(); for (let si = 0; si < stocks.length; si++) if (stocks[si].last >= T - 5) lastIds.add(si);
+  for (const si of lastIds) { const mk = meta.market[si]; cnt[mk]++; if (!mk && unk.length < 25) unk.push(`${symbols[si]} ${meta.names[si]}`); }
+  log('trading in the last week by market (unknown, KOSPI, KOSDAQ):', cnt.join(' / '), '· unknown e.g.', unk.join(', '), '· last chunk stocks', last?.nStocks);
+}
 log('done', chunks.length, 'files', (chunks.reduce((x, c) => x + c.bytes, 0) / 1e6).toFixed(1), 'MB');

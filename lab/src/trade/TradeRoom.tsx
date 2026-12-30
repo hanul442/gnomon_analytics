@@ -2,18 +2,20 @@
 // 키움 모의투자는 연결 자리, 실전은 잠금. 해커톤 시험은 랩실에서, 개인 운용은 여기서 — 둘을 섞지 않아요.
 import { useMemo, useState } from 'react';
 import type { Market } from '../engine/data';
-import { candidates, FEE, SLIP, run, type Config } from '../engine/engine';
+import { candidates, FEE, run, slipOf, upgrade, type Config } from '../engine/engine';
+import { indexMA } from '../engine/features';
 import { Chart } from '../ui/Chart';
 import { DotOrb } from '../ui/DotOrb';
 import { dashed, dot, pct, qty, signedWon, toNum, tone, won } from '../ui/format';
-import { loadConfig, summary, TRADE_KEY } from '../lab/Lab';
+import { loadConfig, TRADE_KEY } from '../lab/Lab';
+import { summary } from '../lab/describe';
 import { BROKERS } from './broker';
 import type { BrokerId, OrderPlan } from './broker/types';
 
 const ACC = 'gnomon-lab:paper';
 interface Account { start: number; capital: number } // start = 시작 거래일(yyyymmdd)
 
-const readConfig = (): Config => { try { const s = localStorage.getItem(TRADE_KEY); return s ? { ...loadConfig(), ...JSON.parse(s) } : loadConfig(); } catch { return loadConfig(); } };
+const readConfig = (): Config => { try { const s = localStorage.getItem(TRADE_KEY); return s ? upgrade(JSON.parse(s)) : loadConfig(); } catch { return loadConfig(); } };
 const readAcc = (): Account | null => { try { return JSON.parse(localStorage.getItem(ACC) ?? 'null'); } catch { return null; } };
 
 export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }) {
@@ -37,14 +39,15 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
   // 내일(다음 거래일) 할 일: 사기는 오늘 장 마감 신호, 팔기는 보유일 다 찬 종목
   const orders: OrderPlan[] = useMemo(() => {
     const out: OrderPlan[] = [];
-    const picks = last ? last.next.picks : acc ? [] : (c.regime && !(m.KC[hi] > m.KMA60[hi]) ? [] : candidates(m, hi, c).slice(0, c.slots));
-    const w = Math.min(c.cap, c.risk / c.stop);
+    const idx = c.regime.idx === 2 ? m.QC : m.KC;
+    const picks = last ? last.next.picks : acc ? [] : (c.regime.on && !(idx[hi] > indexMA(m, c.regime.idx, c.regime.n)[hi]) ? [] : candidates(m, hi, c).slice(0, c.slots));
+    const w = c.weight === 'risk' && c.stop > 0 && c.stop < 1 ? Math.min(c.cap, c.risk / c.stop) : Math.min(c.cap, 1 / c.slots);
     for (const id of picks) {
-      const px = m.C(id, hi) * (1 + SLIP);
+      const px = m.C_(id, hi) * (1 + slipOf(c.cost));
       const q = Math.floor((w * equity) / (px * (1 + FEE)));
-      if (q >= 1) out.push({ day: m.cal[hi], side: 'buy', symbol: m.sym(id), name: m.name(id), qty: q, why: `내일 시가 매수 · 손절 -${Math.round(c.stop * 100)}%` });
+      if (q >= 1) out.push({ day: m.cal[hi], side: 'buy', symbol: m.sym(id), name: m.name(id), qty: q, why: `내일 시가 매수${c.stop > 0 ? ` · 손절 -${Math.round(c.stop * 100)}%` : ''}${c.buySplit > 1 ? ` · ${c.buySplit}번 나눠 사기 중 첫 번째` : ''}` });
     }
-    if (r) for (const h of r.holdings) if (hi + 1 - h.t + 1 >= c.hold) out.push({ day: m.cal[hi], side: 'sell', symbol: m.sym(h.id), name: m.name(h.id), qty: h.qty, why: `보유 ${c.hold}일 채움 · 내일 종가` });
+    if (r) for (const h of r.holdings) if (c.hold > 0 && hi + 1 - h.t + 1 >= c.hold) out.push({ day: m.cal[hi], side: 'sell', symbol: m.sym(h.id), name: m.name(h.id), qty: h.qty, why: `보유 ${c.hold}일 채움 · 내일 종가` });
     return out;
   }, [last, acc, r, c, m, hi, equity]);
 

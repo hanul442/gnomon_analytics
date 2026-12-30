@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { Market } from '../engine/data';
 import type { Config } from '../engine/engine';
 import { gradeBook } from '../engine/grade';
+import { rangeText } from './describe';
 import { dot } from '../ui/format';
 
 export function GradeBook({ m, t, c }: { m: Market; t: number; c: Config }) {
@@ -13,7 +14,7 @@ export function GradeBook({ m, t, c }: { m: Market; t: number; c: Config }) {
   return (
     <section className="card">
       <h2>종목 성적표 <small className="tag">임시</small></h2>
-      <p className="hint">{dot(m.cal[t])} 장 마감, 거래대금 상위 {c.universe}종목. {c.filters.length + c.signals.length >= 3 ? '고른 조건' : '모든 조건(고른 조건이 3개보다 적어서)'}을 몇 개 맞췄는지로 점수를 매겼어요. 등급이 실제로 수익을 가르는지는 확인 중이라 계산식은 바뀔 수 있어요.</p>
+      <p className="hint">{dot(m.cal[t])} 장 마감, {rangeText(c)} {book.length.toLocaleString('ko-KR')}종목. {c.filters.length + c.signals.length >= 3 ? '고른 조건' : '기본 점검 18가지(고른 조건이 3개보다 적어서)'}을 몇 개 맞췄는지로 점수를 매겼어요. 등급이 실제로 수익을 가르는지는 확인 중이라 계산식은 바뀔 수 있어요.</p>
       <p className="grades">{['S', 'A', 'B', 'C', 'D', 'E', 'F'].map((g) => <span key={g} className={`g g-${g}`}>{g} {counts[g] ?? 0}</span>)}</p>
       <ul className="book">
         {book.slice(0, more ? 100 : 15).map((g) => (

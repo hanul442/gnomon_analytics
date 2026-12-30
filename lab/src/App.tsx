@@ -6,7 +6,8 @@ import { TradeRoom } from './trade/TradeRoom';
 import { DotOrb } from './ui/DotOrb';
 
 type Tab = 'lab' | 'trade';
-const RECENT = 5; // 처음엔 최근 5년(2022~)만 받아요
+// 처음엔 최근 몇 해만 받아요(첫해는 지표 계산용, 시험은 그다음 해부터). 폰(좁은 화면)은 3년, PC는 4년.
+const RECENT = typeof window !== 'undefined' && window.innerWidth < 700 ? 3 : 4;
 
 export function App() {
   const [tab, setTab] = useState<Tab>(() => (location.hash === '#trade' ? 'trade' : 'lab'));
@@ -45,13 +46,14 @@ export function App() {
         <div className="loading">
           <DotOrb state="searching" className="orb-md" />
           <p>과거 장 데이터 받는 중{progress[1] ? ` ${progress[0]}/${progress[1]}` : ''}</p>
+          <p className="hint">전 종목 {RECENT}년치(약 {market ? market.mb(market.meta.chunks.map((c) => c.year).slice(-RECENT)).toFixed(0) : '-'}MB)라 처음엔 조금 걸려요.</p>
         </div>
       )}
       {ready && market && (tab === 'lab'
-        ? <Lab key={loaded} m={market} allYears={allYears} onLoadAll={() => load(allYears)} onSend={() => setTab('trade')} />
+        ? <Lab key={loaded} m={market} allYears={allYears} onLoad={load} onSend={() => setTab('trade')} />
         : <TradeRoom key={loaded} m={market} onOpenLab={() => setTab('lab')} />)}
       <footer className="foot">
-        과거 데이터로 돌린 결과예요. 앞으로도 같다는 보장은 없어요. 데이터 {market ? `${market.date(market.meta.partial ? market.T - 2 : market.T - 1)} 장 마감까지` : ''} · <a href="./third-party-notices.txt">함께 쓴 코드·글꼴</a>
+        과거 데이터로 돌린 결과예요. 앞으로도 같다는 보장은 없어요. 데이터 {market ? `${market.date(market.meta.partial ? market.T - 2 : market.T - 1)} 장 마감까지` : ''}{market?.meta.extraAsOf ? ` · 업종·시총·관리종목 ${market.meta.extraAsOf} 목록` : ''} · <a href="./third-party-notices.txt">함께 쓴 코드·글꼴</a>
       </footer>
     </div>
   );

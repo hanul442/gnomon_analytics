@@ -60,6 +60,8 @@ export class Market {
   /** 지표 보관함(조건이 바뀌어도 같은 지표는 다시 안 계산해요). */
   cache = new Map<string, Float32Array | Uint8Array>();
   cacheBytes = 0;
+  /** 그날 종목 범위 목록 보관함(무작위 상대 팀이 같은 목록을 수천 번 써서). */
+  lists = new Map<string, number[]>();
   version = 0;
 
   constructor(meta: Meta) {
@@ -122,7 +124,7 @@ export class Market {
       this.years.add(ch.year);
     }
     Object.assign(this, { A: A2, B: B2, D: D2, R: R2, ids: ids2, rowOf: rowOf2, O, H, L, C, V, age, ev, lastBar, flowRow: flowRow2, FN, IN });
-    this.cache.clear(); this.cacheBytes = 0; this.version++;
+    this.cache.clear(); this.cacheBytes = 0; this.lists.clear(); this.version++;
   }
 
   /** 계산한 지표를 보관해요. 너무 커지면 오래된 것부터 버려요. */
