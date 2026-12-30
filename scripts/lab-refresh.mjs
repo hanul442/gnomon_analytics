@@ -64,7 +64,6 @@ await pool(pick, 8, async (sym) => {
   // 캐시가 오래돼서 최근 30개 봉으로 이어지지 않으면 10년치를 다시 받아요
   const gap = !old.length || old.at(-1)[0] < (recentDays[5] ?? 0);
   let add = await chart(sym, gap ? 2700 : 30);
-  if (gap) { await writeFile(p, JSON.stringify(add)); refetched++; updated++; return; }
   // 캐시의 마지막 날은 장 중에 받은 값일 수 있어서 비교에서 빼요
   const byDay = new Map(old.slice(0, -1).map((b) => [b[0], b[4]]));
   const off = add.some((b) => byDay.has(b[0]) && Math.abs(b[4] / byDay.get(b[0]) - 1) > 0.01);
