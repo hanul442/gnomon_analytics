@@ -120,12 +120,17 @@ addEntries('h1_hi_rt', 'h1', ['hi_rt'], 0.01);
 addEntries('h1_any', 'h1', ['hi_rt', 'mid_rt', 'hi_bo', 'mid_bo'], 0.01);
 addEntries('h4_hi_rt', 'h4', ['hi_rt'], 0.015);
 addEntries('h4_any', 'h4', ['hi_rt', 'mid_rt', 'hi_bo', 'mid_bo'], 0.015);
+{ // random boost timing with the hourly 'any setup' frequency per stock
+  const m = new Map();
+  for (const [sym, h] of H) { const n = entries.h1_any.get(sym).size, keys = h.h1.K, sset = new Set(); const p = n / keys.length; for (const k of keys) if (rnd() < p) sset.add(k); m.set(sym, sset); }
+  entries.rand = m;
+}
 log('setups');
 
 // ---------- contest engine on hourly bars
 const startIdx = []; for (let t = Math.max(tFrom + 1, 1); t + WINDOW - 1 < T; t++) if (cal[t] >= firstDay && cal[t + WINDOW - 1] <= lastDay && hoursOf.has(cal[t])) startIdx.push(t);
 function contest(vr, s) {
-  let cash = 1, pos = [], prevEq = 1, pausedDay = -1, trades = 0;
+  let cash = 1, pos = [], prevEq = 1, pausedDay = -1, trades = 0, boosts = 0;
   const lastPx = new Map();
   const end = s + WINDOW - 1;
   for (let t = s; t <= end; t++) {
@@ -133,7 +138,10 @@ function contest(vr, s) {
     const eqOpen = cash + pos.reduce((a, p) => a + p.q * (lastPx.get(p.sym) ?? p.px), 0);
     const draw = eqOpen - 1;
     const canBuy = t !== pausedDay && draw > -0.05 && KC[t - 1] > KMA60[t - 1];
-    const w = Math.min(CAP, RISK / vr.stop) * (draw <= -0.03 ? 0.5 : 1);
+    const scale = draw <= -0.03 ? 0.5 : 1, cap = vr.cap ?? CAP;
+    const w = Math.min(CAP, (vr.risk ?? RISK) / vr.stop) * scale;
+    const wBoost = vr.boost ? Math.min(cap, (vr.boostRisk) / vr.stop) * scale : 0;
+    const bEnt = vr.boost ? entries[vr.boost] : null;
     const cands = canBuy ? (lists[vr.list].get(t - 1) ?? []) : [];
     const ent = vr.entry === 'daily' ? null : vr.entry.startsWith('rand') ? null : entries[vr.entry];
     for (let ki = 0; ki < keys.length; ki++) {
@@ -151,6 +159,23 @@ function contest(vr, s) {
           cash -= amt; pos.push({ sym, q: amt * (1 - FEE) / px, px, stop: px * (1 - vr.stop) }); trades++;
         }
       }
+      // mixed: a setup on a stock already held tops it up to the boosted weight once; a setup on a candidate
+      // not yet held buys it at the boosted weight when a slot is free
+      if (bEnt) {
+        for (const p of pos) {
+          if (p.boosted || !bEnt.get(p.sym)?.has(key) || !(t !== pausedDay && draw > -0.05)) continue;
+          const h = H.get(p.sym), i = h.idx.get(key); if (i === undefined) continue;
+          const amt = Math.min(cash, Math.max(0, wBoost - w) * eqOpen); if (amt <= 0.001) continue;
+          const px = h.h1.O[i] * (1 + SLIP); cash -= amt; p.q += amt * (1 - FEE) / px; p.boosted = true; boosts++;
+        }
+        for (const sym of cands) {
+          if (pos.length >= SLOTS) break;
+          if (pos.some((p) => p.sym === sym) || !bEnt.get(sym)?.has(key)) continue;
+          const h = H.get(sym), i = h.idx.get(key); if (i === undefined) continue;
+          const amt = Math.min(cash, wBoost * eqOpen); if (amt <= 0.001) continue;
+          const px = h.h1.O[i] * (1 + SLIP); cash -= amt; pos.push({ sym, q: amt * (1 - FEE) / px, px, stop: px * (1 - vr.stop), boosted: true }); trades++; boosts++;
+        }
+      }
       // stops on this bar
       const keep = [];
       for (const p of pos) {
@@ -166,7 +191,7 @@ function contest(vr, s) {
     prevEq = eq;
   }
   for (const p of pos) cash += p.q * (lastPx.get(p.sym) ?? p.px) * (1 - SLIP) * (1 - FEE - TAX);
-  return { ret: cash - 1, kospi: KC[end] / KC[s - 1] - 1, trades };
+  return { ret: cash - 1, kospi: KC[end] / KC[s - 1] - 1, trades, boosts };
 }
 // how often the setup fires on a candidate's bar, to match the random-timing check
 function freq(list, name) {
@@ -177,9 +202,28 @@ function freq(list, name) {
 const variants = [];
 for (const list of ['tf', 'tr']) for (const stop of [0.07, 0.1]) {
   variants.push({ list, stop, entry: 'daily' });
-  for (const e of Object.keys(entries)) { variants.push({ list, stop, entry: e }); variants.push({ list, stop, entry: `rand:${e}`, p: freq(list, e) }); }
+  for (const e of Object.keys(entries).filter((x) => x !== 'rand')) { variants.push({ list, stop, entry: e }); variants.push({ list, stop, entry: `rand:${e}`, p: freq(list, e) }); }
+}
+// mixed variants (한서님 12/30 "섞어서 돌려"): buy the trend + foreign-flow list each morning as today, and put more
+// weight on names where the setup fires. Within the 2% account-risk cap: base 1% -> 1.5% or 2%, base 1.33% -> 2%.
+// Above the cap (marked): base 2% (one stock at most 20%) -> 3% or 4% on a setup, that stock up to 40%.
+const mixVariants = [];
+const SCHEMES = [
+  { tag: '위험 1% → 신호 때 1.5%', risk: 0.01, boostRisk: 0.015 },
+  { tag: '위험 1% → 신호 때 2%', risk: 0.01, boostRisk: 0.02 },
+  { tag: '위험 1.33% → 신호 때 2%', risk: 0.0133, boostRisk: 0.02 },
+  { tag: '위험 2% → 신호 때 3%(상한 넘음)', risk: 0.02, boostRisk: 0.03, cap: 0.4 },
+  { tag: '위험 2% → 신호 때 4%(상한 넘음)', risk: 0.02, boostRisk: 0.04, cap: 0.4 },
+];
+for (const stop of [0.07, 0.1]) {
+  mixVariants.push({ list: 'tf', stop, entry: 'daily', risk: 0.01, mixTag: '지금 규칙, 위험 1%' });
+  mixVariants.push({ list: 'tf', stop, entry: 'daily', risk: 0.0133, mixTag: '지금 규칙, 위험 1.33%' });
+  mixVariants.push({ list: 'tf', stop, entry: 'daily', risk: 0.02, mixTag: '지금 규칙, 위험 2%' });
+  for (const b of Object.keys(entries).filter((x) => x !== 'rand')) for (const sc of SCHEMES) mixVariants.push({ list: 'tf', stop, entry: 'daily', boost: b, risk: sc.risk, boostRisk: sc.boostRisk, cap: sc.cap, mixTag: sc.tag });
+  for (const sc of SCHEMES) mixVariants.push({ list: 'tf', stop, entry: 'daily', boost: 'rand', risk: sc.risk, boostRisk: sc.boostRisk, cap: sc.cap, mixTag: sc.tag });
 }
 const LIST = { tf: '추세+외국인 20일(상위 100)', tr: '추세 조합(상위 300)' };
+const BOOST = { h1_hi_rt: '1시간봉 조합(고점 지지)', h1_any: '1시간봉 조합 4가지', h4_hi_rt: '4시간봉 조합(고점 지지)', h4_any: '4시간봉 조합 4가지', rand: '무작위 시간(1시간봉 조합 4가지와 같은 횟수)' };
 const ENTRY = { daily: '다음 날 아침에 바로(지금 규칙)', h1_hi_rt: '1시간봉 조합(마더 고점 지지)', h1_any: '1시간봉 조합 4가지 아무거나', h4_hi_rt: '4시간봉 조합(마더 고점 지지)', h4_any: '4시간봉 조합 4가지 아무거나' };
 const nameOf = (v) => (v.entry.startsWith('rand:') ? `무작위 시간에 사기(${ENTRY[v.entry.slice(5)]}와 같은 횟수)` : ENTRY[v.entry]);
 const tstat = (rows) => { const pts = []; let next = -1; for (const r of rows) if (r.s >= next) { pts.push(r.ret - r.kospi); next = r.s + WINDOW; } const m = mean(pts), d = sd(pts); return pts.length > 2 && d > 0 ? m / (d / Math.sqrt(pts.length)) : NaN; };
@@ -191,6 +235,12 @@ for (const v of variants) {
   const byYear = {}; for (const r of rows) { const y = String(Math.floor(r.d / 10000)); (byYear[y] ??= []).push(r.ret); }
   out.push({ ...v, name: nameOf(v), n: rows.length, mean: mean(rows.map((r) => r.ret)), kospi: mean(rows.map((r) => r.kospi)), beat: rows.filter((r) => r.ret > r.kospi).length / rows.length, lossOver5: rows.filter((r) => r.ret <= -0.05).length / rows.length, noTrade: rows.filter((r) => r.trades === 0).length / rows.length, trades: mean(rows.map((r) => r.trades)), t: tstat(rows), byYear: Object.fromEntries(Object.entries(byYear).map(([y, a]) => [y, mean(a)])), ...chain(rows) });
 }
+const mixOut = [];
+for (const v of mixVariants) {
+  const rows = startIdx.map((s) => ({ s, d: cal[s], ...contest(v, s) }));
+  const byYear = {}; for (const r of rows) { const y = String(Math.floor(r.d / 10000)); (byYear[y] ??= []).push(r.ret); }
+  mixOut.push({ ...v, n: rows.length, mean: mean(rows.map((r) => r.ret)), kospi: mean(rows.map((r) => r.kospi)), beat: rows.filter((r) => r.ret > r.kospi).length / rows.length, lossOver5: rows.filter((r) => r.ret <= -0.05).length / rows.length, p10: [...rows.map((r) => r.ret)].sort((a, b) => a - b)[Math.floor(rows.length * 0.1)], boosts: mean(rows.map((r) => r.boosts)), boostTotal: rows.filter((r) => r.s % WINDOW === startIdx[0] % WINDOW).reduce((a, r) => a + r.boosts, 0), t: tstat(rows), byYear: Object.fromEntries(Object.entries(byYear).map(([y, a]) => [y, mean(a)])), ...chain(rows) });
+}
 log('contests', startIdx.length);
 const pc = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const years = [...new Set(out.flatMap((o) => Object.keys(o.byYear)))].sort();
@@ -199,8 +249,13 @@ const md = [`# 시간봉 진입 9일 대회 백테스트 (${new Date().toISOStri
   `| 후보 | 손절 | 진입 | 9일 평균 | 코스피 | 코스피 이긴 비율 | -5%↓ | 매매 없는 대회 | 대회당 매수 | ${years.map((y) => `${y} 평균`).join(' | ')} | t | 연환산 | 낙폭 |`,
   `| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ${years.map(() => '---:').join(' | ')} | ---: | ---: | ---: |`,
   ...out.map((o) => `| ${LIST[o.list]} | ${Math.round(o.stop * 100)}% | ${o.name} | ${pc(o.mean)} | ${pc(o.kospi)} | ${pc(o.beat)} | ${pc(o.lossOver5)} | ${pc(o.noTrade)} | ${o.trades.toFixed(1)} | ${years.map((y) => pc(o.byYear[y])).join(' | ')} | ${Number.isFinite(o.t) ? o.t.toFixed(1) : '-'} | ${pc(o.cagr)} | ${pc(o.dd)} |`), ''];
+md.push('## 섞기: 아침에 지금 규칙대로 사고, 조합 신호가 뜬 종목은 비중을 늘리기 (추세+외국인 후보)', '',
+  `변형 ${mixVariants.length}개. '신호 때 비중 늘린 횟수'는 대회당 평균이고, 겹치지 않는 대회만 센 3년 합계도 같이 적었어요. '무작위 시간'은 같은 횟수로 아무 때나 비중을 늘린 경우라, 조합 신호가 이것보다 나아야 신호 덕이에요. 상한 넘음은 거래당 위험 2% 약속을 넘는 변형이에요.`, '',
+  `| 손절 | 신호 | 비중 방식 | 9일 평균 | 하위 10% | -5%↓ | 코스피 이긴 비율 | 비중 늘린 횟수(대회당) | 3년 합계 | ${years.map((y) => `${y}`).join(' | ')} | t | 연환산 | 낙폭 |`,
+  `| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ${years.map(() => '---:').join(' | ')} | ---: | ---: | ---: |`,
+  ...mixOut.map((o) => `| ${Math.round(o.stop * 100)}% | ${o.boost ? BOOST[o.boost] : '-'} | ${o.mixTag} | ${pc(o.mean)} | ${pc(o.p10)} | ${pc(o.lossOver5)} | ${pc(o.beat)} | ${o.boosts.toFixed(2)} | ${o.boostTotal} | ${years.map((y) => pc(o.byYear[y])).join(' | ')} | ${Number.isFinite(o.t) ? o.t.toFixed(1) : '-'} | ${pc(o.cagr)} | ${pc(o.dd)} |`), '');
 await mkdir(OUT, { recursive: true });
 await writeFile(join(OUT, 'intraday-contest.md'), md.join('\n') + '\n');
-await writeFile(join(OUT, 'intraday-contest.json'), JSON.stringify({ method: 'gnm-hackathon-intraday-contest-v1', contests: startIdx.length, variants: out }));
+await writeFile(join(OUT, 'intraday-contest.json'), JSON.stringify({ method: 'gnm-hackathon-intraday-contest-v2', contests: startIdx.length, variants: out, mix: mixOut }));
 console.log(md.join('\n'));
 log('done');
