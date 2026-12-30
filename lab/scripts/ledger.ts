@@ -16,7 +16,7 @@ await loadYears(m, years, async (f) => { const b = await readFile(join(dir, f));
 const [, hi] = m.span(), today = meta.cal[hi];
 const readJson = async <T>(f: string, d: T): Promise<T> => { try { return JSON.parse(await readFile(join(book, f), 'utf8')) as T; } catch { return d; } };
 
-interface Acc { id: string; name: string; source: 'preset' | 'auto' | 'mine'; added: number; config: Config; capital: number; note?: string }
+interface Acc { id: string; name: string; source: 'preset' | 'auto' | 'mine'; added: number; config: Config; capital: number; note?: string; night?: string }
 const accs = await readJson<Acc[]>('accounts.json', []);
 // 처음: 기본 5개(12월 30일 장 마감에 시작 → 다음 거래일 아침 첫 매매)
 for (const id of ['current', 'trendAll', 'boxIn', 'pull', 'combo']) {
@@ -26,14 +26,17 @@ for (const id of ['current', 'trendAll', 'boxIn', 'pull', 'combo']) {
 }
 // 자동으로 찾은 상위 전략: 운 선을 넘은 것만, 들어온 날 장 마감부터(지난 날로 거슬러 올리지 않아요)
 const night = await readJson<{ built: string; luck: number; top: { c: Config; score: number; a: number; b: number }[] } | null>('search/latest.json', null);
-if (night) {
+if (night && !accs.some((a) => a.night === night.built)) { // 같은 밤 결과는 한 번만
   const have = new Set(accs.map((a) => JSON.stringify(a.config)));
   let k = accs.filter((a) => a.source === 'auto').length;
+  // 운 선을 넘은 게 드물어서, 두 구간 모두 플러스인 상위(밤마다 최대 10개)도 실제 장에서 시험해요. 운 선 아래는 이름에 표시해요.
+  let tonight = 0;
   for (const f of night.top) {
-    if (k >= MAX_AUTO) break;
-    if (!(f.score > night.luck) || have.has(JSON.stringify(f.c))) continue;
+    if (k >= MAX_AUTO || tonight >= 10) break;
+    if (!(f.score > 0) || have.has(JSON.stringify(f.c))) continue;
+    tonight++;
     k++; have.add(JSON.stringify(f.c));
-    accs.push({ id: `a-${today}-${k}`, name: `자동 찾기 #${k}`, source: 'auto', added: today, config: f.c, capital: CAPITAL, note: `${night.built.slice(0, 10)} 밤 찾기 · 2023 전 ${(f.a * 100).toFixed(2)}% · 2023~ ${(f.b * 100).toFixed(2)}%(9일 평균)` });
+    accs.push({ id: `a-${today}-${k}`, name: `자동 찾기 #${k}${f.score > night.luck ? '' : ' (운 선 아래)'}`, source: 'auto', added: today, night: night.built, config: f.c, capital: CAPITAL, note: `${night.built.slice(0, 10)} 밤 찾기 · 2023 전 ${(f.a * 100).toFixed(2)}% · 2023~ ${(f.b * 100).toFixed(2)}%(9일 평균)` });
   }
 }
 // 한서님이 직접 만든 전략(사이트 저장 공간): 올린 날 장 마감부터, 들어올 때 전략을 고정해요.
