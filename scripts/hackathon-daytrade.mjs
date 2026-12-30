@@ -262,12 +262,12 @@ const md = [`# 단타·스윙 차트 기법 검사 (${new Date().toISOString().s
   ...[['종가 베팅 +5~29%', cbContest], ['무작위 5종목 종가→시가', rndContest], ['코스피 보유', kospiContest]].flatMap(([lab, c]) => ['pre', 'post'].map((p) => `| ${lab} | ${p === 'pre' ? '2017~2022' : '2023~'} | ${c[p].n} | ${pc(c[p].mean)} | ${pc(c[p].lose5)} | ${pc(c[p].worst)} | ${pc(c[p].best)} | ${pc(c[p].cagr)} | ${pc(c[p].dd)} | ${f1(c[p].t)} |`)), '',
   `종가 베팅 종목이 하나라도 있는 날은 전체의 ${pc(cbContest.active)}예요.`, ''];
 md.push(...mdB);
-await mkdir(OUT, { recursive: true });
-await writeFile(join(OUT, 'daytrade.md'), md.join('\n') + '\n');
 md.splice(md.indexOf(`## B. 1~3일 스윙 (일봉 ${cal[261]}~${cal[T - 5]}, 상장폐지 포함, 그날 거래대금 상위 300종목)`), 0,
   '### 5분봉으로 15:15에 판단한 종가 베팅 (다음 날 첫 봉 시가에 매도)', '',
   '| 방식 | 건수 | 거래일 | 거래당 평균 | 이긴 비율 | 코스피 대비 | t(수익) |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...['ovn_all', 'cb1515', 'cb1515_at1515'].map((k) => { const s = stat(`A|${k}`); return s ? `| ${A[k]} | ${s.n} | ${s.days} | ${pc(s.mean)} | ${pc(s.hit)} | ${pc(s.ex)} | ${f1(s.tRet)} |` : `| ${A[k]} | 0 | | | | | |`; }), '');
+await mkdir(OUT, { recursive: true });
+await writeFile(join(OUT, 'daytrade.md'), md.join('\n') + '\n');
 const dump = {}; for (const k of Object.keys(accs)) { const p = k.split('|'); dump[k] = p[0] === 'B' ? swingRow(p[1], +p[2], p[3]) : p[0] === 'C' ? cbRow(p[1], p[2]) : stat(k); }
 dump.contest = { cbContest, rndContest, kospiContest, cbYear: Object.fromEntries(Object.entries(cbYear).map(([y, x]) => [y, { n: x.length, mean: mean(x) }])) };
 await writeFile(join(OUT, 'daytrade.json'), JSON.stringify({ method: 'gnm-hackathon-daytrade-v1', partA, stats: dump }));
