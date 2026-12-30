@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event_name == 'schedule' && 'strategy-lab' || github.ref }}
+          ref: ${{ github.ref_name == 'main' && 'strategy-lab' || github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
