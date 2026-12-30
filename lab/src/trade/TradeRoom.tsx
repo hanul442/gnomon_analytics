@@ -70,7 +70,7 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
   };
   const remove = (id: string) => { const l = accs.filter((a) => a.id !== id); save(l); setSel(l[0]?.id ?? ''); };
 
-  const runs = useMemo(() => accs.map((a) => { const st = m.indexOf(a.start); return st > 0 && st <= hi ? run(m, a.config, st, { window: hi - st + 1, capital: a.capital, whole: true, record: true, liquidate: false }) : null; }), [accs, m, hi]);
+  const runs = useMemo(() => accs.map((a) => { const st = m.indexOf(a.start); return st > 0 && st <= hi ? run(m, a.config, st, { window: hi - st + 1, capital: a.capital, whole: true, record: true, liquidate: false, rolling: true }) : null; }), [accs, m, hi]);
   const cur = accs.find((a) => a.id === sel) ?? accs[0];
   const ci = cur ? accs.indexOf(cur) : -1;
   const r = ci >= 0 ? runs[ci] : null;
@@ -197,6 +197,7 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
       <section className="card note-card">
         <h2>거래실 규칙</h2>
         <p>데이터는 평일 장 마감 뒤(16:40쯤) 한 번 새로 들어와요. 그때 계좌마다 하루씩 늘고 내일 계획이 바뀌어요.</p>
+        <p>브레이크를 켠 전략은 누적 손실이 멈춤 기준을 넘으면 5거래일 쉬고, 그날부터 다시 0으로 세요. 계좌가 영영 멈추지는 않아요.</p>
         <p>키움 앱키·계좌번호는 저장소와 이 화면에 저장하지 않아요. 키움 모의투자를 붙일 때 서버 비밀값으로만 넣어요.</p>
         <p>해커톤 시험은 랩실에서 해요. 해커톤은 실전 계좌를 쓰면 실격이라, 실전 주문은 대회가 끝난 뒤 따로 만들어요.</p>
       </section>
