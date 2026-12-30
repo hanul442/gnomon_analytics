@@ -15,7 +15,7 @@ try { table = JSON.parse(await readFile(ref, 'utf8')).table; } catch { /* no ref
 const cases: { key: string; label: string; c: Config }[] = [
   { key: 'trendflow100~risk2', label: '지금 규칙(추세+외국인, 상위 100, 9일, 손절 7%, 60일선, 위험 2%)', c: CURRENT_RULE },
   { key: 'trend2', label: '추세(상위 300, 9일, 손절 10%, 60일선, 급등주 제외, 위험 1%)', c: { ...CURRENT_RULE, universe: 300, filters: ['noSpike'], stop: 0.1, risk: 0.01 } },
-  { key: 'harami', label: '양봉 잉태형(거래량 순)', c: { ...CURRENT_RULE, rank: 'volume', universe: 300, filters: [], signals: ['harami'], regime: false, hold: 9, stop: 0.07, risk: 0.01 } },
+  { key: 'harami', label: '양봉 잉태형(거래량 순)', c: { ...CURRENT_RULE, rank: 'volume', universe: 300, signals: ['harami'], filters: ['noSpike'], regime: true, hold: 9, stop: 0.1, risk: 0.01 } },
 ];
 const pc = (x: number) => (Number.isFinite(x) ? `${(x * 100).toFixed(2)}%` : '-');
 const lines = ['# 랩실 엔진 검증', '', `데이터: ${meta.built}, 종목 ${meta.symbols.length}, 수급 ${meta.flowCount}, 공시 ${meta.eventCount}`, '', '| 조건 | 구간 | 랩실 대회 수 | 랩실 평균 | 조사 대회 수 | 조사 평균 | 차이 |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |'];

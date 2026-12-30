@@ -24,7 +24,7 @@ export function gradeBook(m: Market, t: number, c: Config): Grade[] {
     ...SIGNALS.map((s) => ({ id: s.id, label: s.label, signal: true })),
   ];
   const chosen = keys.filter((k) => (c.filters as string[]).includes(k.id) || (c.signals as string[]).includes(k.id));
-  const use = chosen.length ? chosen : keys;
+  const use = chosen.length >= 3 ? chosen : keys; // 고른 조건이 3개보다 적으면 점수가 0점·100점으로만 갈려서 모든 조건으로 매겨요
   return m.universe(t, c.universe).map((id) => {
     const checks: Check[] = use.map((k) => ({ id: k.id, label: k.label, ok: check(m, id, t, k.id, k.signal ? Math.max(3, c.signalDays) : 1) }));
     const known = checks.filter((x) => x.ok !== null);

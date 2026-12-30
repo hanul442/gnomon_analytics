@@ -134,7 +134,7 @@ export class Market {
     return out;
   }
 
-  name(id: number) { return this.meta.names[id] ?? this.meta.symbols[id]; }
+  name(id: number) { return (this.meta.names[id] ?? this.meta.symbols[id]).replace(/&amp;/g, '&'); }
   sym(id: number) { return this.meta.symbols[id]; }
   date(t: number) { const d = this.cal[t]; return `${Math.floor(d / 10000)}-${String(Math.floor(d / 100) % 100).padStart(2, '0')}-${String(d % 100).padStart(2, '0')}`; }
   /** yyyymmdd 이후 첫 거래일 t. */

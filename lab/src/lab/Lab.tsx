@@ -35,7 +35,11 @@ export function Lab({ m, allYears, onLoadAll, onSend }: { m: Market; allYears: n
   const [lo, hi] = m.span();
   const firstStart = Math.max(lo + 1, m.meta.from + 1);
   const lastStart = Math.max(firstStart, hi - win + 1);
-  const [start, setStart] = useState(lastStart);
+  // 처음 열 때는 이 조건으로 실제로 사고판 가장 최근 대회를 보여 줘요(쉬기만 한 대회는 볼 게 없어서)
+  const [start, setStart] = useState(() => {
+    for (let st = lastStart; st > Math.max(firstStart, lastStart - 400); st -= 3) if (run(m, c, st, { window: win, capital: 1, whole: false, record: false }).trades.length) return st;
+    return lastStart;
+  });
   const [cursor, setCursor] = useState(0); // 0 = 장 시작 전, k = k번째 날 장 마감
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(2);

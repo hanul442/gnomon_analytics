@@ -248,11 +248,12 @@ for (const y of years) {
   chunks.push({ year: y, file, t0: a, nDays: nD, nStocks: nS, bytes: gz.length, rawBytes: raw.length });
   log('year', y, 'stocks', nS, 'days', nD, (gz.length / 1e6).toFixed(1), 'MB');
 }
+const unescape = (x) => String(x).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const symbols = [...used.entries()].sort((x, z) => x[1] - z[1]).map(([si]) => stocks[si].sym);
 const meta = {
   built: new Date().toISOString(), method: 'scripts/lab-pack.mjs (features copied from scripts/hackathon-strategies.mjs)',
   cal, ko: [...KO], kc: [...KC], from: FROM, universe: UNIVERSE, flowCount, eventCount,
-  flowsFrom: 20200301, symbols, names: symbols.map((x) => names[x] ?? x), chunks,
+  flowsFrom: 20200301, symbols, names: symbols.map((x) => unescape(names[x] ?? x)), chunks,
 };
 await writeFile(join(OUT, 'meta.json'), JSON.stringify(meta));
 log('done', chunks.length, 'files', (chunks.reduce((x, c) => x + c.bytes, 0) / 1e6).toFixed(1), 'MB');
