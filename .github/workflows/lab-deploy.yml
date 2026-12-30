@@ -1,15 +1,13 @@
 name: Strategy lab deploy
 # 랩실·거래실(lab/)을 Cloudflare Worker 'gnomon-lab'(workers.dev, 정적 파일만)으로 올려요. 그노몬 API와 같은 Cloudflare 키를 써요.
-# - 이 브랜치에 lab/ 이 바뀌면: 커밋된 데이터 묶음으로 올려요.
-# - refresh(손으로 실행할 때 고르거나, 평일 장 마감 뒤 예약): 10년 캐시에 최근 봉·수급을 덧붙여 묶음을 새로 만들어 올려요(커밋 안 함).
+# 매번 Actions 캐시(10년 가격)에 오늘 종목 목록·최근 봉·수급을 덧붙여 데이터 묶음(전 종목)을 새로 만들어 올려요(커밋 안 함).
+# - 이 브랜치에 lab/ 이 바뀔 때, 손으로 실행할 때, 평일 장 마감 뒤 예약.
 #   GitHub 예약 실행은 기본 브랜치(main)에 있는 워크플로만 돌아요. 이 파일이 main에 들어가기 전까지는 손으로 실행해야 해요.
 on:
   push:
     branches: [strategy-lab]
-    paths: ['lab/**', '.github/workflows/lab-deploy.yml']
+    paths: ['lab/**', 'scripts/lab-*', '.github/workflows/lab-deploy.yml']
   workflow_dispatch:
-    inputs:
-      refresh: { description: '최근 데이터를 받아 묶음을 새로 만들지', default: 'true' }
   schedule:
     - cron: '40 7 * * 1-5' # 평일 16:40 KST
 permissions:
@@ -21,8 +19,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      REFRESH: ${{ github.event_name == 'schedule' || inputs.refresh == 'true' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -31,31 +27,16 @@ jobs:
         with:
           node-version: 22
       - name: Restore the ten-year price cache
-        if: env.REFRESH == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/eval
           key: eval-v2-none
           restore-keys: eval-v2-
-      - name: Flows and filings when the restored cache has none (free sources)
-        if: env.REFRESH == 'true'
+      - name: Data pack (refresh = today's lists and recent bars for every listed stock)
         env:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-        run: |
-          if [ ! -s .cache/eval/KOSPI.json ] || [ "$(ls .cache/eval/flows 2>/dev/null | wc -l)" -lt 50 ]; then
-            npm ci --ignore-scripts && npm run build
-            [ -s .cache/eval/KOSPI.json ] || node dist/cli/evalFetch.js --flowsTop 0
-            node dist/cli/evalFetch.js --flowsTop 100 --flowsFrom 2020-01-01
-          fi
-      - name: Refresh recent bars and rebuild the data pack
-        if: env.REFRESH == 'true'
-        run: |
-          test -s .cache/eval/KOSPI.json
-          node scripts/lab-refresh.mjs .cache/eval 600
-          rm -rf lab/public/data
-          node --max-old-space-size=6000 scripts/lab-pack.mjs .cache/eval lab/public/data
+        run: scripts/lab-data.sh 1 lab/public/data
       - name: Keep the refreshed cache for the next day
-        if: env.REFRESH == 'true'
         uses: actions/cache/save@v4
         with:
           path: .cache/eval
