@@ -50,14 +50,14 @@ for (const s of stocks) {
   const sar = new Float64Array(n), sup = new Int8Array(n); let bull = true, af = 0.02, ep = h[0], ps = l[0]; sar[0] = ps; sup[0] = 1;
   for (let i = 1; i < n; i++) { ps += af * (ep - ps); if (bull) { ps = Math.min(ps, l[i - 1], l[Math.max(0, i - 2)]); if (l[i] < ps) { bull = false; ps = ep; ep = l[i]; af = 0.02; } else if (h[i] > ep) { ep = h[i]; af = Math.min(0.2, af + 0.02); } } else { ps = Math.max(ps, h[i - 1], h[Math.max(0, i - 2)]); if (h[i] > ps) { bull = true; ps = ep; ep = h[i]; af = 0.02; } else if (l[i] < ep) { ep = l[i]; af = Math.min(0.2, af + 0.02); } } sar[i] = ps; sup[i] = bull ? 1 : -1; }
   const ma = (i, p) => { let q = 0; for (let k = i - p + 1; k <= i; k++) q += c[k]; return q / p; };
-  s.sigs = {}; s.flipDn = new Uint8Array(T); s.above5 = new Uint8Array(T); s.rsi70 = new Uint8Array(T); s.rk = null; s.hi = new Float32Array(T).fill(NaN); s.r20 = new Float32Array(T).fill(NaN);
+  s.sigs = {}; s.flipDn = new Uint8Array(T); s.above5 = new Uint8Array(T); s.rsi70 = new Uint8Array(T); s.rs2 = new Float32Array(T).fill(NaN); s.a200 = new Int8Array(T); s.tv = new Float64Array(T); s.mx = new Float32Array(T); s.hi = new Float32Array(T).fill(NaN); s.r20 = new Float32Array(T).fill(NaN);
   for (let i = 0; i < n; i++) { const t = ix[i]; if (i && st[i] === -1 && st[i - 1] === 1) s.flipDn[t] = 1; if (i >= 5 && c[i] > ma(i, 5)) s.above5[t] = 1; if (rsi[i] >= 70) s.rsi70[t] = 1; }
   for (let i = 252; i < n; i++) {
     const t = ix[i]; if (t - ix[i - 4] !== 4) continue;
     let tv = 0, z = 0; for (let k = i - 19; k <= i; k++) tv += c[k] * v[k]; for (let k = i - 4; k <= i; k++) if (!(v[k] > 0)) z++;
     if (z || tv / 20 < MINTV || c[i] < 1000) continue;
     const si = stocks.indexOf(s); uni[t].push(si);
-    let hi = 0; for (let k = i - 251; k <= i; k++) if (c[k] > hi) hi = c[k]; s.hi[t] = c[i] / hi; s.r20[t] = c[i] / c[i - 20] - 1;
+    let hi = 0; for (let k = i - 251; k <= i; k++) if (c[k] > hi) hi = c[k]; s.hi[t] = c[i] / hi; s.r20[t] = c[i] / c[i - 20] - 1; s.rs2[t] = rsi2[i]; s.a200[t] = c[i] > ma(i, 200) ? 1 : -1; s.tv[t] = tv / 20; let mx = 0; for (let k = i - 19; k <= i; k++) mx = Math.max(mx, c[k] / c[k - 1] - 1); s.mx[t] = mx;
     const e200 = E[200][i], low10 = Math.min(...l.slice(i - 9, i + 1)), add = (k, stop, R) => { const d = 1 - stop / c[i]; if (d < 0.005 || d > 0.3) return; (s.sigs[k] ??= []).push([t, d, R]); };
     if (macd[i] > sig[i] && macd[i - 1] <= sig[i - 1] && macd[i] < 0 && sig[i] < 0 && c[i] > e200 && c[i] - e200 <= 3 * atr[i]) add('macd', e200, 1.5);
     if (E[9][i] > E[15][i] && E[9][i - 1] <= E[15][i - 1]) add('ema915', low10, 2);
@@ -146,11 +146,60 @@ log('widths');
     for (const [s0, e0] of months) { const pool = uni[s0 - 1].map((i) => stocks[i]).filter((s) => canBuy(s, s0)).map((s) => trade(s, s0, 0, 0, e0 - s0 + 1)[0]); const r = []; for (let i = 0; i < 10000; i++) { let q = 0; for (let k = 0; k < N; k++) q += pool[Math.floor(rnd() * pool.length)]; r.push(q / N - COST[0]); } r.sort((x, y) => x - y); best.push(r[9999]); med.push(r[5000]); p50.push(r.filter((x) => x >= 0.5).length / 1e4); p30.push(r.filter((x) => x >= 0.3).length / 1e4); pos.push(r.filter((x) => x > 0).length / 1e4); }
     return { N, months: months.length, bestMed: quant(best, 0.5), bestMin: Math.min(...best), bestMax: Math.max(...best), med: mean(med), over50: mean(p50), over30: mean(p30), pos: mean(pos) }; });
 }
+
+// ---------- second look at the one rule that beat random stocks: RSI(2) dip, sold on the first close above the 5-day average
+{
+  const F = { variants: [], size: [], year: [], contest: [] };
+  const daily = (list) => [0, 1].map((p) => { const by = new Map(); for (const z of list) if (per(z.t) === p) (by.get(z.t) ?? by.set(z.t, []).get(z.t)).push(z); const g = [...by.values()]; const all = list.filter((z) => per(z.t) === p); if (!all.length) return { n: 0 }; const mo = new Map(); for (const [t, x] of by) { const k = Math.floor(cal[t] / 100); (mo.get(k) ?? mo.set(k, []).get(k)).push(mean(x.map((z) => z.r - z.b))); } const m = [...mo.values()].map(mean), mm = mean(m), sd = Math.sqrt(m.reduce((a, y) => a + (y - mm) ** 2, 0) / (m.length - 1 || 1)); return { n: all.length, daysWith: g.length, gross: mean(all.map((z) => z.r)), base: mean(all.map((z) => z.b)), dGross: mean(g.map((x) => mean(x.map((z) => z.r)))), dBase: mean(g.map((x) => mean(x.map((z) => z.b)))), win: all.filter((z) => z.r > COST[0]).length / all.length, hold: mean(all.map((z) => z.d)), t: mm / (sd / Math.sqrt(m.length)) }; });
+  const run = (ok, ex) => { const out = []; for (let t = 260; t < T - 12; t++) for (const si of uni[t]) { const s = stocks[si]; if (!ok(s, t) || !canBuy(s, t + 1)) continue; const [r, d] = ex === 'ma5' ? trade(s, t + 1, 0, 0, 10, 'above5') : trade(s, t + 1, 0, 0, ex); const b = []; for (let k = 0; k < 3; k++) { const z = pick(t); if (z) b.push(trade(z, t + 1, 0, 0, d)[0]); } out.push({ t, r, b: mean(b), d, tv: s.tv[t], si }); } return out; };
+  let main = null;
+  for (const th of [5, 10, 20]) for (const [an, a] of [['200일선 위', 1], ['200일선 아래', -1]]) for (const ex of ['ma5', 1, 3, 5]) { if (th !== 10 && ex !== 'ma5') continue; const l = run((s, t) => s.rs2[t] < th && s.a200[t] === a, ex); if (th === 10 && a === 1 && ex === 'ma5') main = l; F.variants.push({ th, an, ex, p: daily(l) }); }
+  log('variants');
+  const rankOf = new Map(); for (let t = 260; t < T; t++) { const o = [...uni[t]].sort((a, b) => stocks[b].tv[t] - stocks[a].tv[t]); o.forEach((si, i) => rankOf.set(t * 5000 + si, i)); }
+  for (const [nm, lo, hi] of [['거래대금 1~100위', 0, 100], ['101~300위', 100, 300], ['301위 아래', 300, 1e9]]) F.size.push({ nm, p: daily(main.filter((z) => { const k = rankOf.get(z.t * 5000 + z.si); return k >= lo && k < hi; })) });
+  for (let y = 2017; y <= 2026; y++) { const x = main.filter((z) => Math.floor(cal[z.t] / 1e4) === y); if (x.length) { const by = new Map(); for (const z of x) (by.get(z.t) ?? by.set(z.t, []).get(z.t)).push(z); const g = [...by.values()]; F.year.push({ y, n: x.length, gross: mean(x.map((z) => z.r)), base: mean(x.map((z) => z.b)), dGross: mean(g.map((q) => mean(q.map((z) => z.r)))) }); } }
+  // nine-session contests: five slots of 20%, entries at the next open, everything sold at the last close, one contest started every day
+  const K60 = new Float64Array(T).fill(NaN); { let q = 0; for (let t = 0; t < T; t++) { q += KC[t]; if (t >= 60) q -= KC[t - 60]; if (t >= 59) K60[t] = q / 60; } }
+  const dip = (t, f) => uni[t].filter((si) => stocks[si].rs2[t] < 10 && stocks[si].a200[t] === 1 && (!f || f(stocks[si], t, rankOf.get(t * 5000 + si))));
+  const byTrend = (l, t) => { const a = [...l].sort((x, y) => stocks[y].hi[t] - stocks[x].hi[t]), b = [...l].sort((x, y) => stocks[y].r20[t] - stocks[x].r20[t]), sc = new Map(); a.forEach((x, i) => sc.set(x, i)); b.forEach((x, i) => sc.set(x, sc.get(x) + i)); return [...l].sort((x, y) => sc.get(x) - sc.get(y)); };
+  const PLANS = {
+    dipLow: { name: '과매도 눌림, 가장 많이 눌린 순', list: (t) => dip(t).sort((a, b) => stocks[a].rs2[t] - stocks[b].rs2[t]), sig: 1 },
+    dipBig: { name: '과매도 눌림, 거래대금 큰 순', list: (t) => dip(t).sort((a, b) => stocks[b].tv[t] - stocks[a].tv[t]), sig: 1 },
+    dipTrend: { name: '과매도 눌림, 추세 강한 순', list: (t) => byTrend(dip(t), t), sig: 1 },
+    dipTrendUp: { name: '과매도 눌림, 추세 강한 순, 코스피 60일선 위일 때만', list: (t) => (KC[t] > K60[t] ? byTrend(dip(t), t) : []), sig: 1 },
+    trendUp: { name: '참고: 추세(급등주 제외, 코스피 60일선 위), 9일 보유·손절 10%', list: (t) => (KC[t] > K60[t] ? byTrend(uni[t], t).filter((si) => stocks[si].mx[t] <= 0.15) : []), stop: 0.1 },
+    rand: { name: '참고: 아무 종목, 같은 매도 규칙', list: (t) => Array.from({ length: 12 }, () => uni[t][Math.floor(rnd() * uni[t].length)]), sig: 1 },
+  };
+  const CC = [0.0023, 0.0041, 0.009];
+  for (const [k, P] of Object.entries(PLANS)) {
+    const lists = Array.from({ length: T }, (_, t) => (t >= 260 && uni[t].length ? P.list(t).slice(0, 15) : []));
+    const rows = [[], []];
+    for (let a = 262; a + 9 <= T; a++) {
+      let pos = [], trades = 0; const cash = CC.map(() => 1);
+      for (let t = a; t < a + 9; t++) {
+        for (const x of pos) if (x.out) { const px = stocks[x.si].O[t] > 0 ? stocks[x.si].O[t] : x.lp; CC.forEach((c, i) => { cash[i] += x.w[i] * (px / x.e) * (1 - c); }); x.dead = 1; } pos = pos.filter((x) => !x.dead);
+        if (t < a + 8) for (const si of lists[t - 1]) { if (pos.length >= 5) break; const s = stocks[si]; if (pos.some((x) => x.si === si) || !canBuy(s, t)) continue; const val = CC.map((c, i) => cash[i] + pos.reduce((q, x) => q + x.w[i] * (x.lp / x.e), 0)); const w = val.map((v, i) => Math.min(cash[i], v * 0.2)); if (!(w[0] > 0.02)) break; w.forEach((x, i) => { cash[i] -= x; }); pos.push({ si, e: s.O[t], lp: s.O[t], w, at: t }); trades++; }
+        for (const x of pos) { const s = stocks[x.si]; if (Number.isNaN(s.C[t])) continue; if (P.stop && s.L[t] <= x.e * (1 - P.stop)) { const px = x.at < t ? Math.min(s.O[t], x.e * (1 - P.stop)) : x.e * (1 - P.stop); CC.forEach((c, i) => { cash[i] += x.w[i] * (px / x.e) * (1 - c); }); x.dead = 1; continue; } x.lp = s.C[t]; if (P.sig && s.above5[t]) x.out = 1; }
+        pos = pos.filter((x) => !x.dead);
+      }
+      for (const x of pos) CC.forEach((c, i) => { cash[i] += x.w[i] * (x.lp / x.e) * (1 - c); });
+      rows[per(a)].push({ r: cash.map((x) => x - 1), k: KC[a + 8] / KC[a - 1] - 1, n: trades });
+    }
+    F.contest.push({ k, name: P.name, p: rows.map((x) => ({ n: x.length, mean: CC.map((_, i) => mean(x.map((z) => z.r[i]))), sd: Math.sqrt(mean(x.map((z) => (z.r[1] - mean(x.map((y) => y.r[1]))) ** 2))), pos: x.filter((z) => z.r[1] > 0).length / x.length, low5: x.filter((z) => z.r[1] <= -0.05).length / x.length, beat: x.filter((z) => z.r[1] > z.k).length / x.length, trades: mean(x.map((z) => z.n)), kospi: mean(x.map((z) => z.k)) })) }); log(k);
+  }
+  res.follow = F;
+}
 const pc = (x, d = 2) => (Number.isFinite(x) ? `${(x * 100).toFixed(d)}%` : '-'), f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : '-');
 const row = (r, key) => { const [a, b] = r[key]; const c = (z) => `${z.n} | ${pc(z.win, 0)} | ${pc(z.gross)} | ${pc(z.base)} | ${f1(z.t)} | ${pc(z.net?.[0])} | ${pc(z.net?.[1])}`; return `| ${r.name} | ${c(a)} | ${c(b)} |`; };
 const head = ['| 규칙 | 23년 전 건수 | 승률 | 비용 전 | 아무 종목 | t | 0.23% 뒤 | 0.90% 뒤 | 23년~ 건수 | 승률 | 비용 전 | 아무 종목 | t | 0.23% 뒤 | 0.90% 뒤 |', `|---|${'---:|'.repeat(14)}`];
 const md = [`# 퍼진 AI 매매 비법 시험 (${new Date().toISOString().slice(0, 10)})`, '', `한국 일봉 ${cal[0]}~${cal[T - 1]}, 보통주 중 20일 평균 거래대금 ${MINTV / 1e8}억 이상·1,000원 이상·최근 5일 매일 거래, 하루 중앙값 ${quant(uni.filter((u) => u.length).map((u) => u.length), 0.5)}종목. 다음 날 시가 매수. 승률은 0.23% 비용 뒤.`, '', '## 비법에 나온 청산 그대로', '', ...head, ...Object.keys(RULES).map((k) => row(res.rules[k], 'own')), '', '## 똑같이 9일 보유, 손절 10%', '', ...head, ...Object.values(res.rules).map((r) => row(r, 'nine')), '',
   '## 아무 종목이나 사고 익절·손절 폭만 바꾼 승률', '', '| 익절 | 손절 | 23년 전 승률 | 0.23% 뒤 평균 | 23년~ 승률 | 0.23% 뒤 평균 | 0.90% 뒤 평균 |', '|---:|---:|---:|---:|---:|---:|---:|', ...res.width.map((w) => `| ${pc(w.tp, 0)} | ${pc(w.sl, 0)} | ${pc(w.p[0].win, 1)} | ${pc(w.p[0].net[0])} | ${pc(w.p[1].win, 1)} | ${pc(w.p[1].net[0])} | ${pc(w.p[1].net[1])} |`), '',
   '## 물타기(-5%마다 5번, 평균 단가 +3%에 매도, 250일 한도)', '', '```json', JSON.stringify(res.grid, null, 1), '```', '', '## 무작위 계좌 1만 개의 한 달', '', '```json', JSON.stringify(res.accounts, null, 1), '```', ''];
+{
+  const F = res.follow, v = (z) => `${z.n} | ${pc(z.win, 0)} | ${z.hold?.toFixed(1)} | ${pc(z.gross)} | ${pc(z.base)} | ${pc(z.dGross)} | ${pc(z.dBase)} | ${f1(z.t)}`;
+  const H = ['| 변형 | 전 건수 | 승률 | 보유일 | 비용 전 | 아무 종목 | 날짜별 | 날짜별 아무 | t | 후 건수 | 승률 | 보유일 | 비용 전 | 아무 종목 | 날짜별 | 날짜별 아무 | t |', `|---|${'---:|'.repeat(16)}`];
+  md.push('## 과매도 눌림 규칙 다시 보기', '', ...H, ...F.variants.map((x) => `| RSI2<${x.th} ${x.an}, 매도 ${x.ex === 'ma5' ? '5일선 회복' : `${x.ex}일째`} | ${v(x.p[0])} | ${v(x.p[1])} |`), ...F.size.map((x) => `| ${x.nm} | ${v(x.p[0])} | ${v(x.p[1])} |`), '', '| 해 | 건수 | 비용 전 | 아무 종목 | 날짜별 |', '|---|---:|---:|---:|---:|', ...F.year.map((y) => `| ${y.y} | ${y.n} | ${pc(y.gross)} | ${pc(y.base)} | ${pc(y.dGross)} |`), '',
+    '## 9거래일 대회(5종목 20%씩, 매일 시작)', '', '| 방식 | 전 0.23% | 0.41% | 0.90% | 코스피 | 후 0.23% | 0.41% | 0.90% | 코스피 | 후 이익 비율 | -5% 아래 | 코스피 이긴 비율 | 매매 수 |', `|---|${'---:|'.repeat(12)}`, ...F.contest.map((c) => { const [a, b] = c.p; return `| ${c.name} | ${a.mean.map((x) => pc(x)).join(' | ')} | ${pc(a.kospi)} | ${b.mean.map((x) => pc(x)).join(' | ')} | ${pc(b.kospi)} | ${pc(b.pos, 0)} | ${pc(b.low5, 0)} | ${pc(b.beat, 0)} | ${b.trades.toFixed(1)} |`; }), '');
+}
 await mkdir(OUT, { recursive: true }); await writeFile(join(OUT, 'viral.md'), md.join('\n')); await writeFile(join(OUT, 'viral.json'), JSON.stringify({ asof: cal[T - 1], ...res }));
 console.log(md.join('\n')); log('done');
