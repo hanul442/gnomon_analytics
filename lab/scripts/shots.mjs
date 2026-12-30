@@ -58,7 +58,7 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await page.getByText('방금 바꾸기 전보다').waitFor({ timeout: T });
   times.push(`${tag}: 신호 더한 뒤 다시 계산 ${((Date.now() - t1) / 1000).toFixed(1)}초`);
   await page.getByRole('button', { name: '자세히 보기' }).click();
-  await writeFile(join(out, `${tag}-batch.txt`), (await page.locator('section.live .facts').innerText()) + '\n\n' + (await page.locator('table.brakes-t').innerText()) + '\n\n' + (await page.locator('table.bt:not(.brakes-t)').innerText()));
+  await writeFile(join(out, `${tag}-batch.txt`), (await page.locator('section.live .facts').innerText()) + '\n\n' + (await page.locator('table.brakes-t').innerText()) + '\n\n' + (await page.locator('section.live table.bt:not(.brakes-t)').innerText()));
   await page.locator('section.live').screenshot({ path: join(out, `${tag}-5-live.png`) });
   // 전 종목 + 연속 운용
   await page.getByRole('button', { name: '지금 규칙으로 돌아가기' }).click();

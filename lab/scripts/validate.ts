@@ -21,7 +21,7 @@ const cases: { key: string; label: string; c: Config; t2?: boolean }[] = [
   { key: 'trend2', label: '추세(상위 300, 9일, 손절 10%, 60일선, 급등주 제외, 위험 1%)', c: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 300 }, filters: [{ k: 'spike', n: 20, op: 'lt', v: 15 }], stop: 0.1, risk: 0.01 } },
   { key: 'harami', label: '양봉 잉태형(거래량 순)', c: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 300 }, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], signals: [{ k: 'harami', p: SIG_BY.harami.params.map((x) => x.def) }], filters: [{ k: 'spike', n: 20, op: 'lt', v: 15 }], hold: 9, stop: 0.1, risk: 0.01 } },
   // 전 종목(10억+) 조사(setups/all-041)와 견주기: 랩실 미리 넣은 전략들
-  { key: 'trendflow100~risk2', label: '[전 종목] 추세+외국인(5일, 손절 7%, 위험 2%)', c: P('trendAll'), t2: true },
+  { key: 'trendflow100~risk2', label: '[전 종목 상위 100] 추세+외국인(5일, 손절 7%, 위험 2%)', c: P('trendAll'), t2: true },
   { key: 'st690~risk2', label: '[전 종목] 횡보 40일 ±5% 박스 안+60일선 위(9일, 손절 5%, 위험 2%)', c: P('boxIn'), t2: true },
   { key: 'st1041~risk2', label: '[전 종목] 눌림 +10% 뒤 -3~8% 양봉+외국인·120일선·20일선 상승(9일, 손절 10%, 위험 2%)', c: P('pull'), t2: true },
 ];
