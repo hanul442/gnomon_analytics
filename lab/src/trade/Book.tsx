@@ -38,7 +38,7 @@ export function Book({ onOpen }: { onOpen: (c: Config) => void }) {
   return (<>
     <section className="card book">
       <div className="row between"><h2>자동 시험 계좌 <small className="tag">{rows.length}개</small></h2><span className="hint">{dashed(book.l.updated)} 장 마감까지</span></div>
-      <p className="lead">전략마다 1천만 원짜리 종이 계좌를 두고 매일 장 마감 뒤 자동으로 굴려요. 어느 기기에서 열어도 같은 기록이에요. {started === 0 ? '12월 31일은 장이 쉬어서 첫 매매는 1월 4일 아침이에요.' : `가장 오래된 계좌가 ${maxDays}거래일째예요.`}</p>
+      <p className="lead">전략마다 1천만 원짜리 종이 계좌를 두고 매일 장 마감 뒤 자동으로 굴려요. 어느 기기에서 열어도 같은 기록이에요. {started === 0 ? '12월 31일은 장이 쉬어서 첫 매매는 1월 4일 아침이에요.' : `가장 오래된 계좌가 ${maxDays}거래일째예요.`}{(() => { const rest = rows.filter((x) => !x.buys && /60일선/.test(x.r?.nextNote ?? '')).length; return rest ? ` 지금은 코스피가 60일선 아래라 ${rest}개가 쉬는 중이에요(그 조건을 넣은 전략만).` : ''; })()}</p>
       <p className="hint">전략이 많으면 실제 장에서도 운으로 앞서는 게 나와요. 지난 날 수와 판 횟수가 적을 땐 순위를 믿지 마세요. 기록은 고정이라 나중에 자료가 바뀌어도 지난 날은 안 바뀌어요.</p>
       <div className="seg small" role="group">{([['ret', '수익순'], ['days', '오래된 순'], ['name', '이름순']] as const).map(([v, l]) => <button key={v} type="button" className={sort === v ? 'on' : ''} onClick={() => setSort(v)}>{l}</button>)}</div>
       <div className="tscroll"><table className="bt accs">
@@ -47,7 +47,7 @@ export function Book({ onOpen }: { onOpen: (c: Config) => void }) {
           <tr key={x.a.id} className={x.a.id === cur?.a.id ? 'on' : ''} onClick={() => setSel(x.a.id)}>
             <th><button type="button" className="link" onClick={() => setSel(x.a.id)}>{x.a.name}</button><small className="src">{SRC[x.a.source]} · {d8(x.a.added)}~</small></th>
             <td className={tone(x.ret)}>{x.days ? pct(x.ret) : '-'}</td><td className={tone(x.k)}>{x.days ? pct(x.k) : '-'}</td>
-            <td>{x.days}일</td><td>{x.sells}번</td><td>{x.buys ? `${x.buys}종목` : '-'}</td>
+            <td>{x.days}일</td><td>{x.sells}번</td><td title={x.r?.nextNote}>{x.buys ? `${x.buys}종목` : /쉬/.test(x.r?.nextNote ?? '') ? '쉬어요' : '없음'}</td>
           </tr>))}</tbody>
       </table></div>
     </section>

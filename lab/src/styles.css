@@ -366,9 +366,9 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .wz-diff .link { font-size: 14px; }
 
 /* 자동 찾기(랩실 첫 화면) */
-.lab-grid { grid-template-areas: "auto" "side" "live" "stage"; }
-.auto-area { grid-area: auto; min-width: 0; }
-@media (min-width: 900px) { .lab-grid { grid-template-areas: "auto auto" "side live" "side stage"; grid-template-rows: auto auto 1fr; } }
+.lab-grid { grid-template-areas: "find" "side" "live" "stage"; }
+.auto-area { grid-area: find; min-width: 0; }
+@media (min-width: 900px) { .lab-grid { grid-template-areas: "find find" "side live" "side stage"; grid-template-rows: auto auto 1fr; } }
 .side-h { font-size: 17px; margin: 0 0 10px; }
 .auto .lead { font-size: 15px; color: var(--text); margin: 4px 0 12px; }
 .auto h3 { font-size: 16px; margin: 0 0 6px; }
@@ -392,3 +392,12 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .tf-switch .seg button { min-width: 84px; min-height: 40px; font-size: 15px; }
 .tf-note { grid-column: 1 / -1; font-size: 15px; }
 .empty.pad { padding: 24px; text-align: center; }
+.accs thead th:first-child { text-align: left; }
+@media (min-width: 900px) { .auto .found { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .auto .found > * { margin: 0; } }
+@media (max-width: 600px) {
+  .accs th, .accs td { padding: 8px 6px; }
+  .accs td:nth-child(3), .accs thead th:nth-child(3) { display: none; }
+  .accs tbody th { min-width: 140px; white-space: normal; }
+  .accs td, .accs thead th { white-space: nowrap; }
+  .accs tbody th .src { display: block; }
+}

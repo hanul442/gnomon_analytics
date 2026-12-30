@@ -15,6 +15,7 @@ const COUNTS = [200, 1000, 3000, 10000];
 const NULLS = 60;
 
 export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse: (c: Config) => void }) {
+  const [more, setMore] = useState(false);
   const [count, setCount] = useState(1000);
   const [state, setState] = useState<'idle' | 'run' | 'done'>('idle');
   const [done, setDone] = useState(0);
@@ -76,7 +77,8 @@ export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse:
           <div className="progress"><span style={{ width: `${(done / count) * 100}%` }} /></div>
           <p className="facts-line">{done.toLocaleString('ko-KR')} / {count.toLocaleString('ko-KR')}개{state === 'run' && Number.isFinite(eta) ? ` · 남은 시간 약 ${mins(eta)}` : ''}{Number.isFinite(luck) ? ` · 운 선 ${pct(luck)}` : ''}</p>
           {Number.isFinite(luck) && <p className="hint">운 선: 아무 종목이나 사는 전략을 {NULLS}개 돌려 어림했어요. {done.toLocaleString('ko-KR')}개를 돌리면 운만으로도 두 구간 낮은 쪽이 이 정도까지 나와요.</p>}
-          {found.length > 0 && <Table list={found.slice(0, 15)} luck={luck} labels={labels} onUse={onUse} onKeep={keep} />}
+          {found.length > 0 && <Table list={found.slice(0, more ? 15 : 5)} luck={luck} labels={labels} onUse={onUse} onKeep={keep} />}
+          {found.length > 5 && <button type="button" className="ghost" onClick={() => setMore((v) => !v)}>{more ? '5개만 보기' : `${Math.min(15, found.length) - 5}개 더 보기`}</button>}
           {saved && <p className="ok-line">✓ "{saved}"로 저장했어요. 비교와 거래실에서 고를 수 있어요.</p>}
         </>)}
       </div>
