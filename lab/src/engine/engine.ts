@@ -227,7 +227,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       const cl = m.C(p.id, t);
       if (Number.isNaN(cl)) { const ls = m.last(p.id, t - 1); if (ls >= 0 && ls < t) sell(p, m.C(p.id, ls), t, '거래 정지·상장폐지'); else keep.push(p); continue; }
       if (m.L(p.id, t) <= p.stop) { sell(p, Math.min(m.O(p.id, t), p.stop), t, `손절 -${Math.round(c.stop * 100)}%`); continue; }
-      if (t - p.t + 1 >= c.hold && t < end) { sell(p, cl, t, `보유 ${c.hold}일 채움`); continue; }
+      if (t - p.t + 1 >= c.hold && (t < end || o.liquidate === false)) { sell(p, cl, t, `보유 ${c.hold}일 채움`); continue; }
       keep.push(p);
     }
     pos = keep;
