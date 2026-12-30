@@ -54,6 +54,17 @@ for (const f of files) {
   bySym.set(s.sym, stocks.length); stocks.push(s);
 }
 const S = stocks.length;
+// chart-image CNN scores from scripts/hackathon-cnn.py (out of sample: 2020-2022 from a model trained to 2019, 2023~ from one trained to 2022)
+let cnnCount = 0;
+if (process.env.CNN_SCORES) {
+  const cs = JSON.parse(await readFile(process.env.CNN_SCORES, 'utf8'));
+  const map = cs.syms.map((sy) => bySym.get(sy));
+  for (const [d, [ix, pr]] of Object.entries(cs.days)) {
+    const t = at.get(Number(d)); if (t === undefined) continue;
+    for (let k = 0; k < ix.length; k++) { const si = map[ix[k]]; if (si === undefined) continue; const s = stocks[si]; s.cnn ??= new Float32Array(T).fill(-1); s.cnn[t] = pr[k] / 10000; }
+    cnnCount++;
+  }
+}
 log('stocks', S, 'sessions', T, cal[0], cal[T - 1]);
 
 // flows [date, foreign net, institution net, foreign hold ratio] and filings [date, key]
@@ -316,6 +327,9 @@ const families = {
   sc_bonus: { name: '종목 점수(개수 + 겹친 종류 보너스, 수급 빼고) 상위', src: '한서님 제안: 여러 종류가 겹치면 가산점', list: (u, t) => scoreList(u, t, 'bonus') },
   sc_cntf: { name: '종목 점수(조건 개수, 외국인·공시 포함) 상위', src: '한서님 제안', needs: 'flow', list: (u, t) => scoreList(u, t, 'cntf') },
   sc_bonusf: { name: '종목 점수(개수 + 보너스, 외국인·공시 포함) 상위', src: '한서님 제안', needs: 'flow', list: (u, t) => scoreList(u, t, 'bonusf') },
+  cnn: { name: '차트 이미지 CNN 점수 상위(5일 뒤 상승 확률)', src: 'Jiang·Kelly·Xiu 2023', needs: 'cnn', list: (u, t) => u.filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0).sort((a, b) => stocks[b].cnn[t] - stocks[a].cnn[t]) },
+  tf_cnn: { name: '지금 규칙(추세+외국인) 후보를 CNN 점수 순으로', src: '추세 + 수급 + CNN', needs: 'cnn', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0).sort((a, b) => stocks[b].cnn[t] - stocks[a].cnn[t]) },
+  tf_cnn55: { name: '지금 규칙 후보 중 CNN 점수 0.55 이상만', src: '추세 + 수급 + CNN 거르기', needs: 'cnn', list: (u, t) => families.trendflow100.list(u, t).filter((si) => stocks[si].cnn && stocks[si].cnn[t] >= 0.55) },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
 const live = (t) => { const l = []; for (let si = 0; si < S; si++) { const s = stocks[si]; if (s.n[t] >= 250 && s.C[t] >= 1000 && !Number.isNaN(s.tv20[t]) && !Number.isNaN(s.vol60[t]) && (UNIV !== 'all' || (s.tv20[t] >= MINTV && s.V[t] > 0 && s.V[t - 1] > 0 && s.V[t - 2] > 0 && s.V[t - 3] > 0 && s.V[t - 4] > 0))) l.push(si); } return l; };
@@ -360,8 +374,10 @@ function sectorList(u, t, L) {
   const out = []; for (let k = 0; k < KEEP; k++) for (const l of lists) if (l[k] !== undefined) out.push(l[k]);
   return out;
 }
-const available = (f) => !f.needs || (f.needs === 'earn' ? eventCount > 0 : f.needs === 'flow' ? flowCount > 0 : sectorNames.length > 0);
-const famKeys = Object.keys(families).filter((k) => available(families[k]));
+const available = (f) => !f.needs || (f.needs === 'earn' ? eventCount > 0 : f.needs === 'flow' ? flowCount > 0 : f.needs === 'cnn' ? cnnCount > 0 : sectorNames.length > 0);
+// FAMS=a,b,c runs only those families (plus the random rivals), to keep scenario runs short
+const FAMS = process.env.FAMS ? new Set(process.env.FAMS.split(',')) : null;
+const famKeys = Object.keys(families).filter((k) => available(families[k]) && (!FAMS || FAMS.has(k) || k === 'random'));
 log('families', famKeys.join(','));
 
 // candidates per day: [family][noMax] -> Int32 list

@@ -1,0 +1,54 @@
+name: Hackathon chart-image CNN
+# Chart-image CNN (Jiang, Kelly and Xiu 2023 style) on the ten-year daily cache, CPU only (no paid GPU or API),
+# then nine-session contests with the CNN scores for every stock over 10억 won a day at 0.23%, 0.41% and 0.90%
+# round-trip costs (plus the old top-300 universe at 0.41% for comparison). Runs only on pushes to the
+# hackathon-backtest branch and commits data/eval/hackathon/cnn/ back to it.
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['scripts/hackathon-cnn.py', '.github/workflows/hackathon-cnn.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-cnn
+  cancel-in-progress: true
+jobs:
+  cnn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Install CPU-only PyTorch (free)
+        run: pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Train two CNNs (to 2019 and to 2022) and score every later day
+        run: MINTV=1e9 TRAIN_N=200000 EPOCHS=6 CH=32,64,128 python scripts/hackathon-cnn.py .cache/eval data/eval/hackathon/cnn .cache/cnn/scores.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Nine-session contests with the CNN scores
+        run: |
+          set -e
+          for SC in all-023 all-041 all-090 300-041; do
+            U=${SC%-*}; C=${SC#*-}
+            case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+            O=data/eval/hackathon/cnn/$SC
+            UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S FAMS=trendflow100,trend2,cnn,tf_cnn,tf_cnn55 CNN_SCORES=.cache/cnn/scores.json \
+              node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+            head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon/cnn
+          git commit -m "data: hackathon chart-image CNN $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
