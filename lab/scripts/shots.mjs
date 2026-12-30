@@ -29,7 +29,7 @@ for (const [tag, viewport] of [['phone', { width: 412, height: 915 }], ['pc', { 
   await page.waitForTimeout(400);
   await page.getByText('방금 바꾸기 전보다').waitFor({ timeout: 180000 });
   await page.getByRole('button', { name: '자세히 보기' }).click();
-  await writeFile(join(out, `${tag}-batch.txt`), await page.locator('table.bt').innerText());
+  await writeFile(join(out, `${tag}-batch.txt`), (await page.locator('table.brakes-t').innerText()) + '\n\n' + (await page.locator('table.bt:not(.brakes-t)').innerText()));
   await page.locator('section.live').screenshot({ path: join(out, `${tag}-5-live.png`) });
   await page.locator('section.builder').screenshot({ path: join(out, `${tag}-5-builder-after.png`) });
   await page.getByRole('button', { name: '지금 규칙(추세+외국인)' }).click();
