@@ -9,17 +9,26 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 const errors = [], times = [];
 const T = 240000;
-for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, true], ['pc1366', { width: 1366, height: 768 }, true], ['pc1024', { width: 1024, height: 768 }, false]]) {
+// fold-out: 폴드 바깥 화면·펼쳐서 반 나눠 쓰기(좁음), fold-in: 펼친 안쪽(거의 정사각형)
+for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, true], ['pc1366', { width: 1366, height: 768 }, true], ['pc1024', { width: 1024, height: 768 }, false], ['fold-out344', { width: 344, height: 820 }, 'panes'], ['fold-in700', { width: 700, height: 840 }, 'panes']]) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: tag.startsWith('phone') ? 2 : 1 });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag}: ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
   const t0 = Date.now();
+  const pane = async (l) => { const b = page.locator('.pane-bar button', { hasText: l }); if (await b.isVisible()) { await b.click(); await page.waitForTimeout(250); } };
   await page.goto(url);
-  await page.getByRole('button', { name: '▶ 재생' }).waitFor({ timeout: T });
+  await page.getByRole('button', { name: '▶ 재생' }).waitFor({ timeout: T, state: 'attached' });
   const tReady = Date.now();
-  await page.getByText('일 대회 평균 수익').first().waitFor({ timeout: T });
+  await page.getByText('일 대회 평균 수익').first().waitFor({ timeout: T, state: 'attached' });
   times.push(`${tag}: 화면 ${((tReady - t0) / 1000).toFixed(1)}초, 성적 ${((Date.now() - t0) / 1000).toFixed(1)}초`);
   await page.screenshot({ path: join(out, `${tag}-1-start.png`) });
+  if (full === 'panes') {
+    for (const [l, k] of [['만들기', 'make'], ['성적', 'score'], ['재생', 'play']]) { await pane(l); await page.waitForTimeout(500); await page.screenshot({ path: join(out, `${tag}-p-${k}.png`) }); }
+    await page.getByRole('tab', { name: '거래실' }).click();
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: join(out, `${tag}-p-trade.png`) });
+    await page.close(); continue;
+  }
   // 자동 찾기 200개
   const au = page.locator('section.auto');
   await au.getByRole('button', { name: '200개' }).click();
@@ -31,6 +40,7 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   if (await first.count()) await first.click();
   await au.screenshot({ path: join(out, `${tag}-1b-auto.png`) });
   if (!full) { await page.screenshot({ path: join(out, `${tag}-2-full.png`), fullPage: true }); await page.close(); continue; }
+  await pane('재생');
   await page.getByRole('button', { name: '하루 넘기기' }).click();
   await page.getByRole('button', { name: '하루 넘기기' }).click();
   await page.waitForTimeout(400);
@@ -60,6 +70,7 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   await sw.screenshot({ path: join(out, `${tag}-3d-sweep.png`) });
   // 블록 다 펼친 모습
   // 질문 따라가기: 질문 1 → 끝까지 답하고 성적이 바뀌는지
+  await pane('만들기');
   const wz = page.locator('.wizard');
   await wz.screenshot({ path: join(out, `${tag}-4a-ask-q1.png`) });
   const opt = (t) => wz.locator('.wz-opt', { hasText: t }).click();
@@ -95,24 +106,30 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   // 진입 신호에 양봉 잉태형 더하기
   const t1 = Date.now();
   await page.locator('.blk', { hasText: '진입 신호' }).locator('.add-sel select').selectOption('harami');
-  await page.getByText('방금 바꾸기 전보다').waitFor({ timeout: T });
+  await page.getByText('방금 바꾸기 전보다').waitFor({ timeout: T, state: 'attached' });
   times.push(`${tag}: 신호 더한 뒤 다시 계산 ${((Date.now() - t1) / 1000).toFixed(1)}초`);
+  await page.screenshot({ path: join(out, `${tag}-4e-make-mini.png`) });
+  await pane('성적');
   await page.getByRole('button', { name: '자세히 보기' }).click();
   await writeFile(join(out, `${tag}-batch.txt`), (await page.locator('section.live .facts').innerText()) + '\n\n' + (await page.locator('table.brakes-t').innerText()) + '\n\n' + (await page.locator('section.live table.bt:not(.brakes-t)').innerText()));
   await page.locator('section.live').screenshot({ path: join(out, `${tag}-5-live.png`) });
   // 전 종목 + 연속 운용
+  await pane('만들기');
   await page.getByRole('button', { name: '지금 규칙으로 돌아가기' }).click();
   await page.locator('.blk', { hasText: '종목 범위' }).getByRole('button', { name: '전 종목' }).click();
   await page.getByRole('button', { name: '연속 운용' }).click();
   const t2 = Date.now();
-  await page.getByText('기간 전체 수익').waitFor({ timeout: T });
+  await page.getByText('기간 전체 수익').waitFor({ timeout: T, state: 'attached' });
   await page.waitForTimeout(500);
   times.push(`${tag}: 전 종목 연속 운용 ${((Date.now() - t2) / 1000).toFixed(1)}초`);
+  await pane('성적');
   await page.locator('section.live').screenshot({ path: join(out, `${tag}-6-continuous.png`) });
+  await pane('만들기');
   await page.getByRole('button', { name: '다 접기' }).click();
   await page.getByRole('button', { name: '지금 규칙으로 돌아가기' }).click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: join(out, `${tag}-7-collapsed.png`), fullPage: true });
+  await pane('찾기');
   for (const [tf, nm] of [['1h', '1시간봉'], ['5m', '5분봉']]) {
     await page.getByRole('button', { name: nm, exact: true }).click();
     await page.locator('.tf-note, .empty.pad').first().waitFor({ timeout: T });

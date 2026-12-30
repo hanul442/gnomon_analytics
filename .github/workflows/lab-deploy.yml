@@ -55,7 +55,7 @@ jobs:
           npm ci --no-audit --no-fund
           git fetch -q origin strategy-lab && git checkout -q FETCH_HEAD -- ../data/lab 2>/dev/null || true
           # 한서님이 직접 만든 전략(저장 공간)도 거래실 계좌로
-          curl -sf --max-time 20 https://gnomon-lab.kimwriter222.workers.dev/api/strategies -o ../data/lab/mine.json || echo "no saved strategies yet"
+          if curl -sf --max-time 20 https://gnomon-lab.kimwriter222.workers.dev/api/strategies -o /tmp/mine.json && node -e "if(!Array.isArray(JSON.parse(require('fs').readFileSync('/tmp/mine.json','utf8'))))process.exit(1)"; then cp /tmp/mine.json ../data/lab/mine.json; else echo "no saved strategies yet"; fi
           node --max-old-space-size=6000 --experimental-strip-types scripts/ledger.ts public/data ../data/lab
           mkdir -p public/book public/search
           cp ../data/lab/ledger.json ../data/lab/accounts.json public/book/

@@ -11,7 +11,7 @@ import { rangeText } from './describe';
 
 const pp = (x: number) => `${x > 0 ? '+' : ''}${(x * 100).toFixed(2)}%p`;
 
-export function LiveScore({ m, c, more: moreYears }: { m: Market; c: Config; more: ReactNode }) {
+export function LiveScore({ m, c, more: moreYears, onScore }: { m: Market; c: Config; more: ReactNode; onScore?: (x: { mean: number; first: number; busy: boolean } | null) => void }) {
   const refCfg = useMemo(() => ({ ...CURRENT_RULE, window: c.window, from: c.from, to: c.to, continuous: c.continuous }), [c.window, c.from, c.to, c.continuous]);
   const refKey = JSON.stringify(refCfg);
   const ref = useMemo(() => (refCfg.continuous ? null : batch(m, refCfg)), [m, refKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -23,6 +23,7 @@ export function LiveScore({ m, c, more: moreYears }: { m: Market; c: Config; mor
   const [busy, setBusy] = useState(true);
   const [more, setMore] = useState(false);
   const last = useRef<Batch | null>(null);
+  useEffect(() => { onScore?.(b && b.mine.all.n ? { mean: b.mine.all.meanRet, first: b.mine.all.first, busy } : null); }, [b, busy]); // eslint-disable-line react-hooks/exhaustive-deps
   const key = JSON.stringify(c);
   useEffect(() => {
     setBusy(true);

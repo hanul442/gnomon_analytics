@@ -6,10 +6,17 @@ import { ALL10, ATR_DEF, CURRENT_RANGE, CURRENT_RULE, R300, sig, type Cond, type
 import { readSaved, same, writeSaved } from './Builder';
 import { summary } from './describe';
 
-interface Ans { where: string; first: string; must: string[]; buy: string[]; market: string; exit: 'fixed' | 'atr'; stop: number; tp: number; hold: number; slots: number; risk: number; brakes: boolean }
-export const START: Ans = { where: 'top100', first: 'trend', must: ['frn'], buy: ['now'], market: 'k60', exit: 'fixed', stop: 7, tp: 0, hold: 9, slots: 5, risk: 2, brakes: true };
+interface Ans { where: string; first: string[]; must: string[]; buy: string[]; market: string; exit: 'fixed' | 'atr'; stop: number; tp: number; hold: number; slots: number; risk: number; brakes: boolean }
+export const START: Ans = { where: 'top100', first: ['trend'], must: ['frn'], buy: ['now'], market: 'k60', exit: 'fixed', stop: 7, tp: 0, hold: 9, slots: 5, risk: 2, brakes: true };
 const KEY = 'gnomon-lab:wizard';
-const readAns = (): Ans => { try { return { ...START, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return START; } };
+const readAns = (): Ans => {
+  try {
+    const x = { ...START, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    // 예전엔 '무엇부터 볼까'가 하나만이었어요
+    if (!Array.isArray(x.first)) x.first = [String(x.first ?? 'trend')];
+    return x;
+  } catch { return START; }
+};
 
 type Opt = [string, string, string?]; // 값, 이름, 한 줄 설명
 const WHERE: Opt[] = [
@@ -23,6 +30,7 @@ const FIRST: Opt[] = [
   ['volume', '거래량이 갑자기 는 종목', '20일 평균보다 거래량이 많이 터진 순'],
   ['foreign', '외국인이 많이 산 종목', '20일 외국인 순매수가 많은 순'],
   ['dip', '많이 빠진 종목', '20일 동안 많이 내린 순'],
+  ['calm', '덜 출렁이는 종목', '60일 동안 하루 움직임이 작은 순'],
   ['none', '순서 없이', '거래대금 많은 순으로만 봐요'],
 ];
 const MUST: Opt[] = [
@@ -56,12 +64,29 @@ const MUSTC: Record<string, Cond> = {
 };
 const RANK: Record<string, RankItem[]> = {
   trend: CURRENT_RULE.rank, volume: [{ k: 'vr', n: 20, desc: true, w: 1 }], foreign: [{ k: 'frn', n: 20, desc: true, w: 1 }],
-  dip: [{ k: 'ret', n: 20, desc: false, w: 1 }], none: [],
+  dip: [{ k: 'ret', n: 20, desc: false, w: 1 }], calm: [{ k: 'vol', n: 60, desc: false, w: 1 }], none: [],
 };
 const SIGNAL: Record<string, () => Sig> = {
   pull: () => sig('pull', [10, 3, 8, 1]), boxIn: () => sig('boxIn', [40, 5, 0]), breakout: () => sig('breakout'), maBounce: () => sig('maBounce'),
   harami: () => sig('harami'), ob: () => sig('ob'), combo: () => sig('combo'),
 };
+
+/** 고른 기준들의 순위를 같은 무게로 더해요(같은 지표는 한 번만). */
+const rankOf = (first: string[]): RankItem[] => {
+  const out: RankItem[] = [];
+  for (const f of first) for (const it of RANK[f] ?? []) if (!out.some((x) => x.k === it.k && x.n === it.n)) out.push(it);
+  return out;
+};
+/** 서로 부딪히는 답 안내. */
+function clashes(a: Ans): string[] {
+  const w: string[] = [];
+  if (a.first.includes('trend') && a.first.includes('dip')) w.push('"오르는 종목"과 "많이 빠진 종목"은 반대 방향이라 섞으면 순위가 흐려져요. 하나만 고르는 게 나아요.');
+  if (a.first.includes('dip') && a.must.some((m) => m === 'ma60' || m === 'ma120' || m === 'slope')) w.push('"많이 빠진 종목"을 고르면서 이평선 위·20일선 상승을 꼭 맞추라고 하면 남는 종목이 거의 없을 수 있어요.');
+  if (a.first.includes('trend') && a.buy.includes('boxIn')) w.push('"오르는 종목"과 "좁은 횡보 박스"는 잘 안 겹쳐요. 살 날이 드물 수 있어요.');
+  if (a.where === 'kosdaq' && (a.market === 'k60' || a.market === 'k20')) w.push('코스닥 중소형만 보는데 시장은 코스피로 보고 있어요. "코스닥이 60일선 아래면"이 더 맞을 수 있어요.');
+  if (a.first.includes('foreign') && a.must.includes('frn')) w.push('외국인 순매수를 순서에도, 꼭 맞을 조건에도 넣었어요. 괜찮지만 외국인을 두 번 보는 셈이에요.');
+  return w;
+}
 
 /** 답 → 전략. 대회 길이·기간·비용·나눠 사기 같은 세부값은 지금 화면 전략 것을 그대로 둬요. */
 export function build(a: Ans, keep: Config): Config {
@@ -69,7 +94,7 @@ export function build(a: Ans, keep: Config): Config {
   const buy = a.buy.filter((b) => b !== 'now');
   return {
     ...keep,
-    range, rank: RANK[a.first] ?? [], random: false,
+    range, rank: rankOf(a.first), random: false,
     filters: a.must.map((k) => MUSTC[k]).filter(Boolean),
     signals: buy.map((b) => SIGNAL[b]()), signalDays: buy.includes('combo') ? 3 : 1,
     regime: a.market === 'off' ? { on: false, idx: 1, n: 60 } : { on: true, idx: a.market === 'q60' ? 2 : 1, n: a.market === 'k20' ? 20 : 60 },
@@ -86,6 +111,7 @@ const Q: Record<(typeof STEPS)[number], string> = {
   market: '시장이 나쁠 때는 어떻게 할까요?', sell: '언제 팔까요?', size: '한 번에 몇 종목을, 얼마씩 살까요?', done: '전략이 만들어졌어요',
 };
 const NOTE: Partial<Record<(typeof STEPS)[number], string>> = {
+  first: '여러 개 고를 수 있어요. 고른 기준마다 순위를 매겨 같은 무게로 더한 순서로 봐요.',
   must: '여러 개 고를 수 있어요. 고른 건 모두 맞아야 해요. 하나도 안 골라도 돼요.',
   buy: '여러 개 고르면 하나라도 나오면 사요. "바로 사요"를 고르면 신호 없이 순위대로 사요.',
   sell: '먼저 닿는 쪽으로 팔아요. 고르면 성적이 바로 다시 계산돼요.',
@@ -125,6 +151,12 @@ export function Wizard({ c, onChange, onBlocks }: { c: Config; onChange: (c: Con
     const l = toggle(a.buy.filter((x) => x !== 'now'), v);
     put({ buy: l.length ? l : ['now'] });
   };
+  const pickFirst = (v: string) => {
+    if (v === 'none') return put({ first: ['none'] });
+    const l = toggle(a.first.filter((x) => x !== 'none'), v);
+    put({ first: l.length ? l : ['none'] });
+  };
+  const warn = clashes(a);
   const save = () => { const n = name.trim() || `내 전략 ${readSaved().length + 1}`; const l = [...readSaved().filter((s) => s.name !== n), { name: n, config: c }]; writeSaved(l); setSavedAs(n); setName(''); };
 
   return (
@@ -138,9 +170,13 @@ export function Wizard({ c, onChange, onBlocks }: { c: Config; onChange: (c: Con
       )}
       <h3 className="wz-q">{Q[step]}</h3>
       {NOTE[step] && <p className="hint">{NOTE[step]}</p>}
+      {warn.length > 0 && step !== 'done' && <ul className="wz-warn">{warn.map((x) => <li key={x}>{x}</li>)}</ul>}
 
       {step === 'where' && <Choices opts={WHERE} value={a.where} onPick={(v) => put({ where: v })} />}
-      {step === 'first' && <Choices opts={FIRST} value={a.first} onPick={(v) => put({ first: v })} />}
+      {step === 'first' && (<>
+        <Choices multi opts={FIRST} value={a.first} onPick={pickFirst} />
+        <p className="wz-how">지금 순서: {a.first.includes('none') ? '거래대금 많은 순' : a.first.map((f) => FIRST.find((o) => o[0] === f)?.[1]).join(' + ')}{a.first.length > 1 ? ' (순위를 같은 무게로 더해요)' : ''}</p>
+      </>)}
       {step === 'must' && <Choices multi opts={MUST} value={a.must} onPick={(v) => put({ must: toggle(a.must, v) })} />}
       {step === 'buy' && <Choices multi opts={BUY} value={a.buy} onPick={pickBuy} />}
       {step === 'market' && <Choices opts={MARKET} value={a.market} onPick={(v) => put({ market: v })} />}

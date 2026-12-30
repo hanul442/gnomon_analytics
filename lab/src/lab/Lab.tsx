@@ -37,6 +37,11 @@ const loadFor = (tf: string): Config => {
 
 export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?: 'd' | '1h' | '5m'; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {
   const [c, setC] = useState<Config>(() => loadFor(tf));
+  // 폰·폴드(좁은 화면)는 한 번에 한 칸만: 찾기 · 만들기 · 성적 · 재생
+  type Pane = 'find' | 'make' | 'score' | 'play';
+  const [pane, setPaneS] = useState<Pane>(() => (['find', 'make', 'score', 'play'].includes(localStorage.getItem('gnomon-lab:pane') ?? '') ? localStorage.getItem('gnomon-lab:pane') as Pane : 'find'));
+  const setPane = (p: Pane) => { setPaneS(p); localStorage.setItem('gnomon-lab:pane', p); window.scrollTo({ top: 0 }); };
+  const [score, setScore] = useState<{ mean: number; first: number; busy: boolean } | null>(null);
   const [mode, setModeS] = useState<'ask' | 'blocks'>(() => (localStorage.getItem('gnomon-lab:mode') === 'blocks' ? 'blocks' : 'ask'));
   const setMode = (v: 'ask' | 'blocks') => { setModeS(v); localStorage.setItem('gnomon-lab:mode', v); };
   const [capital, setCapital] = useState(10_000_000);
@@ -85,7 +90,15 @@ export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?:
   const send = () => { localStorage.setItem(TRADE_KEY, JSON.stringify(c)); setSent(true); onSend(); };
 
   return (
-    <main className="lab lab-grid">
+    <main className={`lab lab-grid pane-${pane}`}>
+      <nav className="pane-bar" aria-label="랩실 칸">
+        {([['find', '찾기'], ['make', '만들기'], ['score', '성적'], ['play', '재생']] as const).map(([v, l]) => (
+          <button key={v} type="button" className={pane === v ? 'on' : ''} aria-pressed={pane === v} onClick={() => setPane(v)}>{l}</button>
+        ))}
+      </nav>
+      <button type="button" className="mini-score" onClick={() => setPane('score')}>
+        {score ? <><span>{c.window}일 대회 평균</span><b className={`digit ${tone(score.mean)}`}>{pct(score.mean)}</b><span>1등</span><b className="digit">{Math.round(score.first * 100)}%</b>{score.busy && <small>계산 중</small>}<span className="go">성적 보기 →</span></> : <span>성적 계산 중…</span>}
+      </button>
       <div className="auto-area">
         {tf !== 'd' && (
           <div className="tf-note card">
@@ -93,7 +106,7 @@ export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?:
             <p className="hint">여기서는 화면의 "일"을 "봉"으로 읽어 주세요. {tf === '1h' ? '하루 7봉이라 9일 대회 = 63봉이에요.' : `하루 72봉(9:00~14:55, 15시 이후 봉은 야후에 없어요)이라 대회 하나 = 하루예요. 처음 받은 날(${m.meta.firstFetch ?? '-'}) 뒤로 매일 쌓여요.`} 2023년 전후 비교는 못 하고, 앞 절반·뒤 절반으로 나눠 봐요. 일봉 순위와 섞지 않아요.{m.meta.gaps?.length ? ` 빠진 날 ${m.meta.gaps.length}일: ${m.meta.gaps.slice(-5).map((d: number) => dot(d).slice(5)).join(', ')}` : ''}</p>
           </div>
         )}
-        <AutoSearch m={m} base={c} onUse={(x) => { setC(x); setMode('blocks'); setTimeout(() => document.querySelector('.live-area')?.scrollIntoView({ behavior: 'smooth' }), 50); }} />
+        <AutoSearch m={m} base={c} onUse={(x) => { setC(x); setMode('blocks'); if (window.innerWidth < 900) setPane('score'); else setTimeout(() => document.querySelector('.live-area')?.scrollIntoView({ behavior: 'smooth' }), 50); }} />
       </div>
       <aside className="side">
         <h2 className="side-h">직접 만들기</h2>
@@ -101,7 +114,7 @@ export function Lab({ m, tf = 'd', allYears, onLoad, onSend }: { m: Market; tf?:
         {mode === 'ask' ? <Wizard c={c} onChange={setC} onBlocks={() => setMode('blocks')} /> : <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} sectors={m.meta.sectors ?? []} span={[m.cal[firstStart], m.cal[hi]]} />}
       </aside>
       <div className="live-area">
-        <LiveScore m={m} c={c} more={<MoreYears m={m} allYears={allYears} onLoad={onLoad} />} />
+        <LiveScore m={m} c={c} onScore={setScore} more={<MoreYears m={m} allYears={allYears} onLoad={onLoad} />} />
       </div>
       <div className="stage">
       <section className="hero card">
