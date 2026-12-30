@@ -58,7 +58,7 @@ export function TradeRoom({ m, onOpenLab }: { m: Market; onOpenLab: () => void }
   const saved = readSaved();
   const choices = [...(pending ? [{ id: 'pending', name: '랩실에서 보낸 전략', c: pending }] : []), ...PRESETS.map((p) => ({ id: `p:${p.id}`, name: p.label, c: p.config })), ...saved.map((s) => ({ id: `s:${s.name}`, name: s.name, c: s.config }))];
   const [form, setForm] = useState(() => ({ pick: choices[0]?.id ?? 'p:current', name: '', day: dashed(m.cal[Math.max(0, hi - 19)]), cap: 10_000_000 }));
-  const [adding, setAdding] = useState(accs.length === 0);
+  const [adding, setAdding] = useState(accs.length === 0 || !!pending);
   const broker = BROKERS.find((b) => b.id === mode)!;
 
   const save = (l: Account[]) => { writeAccounts(l); setAccs(l); };
