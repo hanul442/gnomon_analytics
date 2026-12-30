@@ -67,7 +67,9 @@ def keep(sym, df):
 def grab(tickers):
     for attempt in range(3):
         try:
-            return yf.download(tickers, period=PERIOD, interval=INTERVAL, group_by='ticker', auto_adjust=False, threads=True, progress=False)
+            # 새로 상장한 종목은 period='730d'가 상장일부터 세어 거절돼서, 시작일을 직접 줘요
+            start = (datetime.now(timezone.utc) - timedelta(days=725 if INTERVAL == '1h' else 58)).strftime('%Y-%m-%d')
+            return yf.download(tickers, start=start, interval=INTERVAL, group_by='ticker', auto_adjust=False, threads=True, progress=False)
         except Exception as e:
             print('retry', attempt, str(e)[:120], flush=True)
             time.sleep(10 * (attempt + 1))
