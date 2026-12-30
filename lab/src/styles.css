@@ -332,3 +332,33 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
 .txtin { width: 180px; background: none; border: 0; color: var(--text); font: inherit; font-size: 15px; padding: 8px 10px; }
 .txtin:focus { outline: none; }
 .primary:disabled { opacity: 0.5; }
+
+/* 질문 따라가기 */
+.mode-switch { margin-bottom: 12px; }
+.mode-switch .seg { width: 100%; display: flex; }
+.mode-switch .seg button { flex: 1; min-height: 44px; font-size: 15px; }
+.wizard { display: grid; gap: 12px; }
+.wz-top { display: flex; align-items: center; gap: 10px; }
+.wz-count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wz-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--card2); overflow: hidden; }
+.wz-bar span { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.wz-q { font-size: 20px; line-height: 1.35; margin: 2px 0 0; }
+.wz-opts { display: grid; gap: 8px; }
+.wz-opt { display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); color: var(--text); cursor: pointer; }
+.wz-opt:hover { border-color: var(--muted); }
+.wz-opt.on { border-color: var(--accent); background: rgba(242, 211, 158, 0.08); }
+.wz-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; color: var(--bg); margin-top: 1px; }
+.wz-opt.on .wz-mark { background: var(--accent); border-color: var(--accent); }
+.wz-l { display: grid; gap: 3px; }
+.wz-l b { font-size: 16px; font-weight: 700; }
+.wz-l small { font-size: 13px; color: var(--muted); }
+.wz-pills { display: grid; gap: 6px; }
+.wz-pills .flbl { font-size: 15px; color: var(--text); font-weight: 600; }
+.wz-pills .chip { min-height: 40px; padding: 0 14px; font-size: 15px; }
+.wz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.wz-nav button { min-height: 46px; padding: 0 18px; font-size: 16px; }
+.wz-nav .primary { flex: 1; max-width: 260px; margin-left: auto; }
+.wz-nav button:disabled { opacity: 0.35; }
+.wz-done { display: grid; gap: 10px; }
+.save-row { display: flex; gap: 8px; align-items: center; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 6px; }
+.save-row .txtin { flex: 1; width: auto; min-width: 0; }

@@ -77,8 +77,8 @@ export const CURRENT_RULE: Config = {
   brakes: true, halt: 0.05, fill: false, cost: 0.41,
   window: 9, continuous: false, from: 0, to: 0,
 };
-const sig = (k: SigKey, p?: number[]): Sig => ({ k, p: p ?? SIG_BY[k].params.map((x) => x.def) });
-const R300 = { ...CURRENT_RANGE, top: 300 };
+export const sig = (k: SigKey, p?: number[]): Sig => ({ k, p: p ?? SIG_BY[k].params.map((x) => x.def) });
+export const R300 = { ...CURRENT_RANGE, top: 300 };
 /** 전략 조사의 '전 종목' 범위: 20일 평균 거래대금 10억 원 이상, 최근 5일 매일 거래. */
 export const ALL10: RangeCfg = { ...CURRENT_RANGE, top: 0, minTv: 10, active5: true };
 const OFF = { on: false, idx: 1 as const, n: 60 };

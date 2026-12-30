@@ -49,6 +49,31 @@ for (const [tag, viewport, full] of [['phone360', { width: 360, height: 780 }, t
   times.push(`${tag}: 손절 10칸 ${((Date.now() - ts) / 1000).toFixed(1)}초`);
   await sw.screenshot({ path: join(out, `${tag}-3d-sweep.png`) });
   // 블록 다 펼친 모습
+  // 질문 따라가기: 질문 1 → 끝까지 답하고 성적이 바뀌는지
+  const wz = page.locator('.wizard');
+  await wz.screenshot({ path: join(out, `${tag}-4a-ask-q1.png`) });
+  const opt = (t) => wz.locator('.wz-opt', { hasText: t }).click();
+  const next = () => wz.getByRole('button', { name: /다음|다 됐어요/ }).click();
+  await opt('전 종목(하루 평균 10억 이상)'); await next();
+  await next();
+  await opt('120일선 위'); await wz.screenshot({ path: join(out, `${tag}-4b-ask-q3.png`) }); await next();
+  await opt('오른 뒤 눌렸을 때'); await next();
+  await next();
+  const ta = Date.now();
+  await wz.getByRole('button', { name: '-10%' }).click();
+  await page.waitForTimeout(150);
+  await page.waitForFunction(() => !document.body.innerText.includes('계산 중이에요'), null, { timeout: T });
+  times.push(`${tag}: 질문 답한 뒤 다시 계산 ${((Date.now() - ta) / 1000).toFixed(1)}초`);
+  await wz.screenshot({ path: join(out, `${tag}-4c-ask-sell.png`) });
+  await next(); await next();
+  await wz.locator('input.txtin').fill('질문 시험');
+  await wz.getByRole('button', { name: '저장' }).click();
+  await wz.locator('.ok-line').waitFor({ timeout: T });
+  await page.screenshot({ path: join(out, `${tag}-4d-ask-done.png`), fullPage: true });
+  await writeFile(join(out, `${tag}-ask.txt`), (await wz.locator('.cond-sum').innerText()) + '\n\n' + (await page.locator('section.live .facts').innerText()));
+  await wz.getByRole('button', { name: '세부 숫자는 블록에서 고치기' }).click();
+  await page.getByRole('button', { name: '지금 규칙으로 돌아가기' }).click();
+  await page.waitForTimeout(400);
   await page.getByRole('button', { name: '다 펼치기' }).click();
   await page.waitForTimeout(300);
   await page.locator('.builder').screenshot({ path: join(out, `${tag}-4-builder-open.png`) });

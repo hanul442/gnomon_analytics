@@ -11,6 +11,8 @@ import { Compare } from './Compare';
 import { Sweep } from './Sweep';
 import type { Trade } from '../engine/engine';
 import { Builder } from './Builder';
+import { Wizard } from './Wizard';
+import { Seg } from '../ui/Num';
 import { LiveScore } from './LiveScore';
 import { GradeBook } from './GradeBook';
 
@@ -25,6 +27,8 @@ const ORB: Record<DayState, OrbState> = { 'rest-regime': 'breathing', 'rest-paus
 
 export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: number[]; onLoad: (years: number[]) => void; onSend: () => void }) {
   const [c, setC] = useState<Config>(loadConfig);
+  const [mode, setModeS] = useState<'ask' | 'blocks'>(() => (localStorage.getItem('gnomon-lab:mode') === 'blocks' ? 'blocks' : 'ask'));
+  const setMode = (v: 'ask' | 'blocks') => { setModeS(v); localStorage.setItem('gnomon-lab:mode', v); };
   const [capital, setCapital] = useState(10_000_000);
   const [win, setWin] = useState(() => (c.window > 0 ? c.window : 9));
   const [, hi] = m.span();
@@ -73,7 +77,8 @@ export function Lab({ m, allYears, onLoad, onSend }: { m: Market; allYears: numb
   return (
     <main className="lab lab-grid">
       <aside className="side">
-        <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} sectors={m.meta.sectors ?? []} span={[m.cal[firstStart], m.cal[hi]]} />
+        <div className="mode-switch"><Seg value={mode} options={[['ask', '질문으로 만들기'], ['blocks', '블록으로 만들기']]} onChange={setMode} /></div>
+        {mode === 'ask' ? <Wizard c={c} onChange={setC} onBlocks={() => setMode('blocks')} /> : <Builder c={c} onChange={setC} capital={capital} onCapital={setCapital} sectors={m.meta.sectors ?? []} span={[m.cal[firstStart], m.cal[hi]]} />}
       </aside>
       <div className="live-area">
         <LiveScore m={m} c={c} more={<MoreYears m={m} allYears={allYears} onLoad={onLoad} />} />
