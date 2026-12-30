@@ -998,3 +998,4 @@
 {"symbol":"BE","date":"2026-12-24","open":217.54,"high":220.74,"low":211.35,"close":212.42,"volume":4405589,"source":"naver:world:day","retrievedAt":"2026-12-30T09:30:43.711Z"}
 {"symbol":"BE","date":"2026-12-28","open":207.78,"high":214.46,"low":206.0101,"close":214.14,"volume":5810199,"source":"naver:world:day","retrievedAt":"2026-12-30T09:30:43.711Z"}
 {"symbol":"BE","date":"2026-12-29","open":213,"high":219.43,"low":207.92,"close":208.51,"volume":7182742,"source":"naver:world:day","retrievedAt":"2026-12-30T09:30:43.711Z"}
+{"symbol":"BE","date":"2026-12-30","open":209.69,"high":218.25,"low":207.72,"close":208.7507,"volume":3572577,"source":"naver:world:day","retrievedAt":"2026-12-30T17:14:46.921Z"}
