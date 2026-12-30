@@ -1,0 +1,26 @@
+{
+  "name": "gnomon-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "전략 랩실·거래실: 조건을 골라 과거 장을 모의투자처럼 재생하는 웹",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "validate": "node --experimental-strip-types scripts/validate.ts"
+  },
+  "dependencies": {
+    "@fontsource/doto": "^6.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "thinking-orbs": "^0.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

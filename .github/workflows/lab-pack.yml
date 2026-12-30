@@ -1,0 +1,70 @@
+name: Strategy lab data
+# 랩실(lab/) 데이터 묶음: 10년 가격 캐시(eval.yml이 남긴 .cache/eval)로 scripts/lab-pack.mjs를 돌려
+# lab/public/data/ 에 해마다 한 파일씩 만들고, 랩실 계산 엔진이 전략 조사 숫자와 맞는지 확인(data/eval/lab/validate.md)한 뒤
+# 이 브랜치에 커밋해요. 규칙만, AI·API 비용 없음. 배포는 하지 않아요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['scripts/lab-pack.mjs', 'lab/src/engine/**', 'lab/scripts/**', '.github/workflows/lab-pack.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lab-pack
+  cancel-in-progress: true
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Fetch prices when the cache is missing (prices only)
+        run: |
+          if [ ! -s .cache/eval/KOSPI.json ]; then
+            npm ci --ignore-scripts && npm run build && node dist/cli/evalFetch.js --flowsTop 0
+          fi
+          echo "prices $(ls .cache/eval/prices | wc -l), flows $(ls .cache/eval/flows 2>/dev/null | wc -l), filings $(ls .cache/eval/events 2>/dev/null | wc -l)"
+      - name: Flows and filings for the most traded stocks when the cache has none (free sources)
+        id: flows
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          if [ "$(ls .cache/eval/flows 2>/dev/null | wc -l)" -lt 50 ]; then
+            [ -d dist ] || { npm ci --ignore-scripts && npm run build; }
+            node dist/cli/evalFetch.js --flowsTop 100 --flowsFrom 2020-01-01
+            echo "fetched=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep the fetched flows and filings
+        if: steps.flows.outputs.fetched == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-lab-${{ github.run_id }}
+      - name: Build the data pack
+        run: |
+          rm -rf lab/public/data
+          node --max-old-space-size=6000 scripts/lab-pack.mjs .cache/eval lab/public/data
+          du -sh lab/public/data
+      - name: Check the lab engine against the strategy study
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          mkdir -p ../data/eval/lab
+          node --max-old-space-size=6000 --experimental-strip-types scripts/validate.ts public/data ../data/eval/hackathon/strategies.json ../data/eval/lab/validate.md
+          cat ../data/eval/lab/validate.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the data pack
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add lab/public/data data/eval/lab/validate.md
+          git commit -m "data: strategy lab pack $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
