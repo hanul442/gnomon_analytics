@@ -22,6 +22,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Data pack
+        working-directory: .
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: scripts/lab-data.sh 0 lab/public/data
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build

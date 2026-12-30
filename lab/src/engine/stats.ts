@@ -1,5 +1,6 @@
-// 같은 조건을 모든 시작일로 돌려 9일 대회 성적을 모아요. 무작위로 고르는 상대 9팀과 견줘 1등 확률도 봐요.
-import { candidates, indexReturn, reseed, run, type Config, type Run } from './engine.ts';
+// 같은 조건을 시험 기간 안 모든 시작일로 돌려 대회 성적을 모아요. 무작위로 고르는 상대 9팀과 견줘 1등 확률도 봐요.
+// 연속 운용이면 기간 전체를 한 번에 돌려요.
+import { candidates, CURRENT_RANGE, CURRENT_RULE, indexReturn, needsFlow, reseed, run, type Config, type Run } from './engine.ts';
 import type { Market } from './data.ts';
 
 export const SPLIT = 20230101;
@@ -11,11 +12,15 @@ export interface Summary {
   first: number; top3: number; tradesPer: number;
 }
 export interface Batch {
-  from: number; to: number; starts: number[];
+  from: number; to: number; starts: number[]; window: number;
   mine: { all: Summary; pre: Summary; post: Summary };
   rows: { s: number; ret: number; kospi: number; idx: number; rank: number }[];
   index: { all: Summary; pre: Summary; post: Summary };
   note: string;
+}
+export interface Continuous {
+  start: number; end: number; ret: number; kospi: number; cagr: number; maxDD: number; expo: number;
+  buys: number; wins: number; sells: number; curve: { t: number; equity: number; kospi: number }[];
 }
 
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
@@ -34,37 +39,61 @@ function summarize(rows: { ret: number; kospi: number; maxDD?: number; expo?: nu
   };
 }
 
-/** 무작위 상대 팀: 같은 브레이크, 손절 7%, 9일 보유(전략 조사의 '손절형' 상대). */
-const RIVAL: Config = { rank: 'random', universe: 300, filters: [], signals: [], signalDays: 1, regime: false, hold: 9, stop: 0.07, risk: 0.01, cap: 0.2, slots: 5, brakes: true, fill: false };
+/** 무작위 상대 팀: 거래대금 상위 300 안에서 아무거나, 손절 7%, 9일 보유(전략 조사의 '손절형' 상대). */
+export const RIVAL: Config = { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 300 }, random: true, rank: [], filters: [], signals: [], regime: { on: false, idx: 1, n: 60 }, hold: 9, stop: 0.07, risk: 0.01, cap: 0.2, slots: 5, brakes: true, cost: 0.41 };
 
-/**
- * from~to(yyyymmdd) 안에서 매일 시작하는 9일 대회를 다 돌려요. 불러온 해 안에서만 돌아요.
- * 외국인 수급 조건이 있으면 수급 자료가 있는 날(meta.flowsFrom)부터예요.
- */
-export function batch(m: Market, c: Config, from: number, to: number, opts: { rivals?: boolean; onProgress?: (p: number) => void } = {}): Batch {
-  const [lo, hi] = m.span();
-  const flowFrom = c.filters.includes('foreign20') ? m.meta.flowsFrom : 0;
+/** 시험할 수 있는 첫날·마지막 날(t). 조건과 불러온 해, 시험 기간 설정을 다 따져요. */
+export function testSpan(m: Market, c: Config): [number, number, string] {
+  const [, hi] = m.span();
+  let lo = m.warm() + 9;
+  let note = '';
+  if (needsFlow(c)) { const f = m.indexOf(m.meta.flowsFrom); if (f > lo) { lo = f; note = '외국인·기관 수급 조건이 있어서 2020년 3월 뒤만 봐요'; } }
+  let a = lo, b = hi;
+  if (c.from) a = Math.max(lo, m.indexOf(c.from));
+  if (c.to) b = Math.min(hi, m.indexOf(c.to + 1) - 1);
+  return [a, b, note];
+}
+
+/** 시험 기간 안에서 매일 시작하는 대회를 다 돌려요. */
+export function batch(m: Market, c: Config, opts: { rivals?: boolean } = {}): Batch {
+  const [a, b, note] = testSpan(m, c);
+  const w = Math.max(1, Math.round(c.window));
   const starts: number[] = [];
-  for (let s = Math.max(lo + 1, m.meta.from + 9); s + 8 <= hi; s++) { const d = m.cal[s]; if (d >= from && d <= to && d >= flowFrom) starts.push(s); }
+  for (let s = a; s + w - 1 <= b; s++) starts.push(s);
   // 후보는 날짜·조건에만 달려 있어서 한 번만 계산해요(무작위 순위는 매번 새로)
   const cache = new Map<number, number[]>();
-  const candidatesOf = c.rank === 'random' ? undefined : (t: number) => { let l = cache.get(t); if (!l) { l = candidates(m, t, c); cache.set(t, l); } return l; };
+  const candidatesOf = c.random ? undefined : (t: number) => { let l = cache.get(t); if (!l) { l = candidates(m, t, c); cache.set(t, l); } return l; };
   reseed(42);
   const rows: { s: number; ret: number; kospi: number; idx: number; rank: number; maxDD: number; expo: number; trades: number }[] = [];
-  starts.forEach((s, i) => {
-    const r: Run = run(m, c, s, { window: 9, capital: 1, whole: false, record: false, candidatesOf });
+  const rivalW = { ...RIVAL, window: w };
+  for (const s of starts) {
+    const r: Run = run(m, c, s, { window: w, capital: 1, whole: false, record: false, candidatesOf });
     let rank = 1;
-    if (opts.rivals !== false) for (let k = 0; k < RIVALS; k++) { const o = run(m, RIVAL, s, { window: 9, capital: 1, whole: false, record: false }); if (o.ret > r.ret) rank++; }
-    rows.push({ s, ret: r.ret, kospi: r.kospi, idx: indexReturn(m, s), rank, maxDD: r.maxDD, expo: r.expo, trades: r.trades.filter((x) => x.side === 'buy').length });
-    if (i % 50 === 0) opts.onProgress?.(i / starts.length);
-  });
+    if (opts.rivals !== false) for (let k = 0; k < RIVALS; k++) { const o = run(m, rivalW, s, { window: w, capital: 1, whole: false, record: false }); if (o.ret > r.ret) rank++; }
+    rows.push({ s, ret: r.ret, kospi: r.kospi, idx: indexReturn(m, s, w), rank, maxDD: r.maxDD, expo: r.expo, trades: r.trades.filter((x) => x.side === 'buy').length });
+  }
   const pre = rows.filter((x) => m.cal[x.s] < SPLIT), post = rows.filter((x) => m.cal[x.s] >= SPLIT);
   const idxRows = (l: typeof rows) => l.map((x) => ({ ret: x.idx, kospi: x.kospi }));
   return {
-    from, to, starts,
+    from: starts.length ? m.cal[starts[0]] : 0, to: starts.length ? m.cal[starts[starts.length - 1] + w - 1] : 0, starts, window: w,
     mine: { all: summarize(rows), pre: summarize(pre), post: summarize(post) },
     index: { all: summarize(idxRows(rows)), pre: summarize(idxRows(pre)), post: summarize(idxRows(post)) },
     rows: rows.map(({ s, ret, kospi, idx, rank }) => ({ s, ret, kospi, idx, rank })),
-    note: flowFrom ? '외국인 수급 조건이 있어서 2020년 3월 뒤 대회만 봐요' : '',
+    note,
+  };
+}
+
+/** 시험 기간 전체를 한 계좌로 쭉 돌려요(연속 운용). */
+export function continuous(m: Market, c: Config): Continuous | null {
+  const [a, b] = testSpan(m, c);
+  if (b <= a) return null;
+  const r = run(m, c, a, { window: b - a + 1, capital: 1, whole: false, record: true, rolling: true });
+  const sells = r.trades.filter((x) => x.side === 'sell');
+  const years = (b - a + 1) / 245;
+  const kospi = indexReturn(m, a, b - a + 1);
+  return {
+    start: a, end: b, ret: r.ret, kospi, cagr: (1 + r.ret) ** (1 / Math.max(years, 1 / 245)) - 1, maxDD: r.maxDD, expo: r.expo,
+    buys: r.trades.filter((x) => x.side === 'buy').length, sells: sells.length, wins: sells.filter((x) => (x.ret ?? 0) > 0).length,
+    curve: r.days.map((d) => ({ t: d.t, equity: d.equity, kospi: d.kospi })),
   };
 }

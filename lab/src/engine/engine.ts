@@ -1,192 +1,291 @@
-// 조건(Config)으로 종목 후보를 고르고, 9거래일 대회(또는 더 긴 기간)를 하루씩 돌려요.
-// 규칙은 scripts/hackathon-strategies.mjs 의 contest()와 같아요: 신호 다음 날 시가 매수, 손절·보유일·대회 끝 매도,
-// 비용(수수료 0.015%, 세금 0.18%, 미끄러짐 0.1%), 브레이크 4단계(거래당 위험, 하루 -2% 다음 날 쉼, 누적 -3% 비중 절반, 누적 -5% 새 매수 멈춤).
-import { FLAG, type FlagKey, type Market } from './data.ts';
+// 조건(Config)으로 종목 후보를 고르고, 대회(기본 9거래일) 또는 연속 운용을 하루씩 돌려요.
+// 기본값은 scripts/hackathon-strategies.mjs 의 contest()와 같아요: 신호 다음 날 시가 매수, 손절·보유일·대회 끝 매도,
+// 비용(수수료 0.015%, 세금 0.18%, 미끄러짐 0.1%), 브레이크(하루 -2% 다음 날 쉼, 누적 -3% 비중 절반, 누적 -5% 새 매수 멈춤).
+import type { Market } from './data.ts';
+import { feature, indexMA, type FeatKey } from './features.ts';
+import { BOOL_BY, boolFeature, signal, SIG_BY, type BoolKey, type SigKey } from './signals.ts';
 
-export const FEE = 0.00015, TAX = 0.0018, SLIP = 0.001, ETF_SLIP = 0.0005, KEEP = 12;
+export const FEE = 0.00015, TAX = 0.0018, ETF_SLIP = 0.0005, KEEP = 12;
 
-export type RankKey = 'trend' | 'hi52' | 'mom20' | 'lowvol' | 'volume' | 'random';
-export type FilterKey = 'foreign20' | 'noSpike' | 'rsiUnder70' | 'upDay' | 'nearMA20' | 'aboveMA20' | 'aboveMA60' | 'earnings' | 'goodNews' | 'newHigh';
-export type SignalKey = 'harami' | 'engulf' | 'hammer' | 'mstar' | 'fvg' | 'ob' | 'sweep' | 'macross' | 'ma20b' | 'support' | 'resist' | 'rsi30' | 'rsi2';
+// ---------- 지표 목록(화면에 쓰는 이름·단위)
+export interface FeatDef { k: FeatKey; label: string; unit: string; scale: number; n?: number; group: string; hint?: string }
+export const FEATS: FeatDef[] = [
+  { k: 'ret', label: 'N일 상승률', unit: '%', scale: 0.01, n: 20, group: '추세' },
+  { k: 'hi', label: 'N일 최고가 대비', unit: '%', scale: 0.01, n: 252, group: '추세', hint: '0%면 최고가, -10%면 최고가보다 10% 아래(52주 = 252일)' },
+  { k: 'lo', label: 'N일 최저가 대비 상승', unit: '%', scale: 0.01, n: 60, group: '추세' },
+  { k: 'gap', label: '이격도(N일선 대비)', unit: '%', scale: 0.01, n: 20, group: '이평선', hint: '+5%면 N일선보다 5% 위' },
+  { k: 'slope', label: 'N일선 기울기(5일 동안)', unit: '%', scale: 0.01, n: 20, group: '이평선' },
+  { k: 'rsi', label: 'RSI(N)', unit: '', scale: 1, n: 14, group: '보조지표' },
+  { k: 'vol', label: 'N일 변동성(하루 기준)', unit: '%', scale: 0.01, n: 60, group: '보조지표' },
+  { k: 'spike', label: 'N일 중 하루 최대 상승', unit: '%', scale: 0.01, n: 20, group: '보조지표' },
+  { k: 'tv', label: 'N일 평균 거래대금', unit: '억', scale: 1e8, n: 20, group: '거래' },
+  { k: 'vr', label: '거래량 배수(N일 평균 대비)', unit: '배', scale: 1, n: 20, group: '거래' },
+  { k: 'frn', label: '외국인 N일 순매수(거래량 대비)', unit: '%', scale: 0.01, n: 20, group: '수급', hint: '2020년 3월부터, 일부 종목만' },
+  { k: 'inst', label: '기관 N일 순매수(거래량 대비)', unit: '%', scale: 0.01, n: 20, group: '수급', hint: '2020년 3월부터, 일부 종목만' },
+  { k: 'day', label: '그날 등락', unit: '%', scale: 0.01, group: '그날' },
+  { k: 'body', label: '그날 몸통(시가→종가)', unit: '%', scale: 0.01, group: '그날' },
+  { k: 'opengap', label: '시가 갭', unit: '%', scale: 0.01, group: '그날' },
+  { k: 'cap', label: '시가총액(대략)', unit: '억', scale: 1, group: '기본', hint: '지금 주식 수 × 그날 주가' },
+  { k: 'price', label: '주가', unit: '원', scale: 1, group: '기본' },
+  { k: 'age', label: '상장 후 거래일', unit: '일', scale: 1, group: '기본' },
+];
+export const FEAT_BY = Object.fromEntries(FEATS.map((f) => [f.k, f])) as Record<FeatKey, FeatDef>;
 
+// ---------- 조건 모양
+export interface RangeCfg {
+  top: number; // 거래대금 상위 몇 종목(0 = 전부)
+  tvDays: number; // 거래대금 평균 기간
+  minTv: number; // 최소 평균 거래대금(억, 0 = 안 봄)
+  minPrice: number; minAge: number;
+  market: 0 | 1 | 2; // 0 전체, 1 코스피, 2 코스닥
+  capMin: number; capMax: number; // 억(0 = 안 봄)
+  sectors: number[]; // 비우면 전부
+  noAdmin: boolean; // 관리종목 빼기(지금 목록, 지정일부터)
+}
+export interface RankItem { k: FeatKey; n: number; desc: boolean; w: number }
+export type CondKey = FeatKey | BoolKey;
+export interface Cond { k: CondKey; n: number; op: 'gt' | 'lt' | 'is' | 'not'; v: number; p?: number }
+export interface Sig { k: SigKey; p: number[] }
 export interface Config {
-  rank: RankKey;
-  universe: number; // 그날 거래대금 상위 몇 종목 안에서
-  filters: FilterKey[];
-  signals: SignalKey[]; // 하나라도 났을 때만(비우면 신호 조건 없음)
-  signalDays: number; // 신호를 최근 며칠 안에서 볼지(1 = 그날만)
-  regime: boolean; // 코스피가 60일선 위일 때만 새로 사기
-  hold: number; // 최대 보유 거래일
-  stop: number; // 손절 폭(0.07 = -7%)
-  risk: number; // 손절 한 번에 잃는 계좌 비율(0.02 = 2%)
-  cap: number; // 한 종목 최대 비중
-  slots: number; // 동시에 들고 있을 종목 수
-  brakes: boolean;
-  halt?: number; // 브레이크 마지막 단계: 누적 손실이 이만큼이면 새 매수 멈춤(기본 0.05)
-  fill: boolean; // 남는 현금은 코스피(ETF)에
+  range: RangeCfg;
+  rank: RankItem[]; random?: boolean;
+  filters: Cond[];
+  signals: Sig[]; signalDays: number;
+  regime: { on: boolean; idx: 1 | 2; n: number };
+  hold: number; // 최대 보유 거래일(0 = 제한 없음)
+  stop: number; tp: number; tpPart: number; trail: number; // 0 = 안 씀
+  buySplit: number; // 나눠 사기 횟수(1 = 한 번에)
+  slots: number; weight: 'risk' | 'equal' | 'rank'; risk: number; cap: number;
+  brakes: boolean; halt: number; fill: boolean;
+  cost: number; // 왕복 비용 %(0.41 = 지금 규칙)
+  window: number; // 대회 길이(거래일)
+  continuous: boolean; // 대회 대신 기간 전체를 한 번에
+  from: number; to: number; // 시험 기간 yyyymmdd(0 = 불러온 처음·끝)
 }
 
-export const RANKS: { id: RankKey; label: string; hint: string }[] = [
-  { id: 'trend', label: '추세(52주 고가+20일 상승)', hint: '두 순위를 더해 높은 순' },
-  { id: 'hi52', label: '52주 고가 근접', hint: '20일 상승한 종목 중 52주 고가에 가까운 순' },
-  { id: 'mom20', label: '20일 상승률', hint: '최근 20일 많이 오른 순' },
-  { id: 'lowvol', label: '낮은 변동성', hint: '60일 변동성 낮은 순' },
-  { id: 'volume', label: '거래량 급증', hint: '20일 평균 대비 거래량 많은 순' },
-  { id: 'random', label: '무작위(운 비교용)', hint: '아무렇게나' },
-];
-export const FILTERS: { id: FilterKey; label: string; group: string }[] = [
-  { id: 'foreign20', label: '외국인 20일 순매수 플러스', group: '수급' },
-  { id: 'noSpike', label: '급등주 제외(20일 안 하루 +15%)', group: '차트' },
-  { id: 'rsiUnder70', label: 'RSI(14) 70 아래', group: '차트' },
-  { id: 'upDay', label: '그날 양봉으로 오름', group: '캔들' },
-  { id: 'nearMA20', label: '20일선 2% 안까지 눌림', group: '이평선' },
-  { id: 'aboveMA20', label: '20일선 위', group: '이평선' },
-  { id: 'aboveMA60', label: '60일선 위', group: '이평선' },
-  { id: 'newHigh', label: '60일 만의 첫 52주 신고가', group: '차트' },
-  { id: 'earnings', label: '최근 실적 발표 반응 +2%', group: '공시' },
-  { id: 'goodNews', label: '3일 안 자사주·공급계약 공시', group: '공시' },
-];
-export const SIGNALS: { id: SignalKey; label: string; group: string }[] = [
-  { id: 'harami', label: '양봉 잉태형', group: '캔들' },
-  { id: 'engulf', label: '상승 장악형', group: '캔들' },
-  { id: 'hammer', label: '망치형', group: '캔들' },
-  { id: 'mstar', label: '샛별형', group: '캔들' },
-  { id: 'fvg', label: 'FVG 되돌림', group: 'ICT' },
-  { id: 'ob', label: '오더블록 되돌림', group: 'ICT' },
-  { id: 'sweep', label: '유동성 사냥', group: 'ICT' },
-  { id: 'macross', label: '5·20일선 골든크로스', group: '이평선' },
-  { id: 'ma20b', label: '상승 20일선 지지 반등', group: '이평선' },
-  { id: 'support', label: '60일 지지선 지킴', group: '지지·저항' },
-  { id: 'resist', label: '60일 저항 돌파+거래량', group: '지지·저항' },
-  { id: 'rsi30', label: 'RSI(14) 30 회복', group: 'RSI' },
-  { id: 'rsi2', label: 'RSI(2) 10 아래+200일선 위', group: 'RSI' },
-];
-const LABEL: Record<string, string> = Object.fromEntries([...FILTERS, ...SIGNALS].map((x) => [x.id, x.label]));
-
-/** 지금 규칙: 추세 + 외국인 20일 순매수, 그날 상위 100종목, 9일 보유, 손절 7%, 60일선, 거래당 위험 2% (전략 조사 v5). */
+export const CURRENT_RANGE: RangeCfg = { top: 100, tvDays: 20, minTv: 0, minPrice: 1000, minAge: 250, market: 0, capMin: 0, capMax: 0, sectors: [], noAdmin: false };
+/** 지금 규칙: 추세 + 외국인 20일 순매수, 그날 거래대금 상위 100종목, 9일 보유, 손절 7%, 60일선, 거래당 위험 2% (전략 조사 v5). */
 export const CURRENT_RULE: Config = {
-  rank: 'trend', universe: 100, filters: ['foreign20'], signals: [], signalDays: 1, regime: true,
-  hold: 9, stop: 0.07, risk: 0.02, cap: 0.2, slots: 5, brakes: true, halt: 0.05, fill: false,
+  range: CURRENT_RANGE,
+  rank: [{ k: 'hi', n: 252, desc: true, w: 1 }, { k: 'ret', n: 20, desc: true, w: 1 }],
+  filters: [{ k: 'frn', n: 20, op: 'gt', v: 0 }],
+  signals: [], signalDays: 1,
+  regime: { on: true, idx: 1, n: 60 },
+  hold: 9, stop: 0.07, tp: 0, tpPart: 1, trail: 0, buySplit: 1,
+  slots: 5, weight: 'risk', risk: 0.02, cap: 0.2,
+  brakes: true, halt: 0.05, fill: false, cost: 0.41,
+  window: 9, continuous: false, from: 0, to: 0,
 };
+const sig = (k: SigKey): Sig => ({ k, p: SIG_BY[k].params.map((x) => x.def) });
+const R300 = { ...CURRENT_RANGE, top: 300 };
 export const PRESETS: { id: string; label: string; config: Config }[] = [
   { id: 'current', label: '지금 규칙(추세+외국인)', config: CURRENT_RULE },
-  { id: 'trend', label: '추세만(300종목)', config: { ...CURRENT_RULE, universe: 300, filters: ['noSpike'], stop: 0.1 } },
-  { id: 'harami', label: '양봉 잉태형', config: { ...CURRENT_RULE, rank: 'volume', universe: 300, filters: [], signals: ['harami'], regime: false, hold: 5 } },
-  { id: 'ict', label: 'ICT 오더블록·FVG', config: { ...CURRENT_RULE, rank: 'volume', universe: 300, filters: [], signals: ['ob', 'fvg'], regime: false, hold: 5 } },
-  { id: 'trendCandle', label: '추세+외국인+최근 3일 캔들', config: { ...CURRENT_RULE, signals: ['harami', 'engulf', 'hammer', 'mstar'], signalDays: 3 } },
+  { id: 'trend', label: '추세만(300종목)', config: { ...CURRENT_RULE, range: R300, filters: [{ k: 'spike', n: 20, op: 'lt', v: 15 }], stop: 0.1 } },
+  { id: 'harami', label: '양봉 잉태형', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('harami')], regime: { on: false, idx: 1, n: 60 }, hold: 5 } },
+  { id: 'ict', label: 'ICT 오더블록·FVG', config: { ...CURRENT_RULE, range: R300, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('ob'), sig('fvg')], regime: { on: false, idx: 1, n: 60 }, hold: 5 } },
+  { id: 'trendCandle', label: '추세+외국인+최근 3일 캔들', config: { ...CURRENT_RULE, signals: [sig('harami'), sig('engulf'), sig('hammer'), sig('mstar')], signalDays: 3 } },
+  { id: 'box', label: '박스 돌파(전 종목, 거래대금 10억+)', config: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 0, minTv: 10 }, rank: [{ k: 'vr', n: 20, desc: true, w: 1 }], filters: [], signals: [sig('box')], hold: 10, stop: 0.05, tp: 0.15, trail: 0.08 } },
+  { id: 'pull', label: '오른 뒤 20일선 눌림', config: { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: 500 }, filters: [{ k: 'maOrder', n: 0, op: 'is', v: 0 }], signals: [sig('pull')], hold: 15, tp: 0.12 } },
 ];
+
+/** 예전(1판) 저장 조건을 새 모양으로 바꿔요. 이미 새 모양이면 빠진 칸만 채워요. */
+export function upgrade(x: unknown): Config {
+  const o = (x ?? {}) as Record<string, unknown>;
+  if (o.range && Array.isArray(o.rank)) return { ...CURRENT_RULE, ...(o as unknown as Config), range: { ...CURRENT_RANGE, ...(o.range as RangeCfg) }, regime: { ...CURRENT_RULE.regime, ...((o.regime as object) ?? {}) } };
+  const c: Config = { ...CURRENT_RULE, range: { ...CURRENT_RANGE, top: Number(o.universe) || 100 } };
+  const rk = o.rank as string;
+  c.rank = rk === 'hi52' ? [{ k: 'hi', n: 252, desc: true, w: 1 }] : rk === 'mom20' ? [{ k: 'ret', n: 20, desc: true, w: 1 }] : rk === 'lowvol' ? [{ k: 'vol', n: 60, desc: false, w: 1 }] : rk === 'volume' ? [{ k: 'vr', n: 20, desc: true, w: 1 }] : CURRENT_RULE.rank;
+  c.random = rk === 'random';
+  const F: Record<string, Cond> = {
+    foreign20: { k: 'frn', n: 20, op: 'gt', v: 0 }, noSpike: { k: 'spike', n: 20, op: 'lt', v: 15 }, rsiUnder70: { k: 'rsi', n: 14, op: 'lt', v: 70 },
+    upDay: { k: 'up', n: 0, op: 'is', v: 0 }, nearMA20: { k: 'nearMA', n: 20, op: 'is', v: 0, p: 2 }, aboveMA20: { k: 'aboveMA', n: 20, op: 'is', v: 0 }, aboveMA60: { k: 'aboveMA', n: 60, op: 'is', v: 0 },
+    newHigh: { k: 'newHigh', n: 252, op: 'is', v: 0, p: 60 }, earnings: { k: 'earn', n: 60, op: 'is', v: 0, p: 2 }, goodNews: { k: 'news', n: 3, op: 'is', v: 0 },
+  };
+  c.filters = ((o.filters as string[]) ?? []).map((f) => F[f]).filter(Boolean);
+  if (rk === 'hi52') c.filters.push({ k: 'ret', n: 20, op: 'gt', v: 0 });
+  const S: Record<string, Sig> = { harami: sig('harami'), engulf: sig('engulf'), hammer: sig('hammer'), mstar: sig('mstar'), fvg: sig('fvg'), ob: sig('ob'), sweep: sig('sweep'), macross: sig('cross'), ma20b: sig('maBounce'), support: sig('support'), resist: sig('breakout'), rsi30: sig('rsiUp'), rsi2: sig('rsiDip') };
+  c.signals = ((o.signals as string[]) ?? []).map((s) => S[s]).filter(Boolean);
+  for (const k of ['signalDays', 'hold', 'stop', 'risk', 'cap', 'slots', 'brakes', 'halt', 'fill'] as const) if (o[k] !== undefined) (c as unknown as Record<string, unknown>)[k] = o[k];
+  c.regime = { on: o.regime !== false, idx: 1, n: 60 };
+  return c;
+}
 
 let seed = 42;
 export function reseed(s: number) { seed = s >>> 0; }
 export const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
-/** 순위 매기기. trend는 두 순위의 합(작을수록 위), 나머지는 값 순서. */
-function ranked(m: Market, u: number[], t: number, rank: RankKey): number[] {
-  if (rank === 'random') { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  if (rank === 'trend') {
-    const a = [...u].sort((x, y) => m.hi52(y, t) - m.hi52(x, t));
-    const b = [...u].sort((x, y) => m.r20(y, t) - m.r20(x, t));
-    const sc = new Map<number, number>();
-    a.forEach((id, i) => sc.set(id, i));
-    b.forEach((id, i) => sc.set(id, (sc.get(id) ?? 0) + i));
-    return [...u].sort((x, y) => (sc.get(x) ?? 0) - (sc.get(y) ?? 0));
+/** 수급 자료가 필요한 조건인지(있으면 2020년 3월부터만 시험해요). */
+export const needsFlow = (c: Config) => c.rank.some((r) => r.k === 'frn' || r.k === 'inst') || c.filters.some((f) => f.k === 'frn' || f.k === 'inst');
+
+/** 그날 종목 범위(row 번호), 거래대금 많은 순. */
+export function rangeRows(m: Market, t: number, r: RangeCfg): number[] {
+  const d = t - m.A;
+  if (d < 0 || t > m.B || t < m.warm() - 1) return [];
+  const tv = feature(m, 'tv', r.tvDays), vol = feature(m, 'vol', 60), cap = r.capMin || r.capMax ? feature(m, 'cap', 0) : null;
+  const sec = r.sectors.length ? new Set(r.sectors) : null, day = m.cal[t], meta = m.meta;
+  const out: number[] = [];
+  for (let row = 0; row < m.R; row++) {
+    const k = row * m.D + d, c = m.C[k];
+    if (!(c >= r.minPrice) || m.age[k] < r.minAge || Number.isNaN(tv[k]) || Number.isNaN(vol[k])) continue;
+    if (r.minTv && tv[k] < r.minTv * 1e8) continue;
+    const id = m.ids[row];
+    if (r.market && meta.market[id] !== r.market) continue;
+    if (cap && ((r.capMin && !(cap[k] >= r.capMin)) || (r.capMax && !(cap[k] <= r.capMax)))) continue;
+    if (sec && !sec.has(meta.sector[id])) continue;
+    if (r.noAdmin && meta.admin[id] && day >= meta.admin[id]) continue;
+    out.push(row);
   }
-  if (rank === 'hi52') return u.filter((id) => m.r20(id, t) > 0).sort((x, y) => m.hi52(y, t) - m.hi52(x, t));
-  if (rank === 'mom20') return [...u].sort((x, y) => m.r20(y, t) - m.r20(x, t));
-  if (rank === 'lowvol') return [...u].sort((x, y) => m.vol60(x, t) - m.vol60(y, t));
-  return [...u].sort((x, y) => (m.vr(y, t) || 0) - (m.vr(x, t) || 0));
+  out.sort((x, y) => tv[y * m.D + d] - tv[x * m.D + d]);
+  return r.top > 0 ? out.slice(0, r.top) : out;
 }
 
-const FILTER_FLAG: Partial<Record<FilterKey, FlagKey>> = { upDay: 'upDay', nearMA20: 'nearMA20', aboveMA20: 'aboveMA20', aboveMA60: 'aboveMA60', earnings: 'earnings', goodNews: 'goodNews', newHigh: 'newHigh' };
-function passes(m: Market, id: number, t: number, f: FilterKey): boolean {
-  if (f === 'foreign20') return m.f20(id, t) > 0;
-  if (f === 'noSpike') return !(m.max20(id, t) > 0.15);
-  if (f === 'rsiUnder70') return m.rsi14(id, t) < 70;
-  return (m.flags(id, t) & FLAG[FILTER_FLAG[f]!]) !== 0;
+/** 순위: 기준마다 줄 세운 자리(0부터)에 가중치를 곱해 더하고, 작은 순. */
+function ranked(m: Market, u: number[], t: number, c: Config): number[] {
+  if (c.random) { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const items = c.rank.filter((x) => x.w > 0);
+  if (!items.length) return u;
+  const d = t - m.A, D = m.D;
+  if (items.length === 1) { const v = feature(m, items[0].k, items[0].n); return [...u].sort(items[0].desc ? (x, y) => v[y * D + d] - v[x * D + d] : (x, y) => v[x * D + d] - v[y * D + d]); }
+  const sc = new Map<number, number>();
+  for (const it of items) {
+    const v = feature(m, it.k, it.n);
+    const a = [...u].sort(it.desc ? (x, y) => v[y * D + d] - v[x * D + d] : (x, y) => v[x * D + d] - v[y * D + d]);
+    a.forEach((row, i) => sc.set(row, (sc.get(row) ?? 0) + i * it.w));
+  }
+  return [...u].sort((x, y) => (sc.get(x) ?? 0) - (sc.get(y) ?? 0));
 }
-/** 최근 signalDays 안(그날 포함)에 고른 신호 중 하나가 난 날. 없으면 -1. */
-function signalHit(m: Market, id: number, t: number, c: Config): { day: number; keys: SignalKey[] } | null {
-  let mask = 0;
-  for (const s of c.signals) mask |= FLAG[s];
-  for (let d = t; d > t - c.signalDays && d >= 0; d--) {
-    const f = m.flags(id, d) & mask;
-    if (f) return { day: d, keys: c.signals.filter((s) => f & FLAG[s]) };
+
+/** 조건 하나가 맞는지 확인하는 함수(row, d). */
+export function condTest(m: Market, f: Cond): (k: number) => boolean {
+  const fd = FEAT_BY[f.k as FeatKey];
+  if (fd) {
+    const v = feature(m, fd.k, f.n), x = f.v * fd.scale;
+    return f.op === 'lt' ? (k) => v[k] < x : (k) => v[k] > x;
+  }
+  const b = boolFeature(m, f.k as BoolKey, f.n, f.p ?? BOOL_BY[f.k as BoolKey]?.p?.def ?? 0);
+  return f.op === 'not' ? (k) => b[k] === 0 : (k) => b[k] === 1;
+}
+
+/** 최근 signalDays 안(그날 포함)에 고른 신호 중 하나가 난 날과 그 신호들. */
+export function signalHit(m: Market, row: number, t: number, c: Config): { day: number; keys: number[] } | null {
+  const sigs = c.signals.map((s) => signal(m, s.k, s.p));
+  for (let x = t; x > t - c.signalDays && x >= m.A; x--) {
+    const k = row * m.D + (x - m.A);
+    const keys = sigs.map((s, i) => (s[k] ? i : -1)).filter((i) => i >= 0);
+    if (keys.length) return { day: x, keys };
   }
   return null;
 }
 
-/** 신호일 t의 매수 후보(많아야 KEEP개), 순위 순. */
+/** 신호일 t의 매수 후보(많아야 KEEP개, 종목 번호), 순위 순. */
 export function candidates(m: Market, t: number, c: Config): number[] {
-  const u = m.universe(t, c.universe);
+  const u = rangeRows(m, t, c.range);
   if (!u.length) return [];
-  let l = ranked(m, u, t, c.rank);
-  const fs = c.filters.filter((f) => f !== 'noSpike');
-  if (fs.length) l = l.filter((id) => fs.every((f) => passes(m, id, t, f)));
-  if (c.signals.length) l = l.filter((id) => signalHit(m, id, t, c));
-  if (c.filters.includes('noSpike')) l = l.filter((id) => passes(m, id, t, 'noSpike'));
-  return l.slice(0, KEEP);
+  let l = ranked(m, u, t, c);
+  const d = t - m.A;
+  const tests = c.filters.map((f) => condTest(m, f));
+  if (tests.length) l = l.filter((row) => tests.every((f) => f(row * m.D + d)));
+  if (c.signals.length) l = l.filter((row) => signalHit(m, row, t, c));
+  return l.slice(0, KEEP).map((row) => m.ids[row]);
 }
+
+const fmtN = (x: number) => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('ko-KR') : String(Math.round(x * 10) / 10));
+export function featLabel(k: FeatKey, n: number) { const f = FEAT_BY[k]; return f.n ? f.label.replace('N일', `${n}일`).replace('(N)', `(${n})`) : f.label; }
+export function condLabel(f: Cond) {
+  const fd = FEAT_BY[f.k as FeatKey];
+  if (fd) return `${featLabel(fd.k, f.n)} ${f.op === 'lt' ? '<' : '>'} ${fmtN(f.v)}${fd.unit}`;
+  const b = BOOL_BY[f.k as BoolKey];
+  const s = b.label.replace('N일', `${f.n}일`) + (b.p && f.p !== undefined && f.k !== 'newHigh' ? ` ${f.p}${b.p.unit ?? ''}` : '');
+  return f.op === 'not' ? `${s} 아님` : s;
+}
+export function sigLabel(s: Sig) { return SIG_BY[s.k].label; }
 
 /** 왜 샀는지 한 줄. */
 export function reason(m: Market, id: number, t: number, c: Config, place: number): string {
   const bits: string[] = [];
-  const rl = RANKS.find((r) => r.id === c.rank)!.label.replace(/\(.*\)/, '');
-  bits.push(c.rank === 'random' ? '무작위로 뽑힘' : `${rl} ${place + 1}위`);
-  const h = m.hi52(id, t), r = m.r20(id, t);
-  if (c.rank === 'trend' || c.rank === 'hi52') bits.push(`52주 고가의 ${(h * 100).toFixed(0)}%`);
-  if (c.rank === 'trend' || c.rank === 'mom20' || c.rank === 'hi52') bits.push(`20일 ${r >= 0 ? '+' : ''}${(r * 100).toFixed(1)}%`);
-  if (c.rank === 'volume') bits.push(`거래량 ${m.vr(id, t).toFixed(1)}배`);
-  for (const f of c.filters) if (f !== 'noSpike') bits.push(LABEL[f]);
-  if (c.signals.length) { const s = signalHit(m, id, t, c); if (s) bits.push(s.keys.map((k) => LABEL[k]).join('·') + (s.day < t ? ` (${t - s.day}일 전)` : '')); }
+  bits.push(c.random ? '무작위로 뽑힘' : `순위 ${place + 1}위`);
+  const row = m.rowOf[id], k = row * m.D + (t - m.A);
+  for (const it of c.rank.slice(0, 3)) {
+    const v = feature(m, it.k, it.n)[k], fd = FEAT_BY[it.k];
+    if (!Number.isNaN(v)) bits.push(`${featLabel(it.k, it.n)} ${fmtN(v / fd.scale)}${fd.unit}`);
+  }
+  for (const f of c.filters) bits.push(condLabel(f));
+  if (c.signals.length) { const s = signalHit(m, row, t, c); if (s) bits.push(s.keys.map((i) => sigLabel(c.signals[i])).join('·') + (s.day < t ? ` (${t - s.day}일 전)` : '')); }
   return bits.join(' · ');
 }
 
+// ---------- 돌리기
 export type DayState = 'rest-regime' | 'rest-pause' | 'rest-halt' | 'scan' | 'none' | 'full' | 'end';
 export interface Trade { side: 'buy' | 'sell'; t: number; id: number; qty: number; px: number; amount: number; pnl?: number; ret?: number; why: string }
-export interface Holding { id: number; qty: number; px: number; cost: number; t: number; stop: number; why: string }
+export interface Holding { id: number; qty: number; px: number; cost: number; t: number; stop: number; why: string; peak: number; tpDone: boolean; todo: number; wT: number }
 export interface Day {
-  t: number;
-  equity: number; // 장 마감 평가금액
-  cash: number;
-  kospi: number; // 같은 돈을 코스피에 넣었을 때
+  t: number; equity: number; cash: number; kospi: number;
   holdings: { id: number; qty: number; px: number; close: number; value: number; ret: number }[];
   trades: Trade[];
-  next: { state: DayState; picks: number[]; note: string }; // 장 끝나고 내일 무엇을 할지
+  next: { state: DayState; picks: number[]; note: string };
 }
 export interface Run { start: number; end: number; capital: number; days: Day[]; trades: Trade[]; holdings: Holding[]; ret: number; kospi: number; maxDD: number; expo: number; first: { state: DayState; picks: number[]; note: string } }
-
 export interface RunOpts {
-  window: number; // 거래일 수(대회는 9)
-  capital: number;
-  whole: boolean; // 주식을 1주 단위로 살지(검증은 소수 주)
-  record: boolean; // 화면용 하루 기록을 남길지
+  window: number; capital: number; whole: boolean; record: boolean;
   allin?: boolean; // 무작위 상대 팀용: 20%씩, 브레이크 없음
-  candidatesOf?: (t: number) => number[]; // 같은 조건을 여러 번 돌릴 때 후보를 미리 계산해 둔 것
-  liquidate?: boolean; // 마지막 날 다 팔지(기본 예). 거래실 종이 매매는 들고 있는 채로 둬요
+  candidatesOf?: (t: number) => number[];
+  liquidate?: boolean; // 마지막 날 다 팔지(기본 예)
+  rolling?: boolean; // 연속 운용: 누적 손실로 멈추면 5거래일 쉬고 그날부터 다시 0으로 세요
 }
 
-/** 한 번의 대회(start부터 window 거래일)를 돌려요. 신호는 start-1 장 마감 기준. */
+/** 왕복 비용 %를 미끄러짐으로 바꿔요(수수료·세금은 그대로). 0.41% → 0.1%. */
+export function slipOf(cost: number) { return Math.max(0, (cost / 100 - 2 * FEE - TAX) / 2); }
+export function costText(cost: number) { return `왕복 ${cost}%`; }
+
 export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
-  const end = Math.min(m.T - 1, start + o.window - 1);
-  const K0 = o.capital;
+  const end = Math.min(m.span()[1], start + o.window - 1);
+  const K0 = o.capital, SLIP = slipOf(c.cost), tax = c.cost / 100 < 2 * FEE + TAX ? Math.max(0, c.cost / 100 - 2 * FEE) : TAX;
+  const regimeMA = c.regime.on ? indexMA(m, c.regime.idx, c.regime.n) : null, IDX = c.regime.idx === 2 ? m.QC : m.KC;
   let lastEq = K0, cash = K0, pos: Holding[] = [], queue: { id: number; w: number; why: string }[] = [], pausedUntil = -1, peak = K0, prevEq = K0, maxDD = 0, expo = 0;
-  const wBase = o.allin ? 0.2 : Math.min(c.cap, c.risk / c.stop);
+  const halt = c.halt ?? 0.05;
+  const baseW = () => {
+    if (o.allin) return 0.2;
+    if (c.weight === 'equal' || !(c.stop > 0 && c.stop < 1)) return Math.min(c.cap, 1 / c.slots);
+    return Math.min(c.cap, c.risk / c.stop);
+  };
   const trades: Trade[] = [], days: Day[] = [];
   let dayTrades: Trade[] = [];
   const cand = o.candidatesOf ?? ((t: number) => candidates(m, t, c));
-  const sell = (p: Holding, px: number, t: number, why: string) => {
-    const net = p.qty * px * (1 - SLIP) * (1 - FEE - TAX);
+  const sell = (p: Holding, px: number, t: number, why: string, frac = 1) => {
+    const q = p.qty * frac, net = q * px * (1 - SLIP) * (1 - FEE - tax), cost = p.cost * frac;
     cash += net;
-    const tr: Trade = { side: 'sell', t, id: p.id, qty: p.qty, px: px * (1 - SLIP), amount: net, pnl: net - p.cost, ret: net / p.cost - 1, why };
+    const tr: Trade = { side: 'sell', t, id: p.id, qty: q, px: px * (1 - SLIP), amount: net, pnl: net - cost, ret: net / cost - 1, why };
     trades.push(tr); dayTrades.push(tr);
+    p.qty -= q; p.cost -= cost;
   };
+  const buy = (id: number, t: number, amt0: number, why: string): { qty: number; spent: number; px: number } | null => {
+    const op = m.O_(id, t);
+    if (Number.isNaN(op) || op <= 0) return null;
+    const amt = Math.min(cash, amt0);
+    if (amt <= 0.001 * K0) return null;
+    const px = op * (1 + SLIP);
+    let qty = (amt * (1 - FEE)) / px, spent = amt;
+    if (o.whole) { qty = Math.floor(amt / (px * (1 + FEE))); if (qty < 1) return null; spent = qty * px * (1 + FEE); }
+    if (c.fill) cash -= spent * (ETF_SLIP + FEE);
+    cash -= spent;
+    const tr: Trade = { side: 'buy', t, id, qty, px, amount: spent, why };
+    trades.push(tr); dayTrades.push(tr);
+    return { qty, spent, px };
+  };
+  let base = K0, haltUntil = -1;
   const plan = (t: number, eq: number) => {
-    const draw = eq / K0 - 1;
     const none = (state: DayState, note: string) => ({ state, picks: [] as number[], note, list: [] as { id: number; w: number; why: string }[] });
+    if (o.rolling && !o.allin && c.brakes) {
+      if (t < haltUntil) return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 쉬는 중이에요`);
+      if (haltUntil >= 0) { base = eq; haltUntil = -1; }
+    }
+    const draw = eq / base - 1;
     if (!o.allin && c.brakes && t <= pausedUntil) return none('rest-pause', '오늘 계좌가 -2% 넘게 빠져서 내일은 쉬어요');
-    const halt = c.halt ?? 0.05;
-    if (!o.allin && c.brakes && draw <= -halt) return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 새로 사지 않아요`);
-    if (c.regime && !(m.KC[t] > m.KMA60[t])) return none('rest-regime', '코스피가 60일선 아래라 쉬어요');
+    if (!o.allin && c.brakes && draw <= -halt) {
+      if (o.rolling) { haltUntil = t + 5; return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 5거래일 쉬고 다시 세요`); }
+      return none('rest-halt', `누적 -${Math.round(halt * 100)}%라 새로 사지 않아요`);
+    }
+    if (regimeMA && !(IDX[t] > regimeMA[t])) return none('rest-regime', `${c.regime.idx === 2 ? '코스닥' : '코스피'}가 ${c.regime.n}일선 아래라 쉬어요`);
     const held = new Set(pos.map((p) => p.id));
     const room = c.slots - pos.length;
     if (room <= 0) return none('full', `${c.slots}종목을 다 들고 있어요`);
@@ -194,51 +293,64 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     const scale = !o.allin && c.brakes && draw <= -0.03 ? 0.5 : 1;
     const picks = list.map((id, i) => [id, i] as const).filter(([id]) => !held.has(id)).slice(0, room);
     if (!picks.length) return none('none', '조건에 맞는 종목이 없어요');
-    const w = Math.min(c.cap, wBase) * scale;
+    const w0 = baseW() * scale;
+    const wOf = (j: number) => (c.weight === 'rank' && !o.allin && picks.length > 1 ? Math.min(c.cap, w0 * (1.5 - j / (picks.length - 1))) : w0);
     return {
       state: 'scan' as DayState, picks: picks.map(([id]) => id),
       note: `내일 ${picks.length}종목 사요${scale < 1 ? ' (누적 -3%라 비중 절반)' : ''}`,
-      list: picks.map(([id, i]) => ({ id, w, why: o.record ? reason(m, id, t, c, i) : '' })),
+      list: picks.map(([id, i], j) => ({ id, w: wOf(j), why: o.record ? reason(m, id, t, c, i) : '' })),
     };
   };
   const first = plan(start - 1, K0);
   queue = first.list;
   const k0 = m.KO[start] > 0 ? m.KO[start] : m.KC[start - 1];
+  const split = o.allin ? 1 : Math.max(1, Math.round(c.buySplit));
   for (let t = start; t <= end; t++) {
     dayTrades = [];
-    const eqOpen = cash + pos.reduce((a, p) => { const pc = m.C(p.id, t - 1); return a + p.qty * (Number.isNaN(pc) ? p.px : pc); }, 0);
-    for (const b of queue) {
-      const op = m.O(b.id, t);
-      if (Number.isNaN(op) || op <= 0) continue;
-      const amt = Math.min(cash, b.w * eqOpen);
-      if (amt <= 0.001 * K0) continue;
-      const px = op * (1 + SLIP);
-      let qty = amt * (1 - FEE) / px, spent = amt;
-      if (o.whole) { qty = Math.floor(amt / (px * (1 + FEE))); if (qty < 1) continue; spent = qty * px * (1 + FEE); }
-      if (c.fill) cash -= spent * (ETF_SLIP + FEE);
-      cash -= spent;
-      const h: Holding = { id: b.id, qty, px, cost: spent, t, stop: c.stop >= 1 ? -1 : px * (1 - c.stop), why: b.why };
-      pos.push(h);
-      const tr: Trade = { side: 'buy', t, id: b.id, qty, px, amount: spent, why: b.why };
-      trades.push(tr); dayTrades.push(tr);
+    const eqOpen = cash + pos.reduce((a, p) => { const pc = m.C_(p.id, t - 1); return a + p.qty * (Number.isNaN(pc) ? p.px : pc); }, 0);
+    // 나눠 사는 중인 종목 더 사기
+    for (const p of pos) {
+      if (p.todo <= 0) continue;
+      const b = buy(p.id, t, p.wT * eqOpen, p.why);
+      if (!b) continue;
+      p.todo--; p.qty += b.qty; p.cost += b.spent; p.px = (p.cost / p.qty) / (1 + FEE);
+      if (c.stop > 0 && c.stop < 1) p.stop = p.px * (1 - c.stop);
+    }
+    for (const q of queue) {
+      const wT = q.w / split;
+      const b = buy(q.id, t, wT * eqOpen, q.why);
+      if (!b) continue;
+      pos.push({ id: q.id, qty: b.qty, px: b.px, cost: b.spent, t, stop: c.stop > 0 && c.stop < 1 ? b.px * (1 - c.stop) : -1, why: q.why, peak: b.px, tpDone: false, todo: split - 1, wT });
     }
     queue = [];
     if (c.fill) { const kk = t === start ? k0 * (1 + ETF_SLIP) : m.KC[t - 1]; cash *= m.KC[t] / kk; }
     const keep: Holding[] = [];
     for (const p of pos) {
-      const cl = m.C(p.id, t);
-      if (Number.isNaN(cl)) { const ls = m.last(p.id, t - 1); if (ls >= 0 && ls < t) sell(p, m.C(p.id, ls), t, '거래 정지·상장폐지'); else keep.push(p); continue; }
-      if (m.L(p.id, t) <= p.stop) { sell(p, Math.min(m.O(p.id, t), p.stop), t, `손절 -${Math.round(c.stop * 100)}%`); continue; }
-      if (t - p.t + 1 >= c.hold && (t < end || o.liquidate === false)) { sell(p, cl, t, `보유 ${c.hold}일 채움`); continue; }
+      const cl = m.C_(p.id, t);
+      if (Number.isNaN(cl)) { const ls = m.last(p.id); if (ls >= 0 && ls < t) sell(p, m.C_(p.id, ls), t, '거래 정지·상장폐지'); else keep.push(p); continue; }
+      const op = m.O_(p.id, t), lo = m.L_(p.id, t), hi = m.H_(p.id, t);
+      if (lo <= p.stop) { sell(p, Math.min(op, p.stop), t, `손절 -${Math.round(c.stop * 100)}%`); continue; }
+      if (c.trail > 0 && p.t < t) { const lv = p.peak * (1 - c.trail); if (lo <= lv) { sell(p, Math.min(op, lv), t, `고점에서 -${Math.round(c.trail * 100)}% 내려와 팔기`); continue; } }
+      if (c.tp > 0 && !p.tpDone) {
+        const lv = p.px * (1 + c.tp);
+        if (hi >= lv) {
+          const part = Math.min(1, Math.max(0.05, c.tpPart));
+          sell(p, Math.max(op, lv), t, `익절 +${Math.round(c.tp * 100)}%${part < 1 ? ` (${Math.round(part * 100)}%만)` : ''}`, part);
+          if (part >= 1 || p.qty <= 1e-9) continue;
+          p.tpDone = true; p.todo = 0;
+        }
+      }
+      if (c.hold > 0 && t - p.t + 1 >= c.hold && (t < end || o.liquidate === false)) { sell(p, cl, t, `보유 ${c.hold}일 채움`); continue; }
+      p.peak = Math.max(p.peak, cl);
       keep.push(p);
     }
     pos = keep;
     if (t === end && o.liquidate !== false) {
-      for (const p of pos) { const cl = m.C(p.id, end); const ls = m.last(p.id, end); sell(p, Number.isNaN(cl) ? (ls >= 0 && ls < end ? m.C(p.id, ls) : p.px) : cl, end, o.window === 9 ? '대회 끝 정리' : '기간 끝 정리'); }
+      for (const p of pos) { const cl = m.C_(p.id, end); const ls = m.last(p.id); sell(p, Number.isNaN(cl) ? (ls >= 0 && ls < end ? m.C_(p.id, ls) : p.px) : cl, end, o.window === 9 ? '대회 끝 정리' : '기간 끝 정리'); }
       pos = [];
       if (c.fill) cash *= 1 - ETF_SLIP - FEE;
     }
-    const eq = cash + pos.reduce((a, p) => { const cl = m.C(p.id, t); return a + p.qty * (Number.isNaN(cl) ? p.px : cl); }, 0);
+    const eq = cash + pos.reduce((a, p) => { const cl = m.C_(p.id, t); return a + p.qty * (Number.isNaN(cl) ? p.px : cl); }, 0);
     if (c.brakes && eq / prevEq - 1 <= -0.02) pausedUntil = t + 1;
     expo += 1 - cash / eq;
     lastEq = eq; prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
@@ -247,7 +359,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
     if (o.record) {
       days.push({
         t, equity: eq, cash, kospi: K0 * (m.KC[t] / k0) * (1 - ETF_SLIP) * (1 - FEE),
-        holdings: pos.map((p) => { const cl = m.C(p.id, t); const close = Number.isNaN(cl) ? p.px : cl; return { id: p.id, qty: p.qty, px: p.px, close, value: p.qty * close, ret: (p.qty * close) / p.cost - 1 }; }),
+        holdings: pos.map((p) => { const cl = m.C_(p.id, t); const close = Number.isNaN(cl) ? p.px : cl; return { id: p.id, qty: p.qty, px: p.px, close, value: p.qty * close, ret: (p.qty * close) / p.cost - 1 }; }),
         trades: dayTrades, next,
       });
     }
@@ -257,7 +369,7 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
 
 /** 코스피 ETF를 첫날 시가에 사서 마지막 날 종가에 판 수익(비용 포함). */
 export function indexReturn(m: Market, start: number, window = 9) {
-  const end = Math.min(m.T - 1, start + window - 1);
+  const end = Math.min(m.span()[1], start + window - 1);
   const o = m.KO[start] > 0 ? m.KO[start] : m.KC[start - 1];
   return (m.KC[end] / o) * (1 - ETF_SLIP) ** 2 * (1 - FEE) ** 2 - 1;
 }

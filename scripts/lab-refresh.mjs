@@ -1,5 +1,5 @@
-// 랩실 매일 갱신: 10년 가격 캐시(.cache/eval)에 최근 봉만 덧붙여요. 코스피·코스닥 지수와, 최근 20일 거래대금 상위 종목의
-// 일봉(최근 30개)과 외국인·기관 수급(최근 60일)을 네이버에서 받아 합쳐요. 겹치는 날 종가가 1% 넘게 다르면(액면분할·병합으로
+// 랩실 매일 갱신: 10년 가격 캐시(.cache/eval)에 최근 봉만 덧붙여요. 코스피·코스닥 지수와, 지금 상장된 모든 종목(최근 거래대금 순)의
+// 일봉(최근 30개)과 외국인·기관 수급(최근 60일, 수급 파일이 있는 종목만)을 네이버에서 받아 합쳐요. 캐시에 없던 새 상장 종목은 처음부터 받아요. 겹치는 날 종가가 1% 넘게 다르면(액면분할·병합으로
 // 과거 가격이 바뀐 것) 그 종목은 10년치를 다시 받아요. 규칙만, AI·API 키 없음.
 //
 //   node scripts/lab-refresh.mjs [cacheDir] [topN]
@@ -8,7 +8,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const DIR = process.argv[2] ?? '.cache/eval';
-const TOP = Number(process.argv[3] ?? 600);
+const TOP = Number(process.argv[3] ?? 5000);
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; GnomonAnalytics/1.0; +https://hanul442.github.io/gnomon_analytics/)' };
 
 async function chart(symbol, count) {
@@ -56,18 +56,25 @@ for (const f of files) {
   rank.push([f.slice(0, -5), tail.reduce((a, b) => a + b[4] * b[5], 0) / 20, bars.at(-1)[0]]);
 }
 const lastDay = Math.max(...rank.map((x) => x[2]));
-const pick = rank.filter((x) => x[2] >= lastDay - 100).sort((a, b) => b[1] - a[1]).slice(0, TOP).map((x) => x[0]);
+// 지금 상장된 종목(KIND 목록, 없으면 저장소의 종목표): 캐시가 오래됐거나 없어도 받아요
+const listed = new Set();
+try { const ex = JSON.parse(await readFile(join(DIR, 'meta-extra.json'), 'utf8')); for (const [k, v] of Object.entries(ex.market ?? {})) if (v === 'KOSPI' || v === 'KOSDAQ') listed.add(k); } catch { /* none */ }
+if (!listed.size) try { for (const r of JSON.parse(await readFile('data/universe/stocks.json', 'utf8'))) listed.add(r.symbol); } catch { /* none */ }
+const recent = rank.filter((x) => x[2] >= lastDay - 100 || listed.has(x[0])).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+const known = new Set(rank.map((x) => x[0]));
+const pick = [...recent, ...[...listed].filter((x) => !known.has(x) && /^\d{5}[0-9A-Z]$/.test(x))].slice(0, TOP);
 let refetched = 0, updated = 0, flowsUpdated = 0;
 await pool(pick, 8, async (sym) => {
   const p = join(DIR, 'prices', `${sym}.json`);
-  const old = JSON.parse(await readFile(p, 'utf8'));
+  let old = [];
+  try { old = JSON.parse(await readFile(p, 'utf8')); } catch { /* 새로 상장된 종목 */ }
   // 캐시가 오래돼서 최근 30개 봉으로 이어지지 않으면 10년치를 다시 받아요
   const gap = !old.length || old.at(-1)[0] < (recentDays[5] ?? 0);
   let add = await chart(sym, gap ? 2700 : 30);
   // 캐시의 마지막 날은 장 중에 받은 값일 수 있어서 비교에서 빼요
   const byDay = new Map(old.slice(0, -1).map((b) => [b[0], b[4]]));
   const off = add.some((b) => byDay.has(b[0]) && Math.abs(b[4] / byDay.get(b[0]) - 1) > 0.01);
-  if (gap) { refetched++; await writeFile(p, JSON.stringify(add)); } else if (off) { add = await chart(sym, 2700); refetched++; await writeFile(p, JSON.stringify(add)); } else { await writeFile(p, JSON.stringify(merge(old, add))); }
+  if (gap) { if (!add.length) return; refetched++; await writeFile(p, JSON.stringify(add)); } else if (off) { add = await chart(sym, 2700); refetched++; await writeFile(p, JSON.stringify(add)); } else { await writeFile(p, JSON.stringify(merge(old, add))); }
   updated++;
   const fp = join(DIR, 'flows', `${sym}.json`);
   let fl = null;
