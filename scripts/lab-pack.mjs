@@ -25,12 +25,12 @@ let KD = []; try { KD = JSON.parse(await readFile(join(CACHE, 'KOSDAQ.json'), 'u
 const qo = new Array(T).fill(0), qc = new Array(T).fill(0);
 for (const b of KD) { const i = at.get(b[0]); if (i !== undefined) { qo[i] = b[1]; qc[i] = b[4]; } }
 
-// 오늘 목록(scripts/lab-meta-fetch.mjs). ETF·ETN과 우선주는 빼요(전략 조사도 보통주만 썼어요).
+// 오늘 목록(scripts/lab-meta-fetch.mjs). ETF·ETN, 우선주, 코넥스는 빼요(전략 조사도 코스피·코스닥 보통주만 썼어요).
 let extra = {};
 try { extra = JSON.parse(await readFile(join(CACHE, 'meta-extra.json'), 'utf8')); } catch { /* none */ }
 const knownCommon = new Set(Object.keys(extra.listed ?? {}));
 try { for (const r of JSON.parse(await readFile('data/universe/stocks.json', 'utf8'))) knownCommon.add(r.symbol); } catch { /* none */ }
-const skip = (sym) => !!extra.nonStock?.[sym] || (!knownCommon.has(sym) && !sym.endsWith('0'));
+const skip = (sym) => !!extra.nonStock?.[sym] || extra.market?.[sym] === 'KONEX' || (!knownCommon.has(sym) && !sym.endsWith('0'));
 const files = (await readdir(join(CACHE, 'prices'))).filter((f) => f.endsWith('.json') && !skip(f.slice(0, -5))).sort();
 const stocks = [];
 for (const f of files) {

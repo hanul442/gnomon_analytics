@@ -56,6 +56,7 @@ export function testSpan(m: Market, c: Config): [number, number, string] {
 
 /** 시험 기간 안에서 매일 시작하는 대회를 다 돌려요. */
 export function batch(m: Market, c: Config, opts: { rivals?: boolean } = {}): Batch {
+  m.trim();
   const [a, b, note] = testSpan(m, c);
   const w = Math.max(1, Math.round(c.window));
   const starts: number[] = [];
@@ -85,6 +86,7 @@ export function batch(m: Market, c: Config, opts: { rivals?: boolean } = {}): Ba
 
 /** 시험 기간 전체를 한 계좌로 쭉 돌려요(연속 운용). */
 export function continuous(m: Market, c: Config): Continuous | null {
+  m.trim();
   const [a, b] = testSpan(m, c);
   if (b <= a) return null;
   const r = run(m, c, a, { window: b - a + 1, capital: 1, whole: false, record: true, rolling: true });

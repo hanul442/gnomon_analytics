@@ -133,9 +133,11 @@ export class Market {
     if (hit) { this.cache.delete(key); this.cache.set(key, hit); return hit as X; }
     const v = make();
     this.cache.set(key, v); this.cacheBytes += v.byteLength;
-    const LIMIT = 260e6;
-    for (const [k, x] of this.cache) { if (this.cacheBytes <= LIMIT || k === key) break; this.cache.delete(k); this.cacheBytes -= x.byteLength; }
     return v;
+  }
+  /** 계산 한 번이 끝난 뒤(다음 계산 전에) 오래 안 쓴 지표부터 버려요. 계산 도중에 버리면 같은 지표를 날마다 다시 만들어서 느려져요. */
+  trim(limit = 240e6) {
+    for (const [k, x] of this.cache) { if (this.cacheBytes <= limit) break; this.cache.delete(k); this.cacheBytes -= x.byteLength; }
   }
 
   /** 불러온 날 중 첫날·마지막 날(t). 장 중에 받은 마지막 날은 빼요. */
