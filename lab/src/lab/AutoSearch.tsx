@@ -9,6 +9,7 @@ import { DotOrb } from '../ui/DotOrb';
 import { pct } from '../ui/format';
 import { summary } from './describe';
 import { readSaved, writeSaved } from './Builder';
+import { uploadMine } from '../trade/store';
 
 interface Night { built: string; n: number; seconds: number; period: [number, number]; split: number; luck: number; top: (Found & { note?: string })[] }
 const COUNTS = [200, 1000, 3000, 10000];
@@ -49,7 +50,7 @@ export function AutoSearch({ m, base, onUse }: { m: Market; base: Config; onUse:
     };
     setTimeout(step, 30);
   };
-  const keep = (f: Found, i: number) => { const n = `자동 찾기 ${new Date().toLocaleDateString('ko-KR').replace(/\s/g, '')} #${i + 1}`; writeSaved([...readSaved().filter((s) => s.name !== n), { name: n, config: f.c }]); setSaved(n); };
+  const keep = (f: Found, i: number) => { const n = `자동 찾기 ${new Date().toLocaleDateString('ko-KR').replace(/\s/g, '')} #${i + 1}`; writeSaved([...readSaved().filter((s) => s.name !== n), { name: n, config: f.c }]); setSaved(n); void uploadMine([{ name: n, config: f.c }]); };
   const eta = speed > 0 ? Math.round(((count + NULLS - done - NULLS) * speed) / 1000) : NaN;
   const mins = (s: number) => (s >= 90 ? `${Math.round(s / 60)}분` : `${Math.max(1, s)}초`);
 

@@ -4,7 +4,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Market, loadYears, type Meta } from '../src/engine/data.ts';
-import { PRESETS, run, type Config } from '../src/engine/engine.ts';
+import { PRESETS, run, upgrade, type Config } from '../src/engine/engine.ts';
 import { planOf } from '../src/engine/plan.ts';
 
 const [dir = 'public/data', book = '../data/lab'] = process.argv.slice(2);
@@ -34,6 +34,21 @@ if (night) {
     if (!(f.score > night.luck) || have.has(JSON.stringify(f.c))) continue;
     k++; have.add(JSON.stringify(f.c));
     accs.push({ id: `a-${today}-${k}`, name: `자동 찾기 #${k}`, source: 'auto', added: today, config: f.c, capital: CAPITAL, note: `${night.built.slice(0, 10)} 밤 찾기 · 2023 전 ${(f.a * 100).toFixed(2)}% · 2023~ ${(f.b * 100).toFixed(2)}%(9일 평균)` });
+  }
+}
+// 한서님이 직접 만든 전략(사이트 저장 공간): 올린 날 장 마감부터, 들어올 때 전략을 고정해요.
+// 시간봉·분봉 전략은 일봉 계좌로 못 굴려서 빼요(봉 자료엔 외국인 자료도 없어요).
+const MAX_MINE = 100;
+const mine = await readJson<{ id: string; name: string; config: Config & { window?: number }; at: string }[]>('mine.json', []);
+if (Array.isArray(mine)) {
+  const have = new Set(accs.map((a) => JSON.stringify(a.config)));
+  for (const s of mine) {
+    if (accs.filter((a) => a.source === 'mine').length >= MAX_MINE) break;
+    const id = `m-${String(s.id).replace(/[^0-9a-f]/g, '').slice(0, 12)}`;
+    if (!s?.config || accs.some((a) => a.id === id) || have.has(JSON.stringify(s.config))) continue;
+    if ((s.config.window ?? 9) > 40) continue; // 시간봉·분봉용(63·72봉)은 일봉 계좌에 안 맞아요
+    have.add(JSON.stringify(s.config));
+    accs.push({ id, name: `내 전략: ${String(s.name).replace(/[<>\\]/g, '').slice(0, 40)}`, source: 'mine', added: today, config: upgrade(s.config), capital: CAPITAL, note: `${String(s.at).slice(0, 10)} 저장` });
   }
 }
 await mkdir(book, { recursive: true });

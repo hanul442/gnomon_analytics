@@ -401,3 +401,12 @@ th.s0, .link.s0 { color: var(--s0); } th.s1, .link.s1 { color: var(--s1); } th.s
   .accs td, .accs thead th { white-space: nowrap; }
   .accs tbody th .src { display: block; }
 }
+/* 내 전략 저장 공간 */
+.mine-form { display: grid; gap: 10px; max-width: 420px; }
+.mine-form label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.mine-form input { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; }
+.mine-fp b.digit { font-size: 32px; letter-spacing: 4px; margin-left: 8px; }
+.mine-up { gap: 12px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.mine-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.mine-list li { border-top: 1px solid var(--line); padding-top: 10px; }
+.link.danger { color: var(--up); }

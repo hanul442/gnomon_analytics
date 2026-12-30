@@ -8,6 +8,7 @@ import { BOOL_BY, BOOLS, SIG_BY, SIGS, type BoolKey, type SigKey } from '../engi
 import { Num, Seg } from '../ui/Num';
 import { filterText, marketText, periodText, rangeText, rankText, signalText, tradeText } from './describe';
 import { dashed, toNum } from '../ui/format';
+import { uploadMine } from '../trade/store';
 
 export interface Saved { name: string; config: Config }
 const KEY = 'gnomon-lab:strategies';
@@ -94,6 +95,7 @@ export function Builder({ c, onChange, capital, onCapital, sectors, span }: { c:
     const n = name.trim() || `내 전략 ${saved.length + 1}`;
     const l = [...saved.filter((s) => s.name !== n), { name: n, config: c }];
     writeSaved(l); setSaved(l); setName('');
+    void uploadMine([{ name: n, config: c }]);
   };
   const remove = (n: string) => { const l = saved.filter((s) => s.name !== n); writeSaved(l); setSaved(l); };
   const secShown = sectors.map((s, i) => [s, i] as const).filter(([s, i]) => r.sectors.includes(i) || (secQ && s.includes(secQ))).slice(0, 40);

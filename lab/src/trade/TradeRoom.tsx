@@ -12,6 +12,7 @@ import { readSaved } from '../lab/Builder';
 import { summary } from '../lab/describe';
 import { BROKERS } from './broker';
 import { Book } from './Book';
+import { MineStore } from './MineStore';
 import type { BrokerId } from './broker/types';
 
 const KEY = 'gnomon-lab:accounts';
@@ -90,6 +91,7 @@ export function TradeRoom({ m, onOpenLab, onOpen }: { m: Market; onOpenLab: () =
   return (
     <main className="trade">
       <Book onOpen={(c) => { if (onOpen) onOpen(c); else { localStorage.setItem('gnomon-lab:config', JSON.stringify(c)); onOpenLab(); } }} />
+      <MineStore onOpen={(c) => { if (onOpen) onOpen(c); else { localStorage.setItem('gnomon-lab:config', JSON.stringify(c)); onOpenLab(); } }} />
       <section className="card">
         <div className="row between">
           <h2>이 기기 계좌 <small className="tag">직접 만든 전략</small></h2>

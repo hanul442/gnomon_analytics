@@ -1,10 +1,12 @@
-// 랩실·거래실 화면을 Cloudflare Worker 정적 파일로 올려요(플래너와 같은 방식). 배포는 한서님 확인 뒤에.
-// 지금은 화면 파일만 있어요. 나중에 키움 모의투자를 붙이면 /api/* 를 Worker가 받고, 앱키는 wrangler secret으로만 넣어요.
+// 랩실·거래실: 화면 파일은 정적으로, /api/* 만 Worker(worker/index.js)가 받아요.
+// 저장 공간(KV)은 배포 때 scripts/lab-kv.mjs가 찾거나 만들어 wrangler.json에 붙여요(무료 범위).
+// 키움 모의투자를 붙이면 앱키는 wrangler secret으로만 넣어요.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gnomon-lab",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] }
 }
