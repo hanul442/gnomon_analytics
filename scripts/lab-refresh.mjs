@@ -58,9 +58,10 @@ for (const f of files) {
 const lastDay = Math.max(...rank.map((x) => x[2]));
 // 지금 상장된 종목(KIND 목록, 없으면 저장소의 종목표): 캐시가 오래됐거나 없어도 받아요
 const listed = new Set();
-try { const ex = JSON.parse(await readFile(join(DIR, 'meta-extra.json'), 'utf8')); for (const [k, v] of Object.entries(ex.market ?? {})) if (v === 'KOSPI' || v === 'KOSDAQ') listed.add(k); } catch { /* none */ }
+let nonStock = {};
+try { const ex = JSON.parse(await readFile(join(DIR, 'meta-extra.json'), 'utf8')); nonStock = ex.nonStock ?? {}; for (const [k, v] of Object.entries(ex.market ?? {})) if ((v === 'KOSPI' || v === 'KOSDAQ') && ex.listed?.[k]) listed.add(k); } catch { /* none */ }
 if (!listed.size) try { for (const r of JSON.parse(await readFile('data/universe/stocks.json', 'utf8'))) listed.add(r.symbol); } catch { /* none */ }
-const recent = rank.filter((x) => x[2] >= lastDay - 100 || listed.has(x[0])).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+const recent = rank.filter((x) => !nonStock[x[0]] && (x[2] >= lastDay - 100 || listed.has(x[0]))).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
 const known = new Set(rank.map((x) => x[0]));
 const pick = [...recent, ...[...listed].filter((x) => !known.has(x) && /^\d{5}[0-9A-Z]$/.test(x))].slice(0, TOP);
 let refetched = 0, updated = 0, flowsUpdated = 0;

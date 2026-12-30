@@ -80,7 +80,7 @@ export function Builder({ c, onChange, capital, onCapital, sectors, span }: { c:
   const [saved, setSaved] = useState<Saved[]>(readSaved);
   const [name, setName] = useState('');
   const [secQ, setSecQ] = useState('');
-  const [open, setOpen] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem(OPEN_KEY) ?? '') ?? { range: true }; } catch { return { range: true }; } });
+  const [open, setOpen] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem(OPEN_KEY) ?? '') ?? {}; } catch { return {}; } });
   const toggle = (id: string) => { const o = { ...open, [id]: !open[id] }; setOpen(o); localStorage.setItem(OPEN_KEY, JSON.stringify(o)); };
   const allOpen = ['range', 'rank', 'filter', 'signal', 'market', 'trade', 'period'].every((k) => open[k]);
   const setAll = (v: boolean) => { const o = Object.fromEntries(['range', 'rank', 'filter', 'signal', 'market', 'trade', 'period'].map((k) => [k, v])); setOpen(o); localStorage.setItem(OPEN_KEY, JSON.stringify(o)); };
@@ -220,7 +220,7 @@ export function Builder({ c, onChange, capital, onCapital, sectors, span }: { c:
         <p className="hint">0.41% = 수수료 0.015%×2 + 세금 0.18% + 미끄러짐 0.1%×2(지금 규칙).</p>
         <label className="tog"><input type="checkbox" checked={c.brakes} onChange={(e) => set({ brakes: e.target.checked })} /> 브레이크(하루 -2%면 다음 날 쉼, 누적 -3%면 비중 절반, 누적 손실이 아래 값이면 새로 안 삼)</label>
         {c.brakes && <div className="frow">
-          <div className="chips">{[0.05, 0.07, 0.1].map((v) => <button type="button" key={v} className={`chip${c.halt === v ? ' on' : ''}`} onClick={() => set({ halt: v })}>-{v * 100}%</button>)}</div>
+          <div className="chips">{[0.05, 0.07, 0.1].map((v) => <button type="button" key={v} className={`chip${c.halt === v ? ' on' : ''}`} onClick={() => set({ halt: v })}>-{Math.round(v * 100)}%</button>)}</div>
           <Num label="멈춤 기준" value={c.halt} unit="%" scale={0.01} min={1} max={50} onChange={(v) => set({ halt: v })} />
         </div>}
         <label className="tog"><input type="checkbox" checked={c.fill} onChange={(e) => set({ fill: e.target.checked })} /> 남는 현금은 코스피에</label>

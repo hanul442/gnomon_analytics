@@ -9,7 +9,7 @@ if [ ! -s .cache/eval/KOSPI.json ] || [ "$(flows)" -lt 50 ]; then
   [ -s .cache/eval/KOSPI.json ] || node dist/cli/evalFetch.js --flowsTop 0
   [ "$(flows)" -ge 50 ] || node dist/cli/evalFetch.js --flowsTop 100 --flowsFrom 2020-01-01
 fi
-if [ "$REFRESH" = 1 ] || [ ! -s .cache/eval/meta-extra.json ]; then node scripts/lab-meta-fetch.mjs .cache/eval || echo "meta lists failed, keeping the old ones"; fi
+node scripts/lab-meta-fetch.mjs .cache/eval || echo "meta lists failed, keeping the old ones"
 if [ "$REFRESH" = 1 ]; then node scripts/lab-refresh.mjs .cache/eval; fi
 echo "prices $(ls .cache/eval/prices | wc -l), flows $(flows), filings $(ls .cache/eval/events 2>/dev/null | wc -l)"
 rm -rf "$OUT"

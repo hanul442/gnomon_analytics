@@ -11,7 +11,7 @@ const CACHE = process.argv[2] ?? '.cache/eval';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; gnomon-lab)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let old = {}; try { old = JSON.parse(await readFile(join(CACHE, 'meta-extra.json'), 'utf8')); } catch { /* none */ }
-const out = { asOf: new Date().toISOString().slice(0, 10), market: {}, sector: {}, listed: {}, shares: {}, admin: {}, names: {} };
+const out = { asOf: new Date().toISOString().slice(0, 10), market: {}, sector: {}, listed: {}, shares: {}, admin: {}, names: {}, nonStock: {} };
 
 async function get(url, init = {}) {
   for (let k = 0; k < 3; k++) {
@@ -50,14 +50,16 @@ for (const mk of ['KOSPI', 'KOSDAQ']) {
     let d;
     try { d = await (await get(`https://m.stock.naver.com/api/stocks/marketValue/${mk}?page=${page}&pageSize=100`)).json(); } catch (e) { console.error('naver failed', mk, page, e.message); break; }
     for (const s of d.stocks ?? []) {
+      // ETF·ETN 등은 종목이 아니라서 따로 적어 두고 랩실 범위에서 빼요
+      if (s.stockEndType && s.stockEndType !== 'stock') { out.nonStock[s.itemCode] = s.stockEndType; continue; }
       const mv = Number(s.marketValueRaw), px = Number(s.closePriceRaw);
       if (mv > 0 && px > 0) { out.shares[s.itemCode] = Math.round(mv / px); shareCount++; }
-      if (!out.market[s.itemCode]) out.market[s.itemCode] = mk;
     }
     if (!d.stocks?.length || page * 100 >= (d.totalCount ?? 0)) break;
     await sleep(250);
   }
 }
 console.error('shares', shareCount);
-if (!shareCount) out.shares = old.shares ?? {};
+if (!shareCount) { out.shares = old.shares ?? {}; out.nonStock = old.nonStock ?? {}; }
+console.error('non-stock (ETF/ETN …)', Object.keys(out.nonStock).length);
 await writeFile(join(CACHE, 'meta-extra.json'), JSON.stringify(out));

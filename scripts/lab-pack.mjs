@@ -25,7 +25,13 @@ let KD = []; try { KD = JSON.parse(await readFile(join(CACHE, 'KOSDAQ.json'), 'u
 const qo = new Array(T).fill(0), qc = new Array(T).fill(0);
 for (const b of KD) { const i = at.get(b[0]); if (i !== undefined) { qo[i] = b[1]; qc[i] = b[4]; } }
 
-const files = (await readdir(join(CACHE, 'prices'))).filter((f) => f.endsWith('.json')).sort();
+// 오늘 목록(scripts/lab-meta-fetch.mjs). ETF·ETN과 우선주는 빼요(전략 조사도 보통주만 썼어요).
+let extra = {};
+try { extra = JSON.parse(await readFile(join(CACHE, 'meta-extra.json'), 'utf8')); } catch { /* none */ }
+const knownCommon = new Set(Object.keys(extra.listed ?? {}));
+try { for (const r of JSON.parse(await readFile('data/universe/stocks.json', 'utf8'))) knownCommon.add(r.symbol); } catch { /* none */ }
+const skip = (sym) => !!extra.nonStock?.[sym] || (!knownCommon.has(sym) && !sym.endsWith('0'));
+const files = (await readdir(join(CACHE, 'prices'))).filter((f) => f.endsWith('.json') && !skip(f.slice(0, -5))).sort();
 const stocks = [];
 for (const f of files) {
   let raw; try { raw = JSON.parse(await readFile(join(CACHE, 'prices', f), 'utf8')); } catch { continue; }
@@ -71,8 +77,6 @@ for (const [dir, kind] of [['flows', 'f'], ['events', 'e']]) {
 log('flows', flowCount, 'filings', eventCount);
 
 // ---------- per stock extras from today's lists (approximate for the past)
-let extra = {};
-try { extra = JSON.parse(await readFile(join(CACHE, 'meta-extra.json'), 'utf8')); } catch { /* none */ }
 let names = {};
 try { names = JSON.parse(await readFile(join(CACHE, 'names.json'), 'utf8')); } catch { /* none */ }
 const market = {};
