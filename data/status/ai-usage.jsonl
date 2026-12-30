@@ -764,3 +764,14 @@
 {"at":"2026-11-17T09:30:35.999Z","month":"2026-11","symbol":"MSTR.O","model":"claude-haiku-5-5","tier":"deep","inputTokens":21102,"outputTokens":6379,"cacheReadTokens":7998,"usd":0.00538}
 {"at":"2026-11-17T09:30:35.999Z","month":"2026-11","symbol":"KRW-XLM","model":"claude-opus-5-5","tier":"deep","inputTokens":5894,"outputTokens":15033,"cacheReadTokens":12723,"usd":0.32933}
 {"at":"2026-11-17T09:30:35.999Z","month":"2026-11","symbol":"KRW-XLM","model":"claude-haiku-5-5","tier":"deep","inputTokens":14490,"outputTokens":6421,"cacheReadTokens":9331,"usd":0.00475}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"009150","model":"claude-opus-5-5","tier":"deep","inputTokens":10906,"outputTokens":9392,"cacheWriteTokens":12723,"usd":0.29508}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"009150","model":"claude-haiku-5-5","tier":"deep","inputTokens":24583,"outputTokens":7566,"cacheWriteTokens":9331,"usd":0.00741}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"005380","model":"claude-opus-5-5","tier":"deep","inputTokens":10723,"outputTokens":10288,"cacheReadTokens":12723,"usd":0.25374}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"005380","model":"claude-haiku-5-5","tier":"deep","inputTokens":21972,"outputTokens":7527,"cacheReadTokens":9331,"usd":0.00605}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"BE","model":"claude-opus-5-5","tier":"deep","inputTokens":9096,"outputTokens":9745,"cacheReadTokens":12723,"usd":0.23637}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"BE","model":"claude-haiku-5-5","tier":"deep","inputTokens":16856,"outputTokens":6274,"cacheReadTokens":7998,"usd":0.0049}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"472150","model":"claude-opus-5-5","tier":"deep","inputTokens":6096,"outputTokens":9716,"cacheReadTokens":12723,"usd":0.22379}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"472150","model":"claude-haiku-5-5","tier":"deep","inputTokens":11548,"outputTokens":7233,"cacheReadTokens":9331,"usd":0.00486}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"950200","model":"claude-opus-5-5","tier":"deep","inputTokens":8826,"outputTokens":9332,"cacheReadTokens":12723,"usd":0.22703}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"950200","model":"claude-haiku-5-5","tier":"deep","inputTokens":16337,"outputTokens":8492,"cacheReadTokens":9331,"usd":0.00597}
+{"at":"2026-12-30T09:30:43.711Z","month":"2026-12","symbol":"GNOMON-MARKET-daily","model":"claude-haiku-4-5-20251001","tier":"market","inputTokens":22718,"outputTokens":5395,"usd":0.19877}
