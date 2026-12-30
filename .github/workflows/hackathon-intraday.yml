@@ -39,7 +39,7 @@ jobs:
           for iv in 1h 5m; do
             mkdir -p .cache/intraday/top/$iv
             ln -sf "$PWD/.cache/intraday/all/$iv/KOSPI.json" .cache/intraday/top/$iv/KOSPI.json
-            head -n 320 .cache/intraday/all/$iv/picked.txt | while read s; do [ -f ".cache/intraday/all/$iv/$s.json" ] && ln -sf "$PWD/.cache/intraday/all/$iv/$s.json" ".cache/intraday/top/$iv/$s.json"; done
+            head -n 320 .cache/intraday/all/$iv/picked.txt | while read s; do if [ -f ".cache/intraday/all/$iv/$s.json" ]; then ln -sf "$PWD/.cache/intraday/all/$iv/$s.json" ".cache/intraday/top/$iv/$s.json"; fi; done || true
             echo "$iv all $(ls .cache/intraday/all/$iv | wc -l), top $(ls .cache/intraday/top/$iv | wc -l)"
           done
       - name: Every scenario (universe 300 or all x round-trip cost 0.23%, 0.41%, 0.90%)

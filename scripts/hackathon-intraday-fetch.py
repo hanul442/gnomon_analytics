@@ -65,7 +65,12 @@ k = grab(['^KS11'])
 ok = save('KOSPI', k['^KS11'] if k is not None and '^KS11' in k.columns.get_level_values(0) else k)
 print('kospi', ok, flush=True)
 done = set()
-for suffix in ['.KS', '.KQ']:
+# Yahoo rate-limits large pulls, so go round up to four times, slower each round, for whatever is still missing
+for rnd in range(4):
+  if rnd:
+    print('round', rnd + 1, 'missing', len([s for s in syms if s not in done]), flush=True)
+    time.sleep(60 * rnd)
+  for suffix in ['.KS', '.KQ']:
     todo = [s for s in syms if s not in done]
     for i in range(0, len(todo), 40):
         batch = todo[i:i + 40]
@@ -78,5 +83,5 @@ for suffix in ['.KS', '.KQ']:
             if t in lv and save(s, df[t]):
                 done.add(s)
         print(suffix, i + len(batch), '/', len(todo), 'saved', len(done), flush=True)
-        time.sleep(2)
+        time.sleep(2 + 3 * rnd)
 print('saved', len(done), 'of', len(syms))
