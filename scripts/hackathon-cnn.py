@@ -23,6 +23,12 @@ def log(*a):
     print(f'[{time.time() - t0:.0f}s]', *a, flush=True)
 
 SRC, OUT, SCORES = sys.argv[1], sys.argv[2], sys.argv[3]
+# MODEL=A or B trains and scores one half on its own runner and writes OUT/part_<X>.json; MODEL=merge reads both
+# parts from SRC and writes the scores and the report; MODEL=both (default) does everything in one run.
+MODEL = os.environ.get('MODEL', 'both')
+LR = float(os.environ.get('LR', '1e-4'))
+TRAIN_BUDGET = float(os.environ.get('TRAIN_BUDGET', '1e9'))  # minutes from the start; no new epoch past it
+
 MINTV = float(os.environ.get('MINTV', '1e9'))
 TRAIN_N = int(os.environ.get('TRAIN_N', '100000'))
 EPOCHS = int(os.environ.get('EPOCHS', '5'))
@@ -33,7 +39,41 @@ CH = [int(x) for x in os.environ.get('CH', '32,64,128').split(',')]
 torch.set_num_threads(int(os.environ.get('THREADS', str(os.cpu_count() or 2))))
 rng = np.random.default_rng(7)
 torch.manual_seed(7)
+
 COSTS = {'0.23%': 2 * 0.00015 + 0.002, '0.41%': 2 * 0.00015 + 0.0018 + 2 * 0.001, '0.90%': 2 * 0.0035 + 0.002}
+pc = lambda x: '-' if x is None or not np.isfinite(x) else f'{x * 100:+.2f}%'
+def report(info, evA, evB):
+    TRAIN_N, EPOCHS, CH, A_END, B_END = info['trainN'], info['epochsMax'], info['channels'], info['aEnd'], info['bEnd']
+    md = [f'# 차트 이미지 CNN 시험 ({time.strftime("%Y-%m-%d")})', '',
+          f'**종목 범위: 전 종목 중 20일 평균 거래대금 {MINTV / 1e8:.0f}억 원 이상·주가 1,000원 이상·최근 5일 매일 거래(상장폐지 포함) · 비용: 왕복 0.23%·0.41%·0.90% · 기간: 학습 A ~{A_END}, 점수 A {info["scoredFrom"]}~{B_END}, 학습 B ~{B_END}, 점수 B ~{info["scoredTo"]}**', '',
+          f'Jiang·Kelly·Xiu(2023) 방식의 20일 흑백 차트(64×60, 봉·20일선·거래량)로 "5거래일 뒤 종가가 오늘보다 높을까"를 학습했어요. 채널은 {"/".join(map(str, CH))}(논문 64/128/256), 모델마다 그림 {TRAIN_N:,}장을 뽑아 최대 {EPOCHS}번 돌렸어요. 무료 CPU로 걸린 시간 {info["seconds"] / 60:.0f}분.', '',
+          '| 구간 | 건수 | 맞힌 비율 | AUC | 실제 상승 비율 | 상위 10% − 하위 10%(5일, 비용 전) | t | 상위 10% − 전체 | t |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+    for lab, ev in (('2020~2022 (모델 A)', evA), ('2023~ (모델 B)', evB)):
+        md.append(f'| {lab} | {ev["n"]:,} | {ev["acc"] * 100:.1f}% | {ev["auc"]:.3f} | {ev["upShare"] * 100:.1f}% | {pc(ev["spread"])} | {ev["tSpread"]:.1f} | {pc(ev["topOverAll"])} | {ev["tTopOverAll"]:.1f} |')
+    md += ['', '### 점수 10단계별 5일 수익(다음 날 시가 매수 → 5일째 종가, 겹치지 않게 5일마다)', '',
+           '| 단계(낮음→높음) | ' + ' | '.join(str(k + 1) for k in range(10)) + ' |', '| --- |' + ' ---: |' * 10]
+    for lab, ev in (('2023~ 비용 전', evB),):
+        md.append(f'| {lab} | ' + ' | '.join(pc(x) for x in ev['decileGross']) + ' |')
+    for cn, cv in COSTS.items():
+        md.append(f'| 2023~ 비용 {cn} 뒤 | ' + ' | '.join(pc(x - cv) for x in evB['decileGross']) + ' |')
+    md += ['', f'같은 날 전체 종목 평균(비용 전): {pc(evB["allGross"])}. 연도별 맞힌 비율·AUC: ' + ', '.join(f'{y} {v["acc"] * 100:.1f}%/{v["auc"]:.3f}' for y, v in {**evA['byYear'], **evB['byYear']}.items()), '']
+    open(os.path.join(OUT, 'cnn.md'), 'w').write('\n'.join(md) + '\n')
+    print('\n'.join(md))
+
+if MODEL == 'merge':
+    parts = {k: json.load(open(os.path.join(SRC, f'part_{k}.json'))) for k in ('A', 'B')}
+    assert parts['A']['syms'] == parts['B']['syms']
+    os.makedirs(os.path.dirname(SCORES) or '.', exist_ok=True)
+    json.dump({'syms': parts['A']['syms'], 'days': {**parts['A']['days'], **parts['B']['days']}}, open(SCORES, 'w'))
+    iA, iB = parts['A']['info'], parts['B']['info']
+    info = {**iA, 'modelA': iA['model'], 'modelB': iB['model'], 'evalA': iA['eval'], 'evalB': iB['eval'], 'seconds': iA['seconds'] + iB['seconds'], 'secondsWall': max(iA['seconds'], iB['seconds']),
+            'scoredFrom': iA['scoredFrom'], 'scoredTo': iB['scoredTo']}
+    for k in ('model', 'eval'):
+        info.pop(k, None)
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(info, open(os.path.join(OUT, 'cnn.json'), 'w'))
+    report(info, info['evalA'], info['evalB'])
+    sys.exit(0)
 
 # ---------- data
 kospi = json.load(open(os.path.join(SRC, 'KOSPI.json')))
@@ -129,9 +169,13 @@ def train(end_day):
     idx = rng.permutation(len(ts)); nv = len(ts) // 5
     va, tr = idx[:nv], idx[nv:]
     w = torch.tensor([1 / max(1e-6, 1 - Y[tr].mean()), 1 / max(1e-6, Y[tr].mean())], dtype=torch.float32); w = w / w.sum() * 2
-    net = Net(); opt = torch.optim.Adam(net.parameters(), lr=1e-4); lossf = nn.CrossEntropyLoss(weight=w)
+    net = Net(); opt = torch.optim.Adam(net.parameters(), lr=LR); lossf = nn.CrossEntropyLoss(weight=w)
     best, best_state, bad, hist = 1e9, None, 0, []
+    stopped = ''
     for ep in range(EPOCHS):
+        if hist and (time.time() - t0) / 60 + hist[-1]['minutes'] > TRAIN_BUDGET:
+            stopped = f'시간 한도({TRAIN_BUDGET:.0f}분)로 {ep}번에서 멈춤'; log(stopped); break
+        e0 = time.time()
         net.train(); perm = rng.permutation(tr); tl = 0
         for b in range(0, len(perm), 128):
             bi = perm[b:b + 128]
@@ -140,7 +184,7 @@ def train(end_day):
         with torch.no_grad():
             for b in range(0, len(va), 1024):
                 bi = va[b:b + 1024]; out = net(tensor(X[bi])); vl += lossf(out, torch.from_numpy(Y[bi])).item() * len(bi); acc += (out.argmax(1).numpy() == Y[bi]).sum()
-        vl /= len(va); hist.append({'epoch': ep + 1, 'train': tl / len(tr), 'val': vl, 'valAcc': acc / len(va)})
+        vl /= len(va); hist.append({'epoch': ep + 1, 'train': tl / len(tr), 'val': vl, 'valAcc': float(acc / len(va)), 'minutes': (time.time() - e0) / 60})
         log('epoch', hist[-1])
         if vl < best - 1e-4:
             best, best_state, bad = vl, {k: v.clone() for k, v in net.state_dict().items()}, 0
@@ -149,7 +193,7 @@ def train(end_day):
             if bad >= 2:
                 break
     net.load_state_dict(best_state); net.eval()
-    return net, {'end': end_day, 'pictures': int(len(ts)), 'candidates': int(len(cand)), 'upShare': float(Y.mean()), 'epochs': hist}
+    return net, {'stopped': stopped, 'bestVal': best, 'end': end_day, 'pictures': int(len(ts)), 'candidates': int(len(cand)), 'upShare': float(Y.mean()), 'epochs': hist}
 
 def score(net, d_from, d_to):
     t_from, t_to = int(np.searchsorted(cal, d_from)), int(np.searchsorted(cal, d_to, 'right')) - 1
@@ -165,18 +209,12 @@ def score(net, d_from, d_to):
             res[t] = (ss, np.concatenate(p))
     return res
 
-netA, infoA = train(A_END)
-scA = score(netA, SCORE_A_FROM, B_END); log('scored A', len(scA), 'days')
-netB, infoB = train(B_END)
-scB = score(netB, int(cal[min(T - 1, int(np.searchsorted(cal, B_END, 'right')))]), int(cal[-1])); log('scored B', len(scB), 'days')
-sc = {**scA, **scB}
-
-# ---------- out-of-sample checks
 def auc(p, y):
     o = np.argsort(p); r = np.empty(len(p)); r[o] = np.arange(1, len(p) + 1)
     n1 = y.sum(); n0 = len(y) - n1
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / max(1, n1 * n0))
-def evaluate(days):
+def evaluate(days, sc=None):
+    sc = sc if sc is not None else SC
     P, Yv, R, D, DEC = [], [], [], [], []
     for t in days:
         ss, p = sc[t]; f = fwd5[t, ss]; g = trade5[t, ss]; m = np.isfinite(f) & np.isfinite(g)
@@ -205,30 +243,31 @@ def evaluate(days):
         if m.sum() > 100:
             out['byYear'][int(y)] = {'n': int(m.sum()), 'acc': float(((P[m] > 0.5) == Yv[m]).mean()), 'auc': auc(P[m], Yv[m])}
     return out
-daysA = sorted(t for t in scA if cal[t] <= B_END); daysB = sorted(scB)
-evA, evB = evaluate(daysA), evaluate(daysB)
-log('A', {k: evA[k] for k in ('n', 'acc', 'auc', 'spread', 'tSpread')}); log('B', {k: evB[k] for k in ('n', 'acc', 'auc', 'spread', 'tSpread')})
 
-# ---------- scores for the contest engine: {syms, days: {date: [[stock index...], [prob x 10000...]]}}
+base_info = {'method': 'gnm-hackathon-cnn-v2', 'minTv': MINTV, 'trainN': TRAIN_N, 'epochsMax': EPOCHS, 'channels': CH, 'lr': LR, 'picture': [ROWS, 60], 'aEnd': A_END, 'bEnd': B_END}
+def pack(sc):
+    return {int(cal[t]): [ss.tolist(), np.rint(p * 10000).astype(int).tolist()] for t, (ss, p) in sc.items()}
+b_from = int(cal[min(T - 1, int(np.searchsorted(cal, B_END, 'right')))])
+if MODEL in ('A', 'B'):
+    net, mi = train(A_END if MODEL == 'A' else B_END)
+    sc = score(net, SCORE_A_FROM, B_END) if MODEL == 'A' else score(net, b_from, int(cal[-1]))
+    log('scored', MODEL, len(sc), 'days')
+    ev = evaluate(sorted(sc), sc)
+    log(MODEL, {k: ev[k] for k in ('n', 'acc', 'auc', 'spread', 'tSpread')})
+    os.makedirs(OUT, exist_ok=True)
+    json.dump({'syms': syms, 'days': pack(sc), 'info': {**base_info, 'model': mi, 'eval': ev, 'seconds': time.time() - t0, 'scoredFrom': int(cal[min(sc)]), 'scoredTo': int(cal[max(sc)])}}, open(os.path.join(OUT, f'part_{MODEL}.json'), 'w'))
+    sys.exit(0)
+
+netA, infoA = train(A_END)
+scA = score(netA, SCORE_A_FROM, B_END); log('scored A', len(scA), 'days')
+netB, infoB = train(B_END)
+scB = score(netB, b_from, int(cal[-1])); log('scored B', len(scB), 'days')
+sc = {**scA, **scB}
+evA, evB = evaluate(sorted(scA), scA), evaluate(sorted(scB), scB)
+log('A', {k: evA[k] for k in ('n', 'acc', 'auc', 'spread', 'tSpread')}); log('B', {k: evB[k] for k in ('n', 'acc', 'auc', 'spread', 'tSpread')})
 os.makedirs(os.path.dirname(SCORES) or '.', exist_ok=True)
-json.dump({'syms': syms, 'days': {int(cal[t]): [ss.tolist(), np.rint(p * 10000).astype(int).tolist()] for t, (ss, p) in sc.items()}}, open(SCORES, 'w'))
+json.dump({'syms': syms, 'days': pack(sc)}, open(SCORES, 'w'))
 os.makedirs(OUT, exist_ok=True)
-info = {'method': 'gnm-hackathon-cnn-v1', 'minTv': MINTV, 'trainN': TRAIN_N, 'epochsMax': EPOCHS, 'channels': CH, 'picture': [ROWS, 60], 'modelA': infoA, 'modelB': infoB,
-        'evalA': evA, 'evalB': evB, 'seconds': time.time() - t0, 'scoredFrom': int(cal[min(sc)]), 'scoredTo': int(cal[max(sc)])}
+info = {**base_info, 'modelA': infoA, 'modelB': infoB, 'evalA': evA, 'evalB': evB, 'seconds': time.time() - t0, 'scoredFrom': int(cal[min(sc)]), 'scoredTo': int(cal[max(sc)])}
 json.dump(info, open(os.path.join(OUT, 'cnn.json'), 'w'))
-pc = lambda x: '-' if x is None or not np.isfinite(x) else f'{x * 100:+.2f}%'
-md = [f'# 차트 이미지 CNN 시험 ({time.strftime("%Y-%m-%d")})', '',
-      f'**종목 범위: 전 종목 중 20일 평균 거래대금 {MINTV / 1e8:.0f}억 원 이상·주가 1,000원 이상·최근 5일 매일 거래(상장폐지 포함) · 비용: 왕복 0.23%·0.41%·0.90% · 기간: 학습 A ~{A_END}, 점수 A {info["scoredFrom"]}~{B_END}, 학습 B ~{B_END}, 점수 B ~{info["scoredTo"]}**', '',
-      f'Jiang·Kelly·Xiu(2023) 방식의 20일 흑백 차트(64×60, 봉·20일선·거래량)로 "5거래일 뒤 종가가 오늘보다 높을까"를 학습했어요. 무료 CPU에 맞춰 채널을 {"/".join(map(str, CH))}로 줄이고(논문 64/128/256), 모델마다 그림 {TRAIN_N:,}장을 뽑아 최대 {EPOCHS}번 돌렸어요. 걸린 시간 {info["seconds"] / 60:.0f}분.', '',
-      '| 구간 | 건수 | 맞힌 비율 | AUC | 실제 상승 비율 | 상위 10% − 하위 10%(5일, 비용 전) | t | 상위 10% − 전체 | t |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
-for lab, ev in (('2020~2022 (모델 A)', evA), ('2023~ (모델 B)', evB)):
-    md.append(f'| {lab} | {ev["n"]:,} | {ev["acc"] * 100:.1f}% | {ev["auc"]:.3f} | {ev["upShare"] * 100:.1f}% | {pc(ev["spread"])} | {ev["tSpread"]:.1f} | {pc(ev["topOverAll"])} | {ev["tTopOverAll"]:.1f} |')
-md += ['', '### 점수 10단계별 5일 수익(다음 날 시가 매수 → 5일째 종가, 겹치지 않게 5일마다)', '',
-       '| 단계(낮음→높음) | ' + ' | '.join(str(k + 1) for k in range(10)) + ' |', '| --- |' + ' ---: |' * 10]
-for lab, ev in (('2023~ 비용 전', evB),):
-    md.append(f'| {lab} | ' + ' | '.join(pc(x) for x in ev['decileGross']) + ' |')
-for cn, cv in COSTS.items():
-    md.append(f'| 2023~ 비용 {cn} 뒤 | ' + ' | '.join(pc(x - cv) for x in evB['decileGross']) + ' |')
-md += ['', f'같은 날 전체 종목 평균(비용 전): {pc(evB["allGross"])}. 연도별 맞힌 비율·AUC: ' + ', '.join(f'{y} {v["acc"] * 100:.1f}%/{v["auc"]:.3f}' for y, v in {**evA['byYear'], **evB['byYear']}.items()), '']
-open(os.path.join(OUT, 'cnn.md'), 'w').write('\n'.join(md) + '\n')
-print('\n'.join(md))
+report(info, evA, evB)

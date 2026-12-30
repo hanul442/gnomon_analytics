@@ -6,7 +6,7 @@ name: Hackathon chart-image CNN
 on:
   push:
     branches: [hackathon-backtest]
-    paths: ['scripts/hackathon-cnn.py', '.github/workflows/hackathon-cnn.yml']
+    paths: ['.github/workflows/hackathon-cnn.yml']  # the first, smaller run; hackathon-cnn2.yml is the larger one
 permissions:
   contents: write
 concurrency:

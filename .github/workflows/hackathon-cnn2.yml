@@ -1,0 +1,87 @@
+name: Hackathon chart-image CNN, larger
+# 한서님 12/30 "더 크게 다시돌려봐": the paper's channel widths (64/128/256) and 400,000 pictures per model, the two
+# models on two free runners at once (A learns to 2019 and scores 2020-2022, B learns to 2022 and scores 2023~),
+# then the same contests as the first run plus the current rule minus each day's lowest 10% of CNN scores.
+# CPU only, no paid GPU or API. Settings and pass marks were fixed before the run (see the thread's notes).
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['.github/workflows/hackathon-cnn2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-cnn2
+  cancel-in-progress: true
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      matrix:
+        model: [A, B]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Install CPU-only PyTorch (free)
+        run: pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Train and score model ${{ matrix.model }}
+        run: MODEL=${{ matrix.model }} MINTV=1e9 TRAIN_N=400000 EPOCHS=4 CH=64,128,256 LR=1e-4 TRAIN_BUDGET=230 python scripts/hackathon-cnn.py .cache/eval parts parts/unused.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cnn-part-${{ matrix.model }}
+          path: parts/part_${{ matrix.model }}.json
+          retention-days: 3
+  contests:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cnn-part-*
+          path: parts
+          merge-multiple: true
+      - name: Merge the two models' scores and write the report
+        run: |
+          pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu
+          MODEL=merge python scripts/hackathon-cnn.py parts data/eval/hackathon/cnn2 .cache/cnn/scores.json > /dev/null
+          tee -a "$GITHUB_STEP_SUMMARY" < data/eval/hackathon/cnn2/cnn.md
+      - name: Nine-session contests with the CNN scores
+        run: |
+          set -e
+          for SC in all-023 all-041 all-090 300-041; do
+            U=${SC%-*}; C=${SC#*-}
+            case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+            O=data/eval/hackathon/cnn2/$SC
+            UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S FAMS=trendflow100,cnn,tf_cnn,tf_cnn55,tf_cnnx CNN_SCORES=.cache/cnn/scores.json \
+              node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+            head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon/cnn2
+          git commit -m "data: hackathon chart-image CNN, larger $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

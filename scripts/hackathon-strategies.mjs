@@ -57,7 +57,7 @@ for (const f of files) {
 }
 const S = stocks.length;
 // chart-image CNN scores from scripts/hackathon-cnn.py (out of sample: 2020-2022 from a model trained to 2019, 2023~ from one trained to 2022)
-let cnnCount = 0;
+let cnnCount = 0; const CNNQ10 = new Float32Array(T).fill(-1); // each day's 10th-percentile CNN score
 if (process.env.CNN_SCORES) {
   const cs = JSON.parse(await readFile(process.env.CNN_SCORES, 'utf8'));
   const map = cs.syms.map((sy) => bySym.get(sy));
@@ -65,6 +65,7 @@ if (process.env.CNN_SCORES) {
     const t = at.get(Number(d)); if (t === undefined) continue;
     for (let k = 0; k < ix.length; k++) { const si = map[ix[k]]; if (si === undefined) continue; const s = stocks[si]; s.cnn ??= new Float32Array(T).fill(-1); s.cnn[t] = pr[k] / 10000; }
     cnnCount++;
+    const sorted = [...pr].sort((x, y) => x - y); CNNQ10[t] = (sorted[Math.floor(sorted.length * 0.1)] ?? -1) / 10000;
   }
 }
 log('stocks', S, 'sessions', T, cal[0], cal[T - 1]);
@@ -338,6 +339,7 @@ const families = {
     const ids = JSON.parse(readFileSync(process.env.SETUPS_FILE, 'utf8'));
     return Object.fromEntries(ids.map((id) => { const sp = SU.SETUPS[id]; return ['st' + id, { name: SU.label(sp), src: '횡보·눌림(한서님 12/30)', needs: sp.flow ? 'flow' : undefined, setup: sp, list: () => stCache.get(id) ?? [] }]; }));
   })(),
+  tf_cnnx: { name: '지금 규칙 후보에서 그날 CNN 점수 하위 10% 빼기', src: '추세 + 수급 + CNN 피할 종목', needs: 'cnn', list: (u, t) => families.trendflow100.list(u, t).filter((si) => !(stocks[si].cnn && stocks[si].cnn[t] >= 0 && stocks[si].cnn[t] <= CNNQ10[t])) },
   random: { name: '무작위 5종목(운 기준선)', src: '-', list: (u) => { const a = [...u]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } },
 };
 const USE_SETUPS = !!(process.env.SETUP_SCREEN || process.env.SETUPS_FILE);
