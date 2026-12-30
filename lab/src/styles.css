@@ -146,3 +146,48 @@ h3 small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .row-btn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; background: none; border: 0; padding: 9px 0; text-align: left; }
 .checks-list { list-style: none; margin: 0 0 10px 44px; padding: 0; font-size: 13px; display: grid; gap: 2px; }
 .checks-list .ok { color: var(--text); } .checks-list .no { color: var(--faint); } .checks-list .na { color: var(--faint); font-style: italic; }
+
+/* 전략 만들기 + 바로 바뀌는 성적 */
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 12px; align-items: start; }
+@media (min-width: 1000px) { .lab-grid { grid-template-columns: 400px minmax(0, 1fr); } .side { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; } }
+.orb-xs { width: 28px; aspect-ratio: 1; display: block; }
+.mine-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 13px; }
+.chip.on { border-color: var(--accent); color: var(--text); }
+.chip.ex { color: var(--muted); }
+.chip.ex.on { color: var(--text); }
+.chip.add { border-style: dashed; color: var(--accent); background: none; }
+.chip.mine { padding: 0; }
+.chip.mine > button:first-child { background: none; border: 0; padding: 5px 4px 5px 11px; }
+.chip .x { background: none; border: 0; color: var(--faint); padding: 0 8px 0 2px; font-size: 15px; line-height: 1; }
+.stack { list-style: none; margin: 0; padding: 0; position: relative; }
+.stack::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.blk { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 8px 0; position: relative; }
+.blk .no { width: 28px; height: 28px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent); z-index: 1; }
+.blk .body { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; }
+.blk .t { margin: 0; font-weight: 700; font-size: 14px; }
+.blk .t small { color: var(--faint); font-weight: 400; margin-left: 6px; font-size: 12px; }
+.blk .chips { gap: 6px; align-items: center; }
+.sig { display: inline-flex; align-items: center; gap: 6px; }
+.sig em { font-style: normal; color: var(--faint); font-size: 12px; }
+.picker { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.pick-g { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.g-lbl { width: 100%; color: var(--faint); font-size: 12px; }
+.wide-sel, .sel select { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; font: inherit; font-size: 13px; width: 100%; color-scheme: dark; }
+.sels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) and (max-width: 999px) { .sels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sel { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.blk .switch { margin: 0; background: var(--card); }
+.save-row { display: flex; gap: 8px; margin-top: 12px; }
+.save-row .name { flex: 1; min-width: 0; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font: inherit; }
+.live-top { display: flex; flex-wrap: wrap; gap: 24px; margin: 8px 0 12px; }
+.live-top > div { display: flex; flex-direction: column; gap: 2px; }
+.delta { font-size: 12px; font-weight: 600; }
+.hist { margin: 12px 0 4px; }
+.hist svg { width: 100%; height: auto; display: block; }
+.hist rect.neg { fill: var(--down); opacity: 0.75; } .hist rect.pos { fill: var(--up); opacity: 0.75; } .hist rect.mid { fill: var(--muted); }
+.hist polyline.ref { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.hist text { fill: var(--faint); font-size: 10px; }
+.hist figcaption { color: var(--faint); font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
+.sw.mine { background: linear-gradient(90deg, var(--down), var(--up)); } .sw.ref { border-top: 2px dashed var(--text); height: 0; margin-left: 8px; }
