@@ -1,0 +1,125 @@
+name: Hackathon close-price check
+# 한서님 12/31 "종가 영향 확인해 줘": the Naver daily bars in the price cache against Yahoo's KRX daily bars, day by day,
+# then every backtest scenario twice on the same cache, once as it is and once with the differing days replaced,
+# side by side. Writes only to data/eval/hackathon/closefix/ (the earlier results stay as they are). Free sources only.
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['.github/workflows/hackathon-closecheck.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-closecheck
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      key: ${{ steps.bt.outputs.cache-matched-key }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet yfinance pandas numpy
+      - name: Restore the cache the backtests used
+        id: bt
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none-closecheck
+          restore-keys: |
+            eval-v2-hackathon-
+            eval-v2-
+      - name: Check the backtest cache
+        run: |
+          echo "backtest cache: ${{ steps.bt.outputs.cache-matched-key }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/hackathon-closecheck.py .cache/eval reports/check-backtest /tmp/patch "백테스트 캐시"
+          tee -a "$GITHUB_STEP_SUMMARY" < reports/check-backtest/check.md
+          mv .cache/eval /tmp/bt-cache
+      - name: Restore the newest cache (the one the lab refreshes every weekday)
+        id: lab
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none-closecheck
+          restore-keys: eval-v2-
+      - name: Check the lab cache when it is a different one
+        run: |
+          echo "newest cache: ${{ steps.lab.outputs.cache-matched-key }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.lab.outputs.cache-matched-key }}" != "${{ steps.bt.outputs.cache-matched-key }}" ]; then
+            python scripts/hackathon-closecheck.py .cache/eval reports/check-lab /tmp/patch-lab "랩실 캐시" || true
+            [ -f reports/check-lab/check.md ] && tee -a "$GITHUB_STEP_SUMMARY" < reports/check-lab/check.md
+          fi
+          echo "${{ steps.bt.outputs.cache-matched-key }}" > reports/backtest-cache-key.txt
+          echo "${{ steps.lab.outputs.cache-matched-key }}" > reports/lab-cache-key.txt
+          tar -C /tmp -czf patch.tgz patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patch
+          path: patch.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports
+  contests:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        sc: [all-023, all-041, all-090, 300-041]
+        data: [orig, fixed]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the same cache as the check
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: ${{ needs.check.outputs.key }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        if: matrix.data == 'fixed'
+        with:
+          name: patch
+      - name: Replace the differing days
+        if: matrix.data == 'fixed'
+        run: |
+          tar -xzf patch.tgz -C /tmp
+          n=$(ls /tmp/patch | wc -l); echo "patched files $n" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp /tmp/patch/*.json .cache/eval/prices/
+      - name: Every strategy family, nine-session contests
+        run: |
+          SC=${{ matrix.sc }}; U=${SC%-*}; C=${SC#*-}
+          case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+          O=out/${{ matrix.data }}/$SC
+          UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+          head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: res-${{ matrix.data }}-${{ matrix.sc }}
+          path: out
+  commit:
+    needs: [check, contests]
+    if: always() && needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit the results
+        run: |
+          mkdir -p data/eval/hackathon/closefix
+          cp -r dl/reports/* data/eval/hackathon/closefix/
+          for d in dl/res-*; do [ -d "$d" ] && cp -r $d/* data/eval/hackathon/closefix/; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon/closefix
+          git commit -m "data: hackathon close-price check $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
