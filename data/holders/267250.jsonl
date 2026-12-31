@@ -7,3 +7,4 @@
 {"symbol":"267250","receiptNo":"20260911000485","date":"2026-09-11","reporter":"정몽준","shares":29323325,"delta":0,"ratio":37.12,"ratioDelta":0,"reason":"- 보유주식에 대한 담보계약 연장","retrievedAt":"2026-10-09T09:52:26.022Z"}
 {"symbol":"267250","receiptNo":"20261002000583","date":"2026-10-02","reporter":"정몽준","shares":29323325,"delta":0,"ratio":37.12,"ratioDelta":0,"reason":"- 보유주식에 대한 담보계약 연장","retrievedAt":"2026-10-09T09:52:26.022Z"}
 {"symbol":"267250","receiptNo":"20261211000548","date":"2026-12-11","reporter":"정몽준","shares":29323735,"delta":410,"ratio":37.12,"ratioDelta":0,"reason":"- 특별관계자 변동\n- 특별관계자 주식 수 변동\n- 보유주식에 대한 계약 변경","retrievedAt":"2026-12-11T09:30:47.841Z"}
+{"symbol":"267250","receiptNo":"20261231000378","date":"2026-12-31","reporter":"정몽준","shares":29354553,"delta":30818,"ratio":37.16,"ratioDelta":0.04,"reason":"- 특별관계자 주식 수 변동\n- 보유주식에 대한 담보(공탁) 제공\n- 보유주식에 대한 담보계약 신규 체결","retrievedAt":"2026-12-31T09:30:42.131Z"}

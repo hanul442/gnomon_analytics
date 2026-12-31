@@ -6475,3 +6475,4 @@
 {"date":"2026-12-30","preset":"rebound","symbol":"0030R0","market":"P","close":3050,"method":"gnm-signal-v1"}
 {"date":"2026-12-30","preset":"large","symbol":"006360","market":"P","close":31800,"method":"gnm-signal-v1"}
 {"date":"2026-12-30","preset":"hot","symbol":"290270","market":"Q","close":6530,"method":"gnm-signal-v1"}
+{"date":"2026-12-30","preset":"risky","symbol":"020760","market":"P","close":902,"method":"gnm-signal-v1"}

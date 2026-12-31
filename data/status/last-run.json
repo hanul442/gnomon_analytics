@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T20:53:08.542Z",
+ "at": "2026-12-31T09:30:42.131Z",
  "selected": null,
  "universe": [
   {
@@ -25,7 +25,8 @@
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 309
+   "count": 309,
+   "error": "1 failed "
   },
   {
    "source": "naver:marketIndex:CLcv1",
@@ -47,7 +48,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 33
+   "count": 38
   },
   {
    "source": "google:topic-business-ko",
@@ -62,7 +63,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 56
+   "count": 49
   },
   {
    "source": "rss:bbc-business",
@@ -77,7 +78,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1152
+   "count": 1516
   }
  ],
  "stocks": [
@@ -85,6 +86,10 @@
    "symbol": "000660",
    "report": "SKIPPED",
    "failedSources": [
+    {
+     "source": "google:news-rss",
+     "error": "RSS_HTTP_429:google:news-rss"
+    },
     {
      "source": "naver:fchart:minute",
      "error": "NAVER_HTTP_403"
@@ -113,6 +118,16 @@
   },
   {
    "symbol": "373220",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "009150",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -163,6 +178,16 @@
   },
   {
    "symbol": "034730",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "005380",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -587,55 +612,14 @@
    ]
   },
   {
-   "symbol": "009150",
-   "report": "EXISTS",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "005380",
-   "report": "EXISTS",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "BE",
-   "report": "EXISTS",
+   "symbol": "KRW-RED",
+   "report": "WRITTEN",
    "failedSources": []
-  },
-  {
-   "symbol": "472150",
-   "report": "EXISTS",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "950200",
-   "report": "EXISTS",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
   }
  ],
  "failed": [],
  "market": {
-  "date": "2026-12-30",
-  "status": "FAILED",
-  "error": "오늘 위원회 시도 4번을 다 써서 보류 · 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011CiYJK8xrt6h2FkrCrLazd\"}"
+  "date": "2026-12-31",
+  "status": "NO_DATA"
  }
 }
