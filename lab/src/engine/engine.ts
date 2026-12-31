@@ -396,7 +396,9 @@ export function run(m: Market, c: Config, start: number, o: RunOpts): Run {
       if (c.fill) cash *= 1 - ETF_SLIP - FEE;
     }
     const eq = cash + pos.reduce((a, p) => { const cl = m.C_(p.id, t); return a + p.qty * (Number.isNaN(cl) ? p.px : cl); }, 0);
-    if (c.brakes && eq / prevEq - 1 <= -0.02) pausedUntil = t + 1;
+    // 하루 -2%면 다음 날 하루만 쉬어요: 오늘 저녁 계획(내일 시가 매수)만 막고, 내일 저녁 계획은 그대로 세워요.
+    // (12/31까지는 t + 1이라 내일·모레 이틀을 쉬었어요.)
+    if (c.brakes && eq / prevEq - 1 <= -0.02) pausedUntil = t;
     expo += 1 - cash / eq;
     lastEq = eq; prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
     let next: Day['next'] = { state: 'end', picks: [], note: o.window === 9 ? '대회가 끝났어요' : '기간이 끝났어요' };
