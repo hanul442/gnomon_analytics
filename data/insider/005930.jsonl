@@ -2807,3 +2807,6 @@
 {"symbol":"005930","receiptNo":"20261229000121","date":"2026-12-29","reporter":"박성열","position":"상무","isExec":true,"isMajor":false,"shares":187,"delta":4,"ratio":0,"retrievedAt":"2026-12-29T09:30:49.687Z"}
 {"symbol":"005930","receiptNo":"20261230001039","date":"2026-12-30","reporter":"이원진","position":"사장","isExec":true,"isMajor":false,"shares":21884,"delta":-2000,"ratio":0,"retrievedAt":"2026-12-30T17:14:46.921Z"}
 {"symbol":"005930","receiptNo":"20261230001042","date":"2026-12-30","reporter":"양걸","position":"사장","isExec":true,"isMajor":false,"shares":25367,"delta":-3000,"ratio":0,"retrievedAt":"2026-12-30T17:14:46.921Z"}
+{"symbol":"005930","receiptNo":"20261231000024","date":"2026-12-31","reporter":"박순철","position":"부사장","isExec":true,"isMajor":false,"shares":11438,"delta":-3500,"ratio":0,"retrievedAt":"2026-12-31T17:27:49.006Z"}
+{"symbol":"005930","receiptNo":"20261231000628","date":"2026-12-31","reporter":"최원준","position":"사장","isExec":true,"isMajor":false,"shares":25664,"delta":-4000,"ratio":0,"retrievedAt":"2026-12-31T17:27:49.006Z"}
+{"symbol":"005930","receiptNo":"20261231000632","date":"2026-12-31","reporter":"김수목","position":"사장","isExec":true,"isMajor":false,"shares":24133,"delta":-16500,"ratio":0,"retrievedAt":"2026-12-31T17:27:49.006Z"}

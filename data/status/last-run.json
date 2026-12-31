@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T09:30:42.131Z",
+ "at": "2026-12-31T17:27:49.006Z",
  "selected": null,
  "universe": [
   {
@@ -48,7 +48,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 38
+   "count": 40
   },
   {
    "source": "google:topic-business-ko",
@@ -63,7 +63,7 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 49
+   "count": 62
   },
   {
    "source": "rss:bbc-business",
@@ -78,7 +78,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1516
+   "count": 1070
   }
  ],
  "stocks": [
@@ -86,10 +86,6 @@
    "symbol": "000660",
    "report": "SKIPPED",
    "failedSources": [
-    {
-     "source": "google:news-rss",
-     "error": "RSS_HTTP_429:google:news-rss"
-    },
     {
      "source": "naver:fchart:minute",
      "error": "NAVER_HTTP_403"
@@ -613,13 +609,13 @@
   },
   {
    "symbol": "KRW-RED",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
  "failed": [],
  "market": {
   "date": "2026-12-31",
-  "status": "NO_DATA"
+  "status": "OK"
  }
 }
