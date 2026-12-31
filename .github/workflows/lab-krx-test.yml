@@ -1,0 +1,65 @@
+name: Lab KRX bars and one-day brake test
+# Test branch only: the lab refresh with the KRX fix on the lab's own cache (no cache save, no deploy), the close
+# check against Yahoo afterwards, and the lab engine with the one-day brake against the strategy study's one-day run.
+on:
+  push:
+    branches: [lab-krx-fix]
+    paths: ['.github/workflows/lab-krx-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the lab's cache (the one the scheduled deploy on main keeps)
+        id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none-krxtest
+          restore-keys: eval-v2-lab-main-
+      - name: Refresh with the KRX fix and build the pack
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          mkdir -p out
+          echo "cache ${{ steps.c.outputs.cache-matched-key }}" | tee out/refresh.txt
+          start=$(date +%s)
+          scripts/lab-data.sh 1 /tmp/labdata 2>&1 | tee -a out/refresh.txt | grep -E "krx:|prices |KOSPI|KOSDAQ" || true
+          echo "seconds $(( $(date +%s) - start ))" | tee -a out/refresh.txt
+          head -c 300 .cache/eval/krx-fix.json; echo
+      - name: Close check against Yahoo after the fix
+        run: |
+          pip install --quiet yfinance pandas numpy
+          git fetch -q origin hackathon-backtest && git show FETCH_HEAD:scripts/hackathon-closecheck.py > /tmp/closecheck.py
+          GT=005930:20261224:183700,000660:20261224:1178000,005380:20261224:326500,000250:20261224:186700 \
+            python /tmp/closecheck.py .cache/eval /tmp/cc /tmp/ccpatch "고친 랩실 캐시"
+          cp /tmp/cc/check.md out/check-after.md
+      - name: Lab engine, one-day brake (new) and two-day brake (old), against the study's one-day run
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          git show FETCH_HEAD:data/eval/hackathon/pause1/pause1/300-041/strategies.json > /tmp/p1-300.json
+          git show FETCH_HEAD:data/eval/hackathon/pause1/pause1/all-041/strategies.json > /tmp/p1-all.json
+          node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata /tmp/p1-300.json ../out/validate-new.md /tmp/p1-all.json
+          sed -i 's/pausedUntil = t;$/pausedUntil = t + 1;/' src/engine/engine.ts
+          grep -n "pausedUntil = t" src/engine/engine.ts
+          node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata /tmp/p1-300.json ../out/validate-old.md /tmp/p1-all.json
+          git checkout src/engine/engine.ts
+      - name: Keep the results on this test branch
+        run: |
+          cat out/refresh.txt out/check-after.md out/validate-new.md out/validate-old.md >> "$GITHUB_STEP_SUMMARY" || true
+          mkdir -p data/eval/lab/krx-test && cp out/* data/eval/lab/krx-test/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/lab/krx-test
+          git commit -m "data: lab KRX and brake test $(date -u +%F)" || exit 0
+          git push origin "HEAD:${GITHUB_REF_NAME}"
