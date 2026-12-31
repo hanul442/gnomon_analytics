@@ -1,0 +1,64 @@
+name: Hackathon one-day pause check
+# The -2% day brake is meant to skip the next day's buys only; the engine's pausedUntil = t + 1 also skips the day
+# after. Same cache as the backtests, current rule and trend-only families, once as they are and once with PAUSE1=1
+# (one day off), side by side. Prices untouched, so this is apart from the close-price check. Results go to
+# data/eval/hackathon/pause1/ only.
+on:
+  push:
+    branches: [hackathon-backtest]
+    paths: ['.github/workflows/hackathon-pause1.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-pause1
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        sc: [all-023, all-041, all-090, 300-041]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-hackathon-52208320535
+          fail-on-cache-miss: true
+      - name: Two days off (as the engine has it) and one day off
+        run: |
+          SC=${{ matrix.sc }}; U=${SC%-*}; C=${SC#*-}
+          case $C in 023) F=0.00015 X=0.002 S=0;; 041) F=0.00015 X=0.0018 S=0.001;; 090) F=0.0035 X=0.002 S=0;; esac
+          for P in 0 1; do
+            O=out/pause$P/$SC; [ $P = 0 ] && O=out/pause2/$SC
+            PAUSE1=$P UNIV=$U MINTV=1e9 FEE=$F TAX=$X SLIP=$S FAMS=trendflow100,trend100,trend2,trendflow,hi52 \
+              node --max-old-space-size=6000 scripts/hackathon-strategies.mjs .cache/eval $O > /dev/null
+            head -3 $O/strategies.md >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p-${{ matrix.sc }}
+          path: out
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit the results
+        run: |
+          mkdir -p data/eval/hackathon/pause1
+          for d in dl/p-*; do [ -d "$d" ] && cp -r $d/* data/eval/hackathon/pause1/; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/hackathon/pause1
+          git commit -m "data: hackathon one-day pause check $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

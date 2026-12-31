@@ -506,6 +506,7 @@ for (let t = 253; t < T; t++) {
 log('candidates', 'universe size median', [...globalThis.uSizes].sort((a, b) => a - b)[globalThis.uSizes.length >> 1]);
 
 // ---------- contest engine (same rules as hackathon-backtest.mjs, without the moving-average target)
+const PAUSE1 = process.env.PAUSE1 === '1';
 function contest(vr, start, trades) {
   const end = start + WINDOW - 1;
   let cash = 1, pos = [], queue = [], pausedUntil = -1, peak = 1, prevEq = 1, maxDD = 0, expo = 0, buys = 0, turn = 0;
@@ -548,7 +549,8 @@ function contest(vr, start, trades) {
     }
     pos = keep;
     const eq = cash + pos.reduce((a, p) => a + p.q * (Number.isNaN(stocks[p.si].C[t]) ? p.px : stocks[p.si].C[t]), 0);
-    if (eq / prevEq - 1 <= -0.02) pausedUntil = t + 1;
+    // pausedUntil = t + 1 blocks the buys at the next two opens (signals made on t and t + 1); PAUSE1=1 blocks only the next one
+    if (eq / prevEq - 1 <= -0.02) pausedUntil = t + (PAUSE1 ? 0 : 1);
     expo += 1 - cash / eq;
     prevEq = eq; peak = Math.max(peak, eq); maxDD = Math.min(maxDD, eq / peak - 1);
     if (t < end) queue = signals(t, eq);
