@@ -123,3 +123,4 @@ jobs:
           git add data/eval/hackathon/closefix
           git commit -m "data: hackathon close-price check $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+# rerun 1

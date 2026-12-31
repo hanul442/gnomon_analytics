@@ -265,7 +265,7 @@ for ix, t in (('KOSPI', '^KS11'), ('KOSDAQ', '^KQ11')):
     except Exception as e:
         info[ix] = {'err': str(e)[:120]}
 
-json.dump(info, open(os.path.join(out, 'check.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump(info, open(os.path.join(out, 'check.json'), 'w'), ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 
 # 7. Short report.
 pct = lambda x: f'{x * 100:.1f}%'
