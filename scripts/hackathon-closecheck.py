@@ -22,6 +22,10 @@ os.makedirs(out, exist_ok=True); os.makedirs(patch, exist_ok=True)
 NXT = 20250304  # Nextrade (second exchange, 08:00-20:00) opened on 2025-03-04
 TH = 0.003      # a day counts as different when a price is off by more than 0.3% (a few ticks)
 MINTV = float(os.environ.get('MINTV', '1e9'))
+# FIX_FROM=yyyymmdd: replace only days from then on; FIX_ALL=1: replace every such day, not only the differing ones
+FIX_FROM = int(os.environ.get('FIX_FROM', '0')); FIX_ALL = os.environ.get('FIX_ALL') == '1'
+# GT=sym:yyyymmdd:krxClose,...  known KRX closes (from news) to print next to the cache and Yahoo
+GT = [x.split(':') for x in os.environ.get('GT', '').split(',') if x]
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; GnomonAnalytics/1.0; +https://hanul442.github.io/gnomon_analytics/)'}
 
 kospi = json.load(open(os.path.join(src, 'KOSPI.json')))
@@ -166,7 +170,7 @@ for sym in syms:
         if offs[0] and len(examples) < 400 and d >= 20251201:
             examples.append([sym, d, c, round(yc * s, 1), round(dc * 100, 2)])
         sane = yl <= min(yo, yc) * 1.0001 and yh >= max(yo, yc) * 0.9999 and yl > 0
-        if (anyp or offs[4]) and sane:
+        if d >= FIX_FROM and (FIX_ALL or anyp or offs[4]) and sane:
             new[i] = [d, round(yo * s, 2), round(yh * s, 2), round(yl * s, 2), round(yc * s, 2), round(yv / s) if yv > 0 else v]
             m[7] += 1
             replaced_total['after' if d >= NXT else 'before'] += 1
@@ -265,6 +269,14 @@ for ix, t in (('KOSPI', '^KS11'), ('KOSDAQ', '^KQ11')):
     except Exception as e:
         info[ix] = {'err': str(e)[:120]}
 
+gt = []
+for sym, d, krx in GT:
+    d = int(d); row = next((r for r in series.get(sym, []) if r[0] == d), None)
+    yv = yrows(yahoo[sym]).get(d) if sym in yahoo else None
+    gt.append({'sym': sym, 'day': d, 'krxNews': float(krx), 'cache': row, 'yahoo': [round(v, 1) for v in yv] if yv else None})
+info['groundTruth'] = gt
+print('ground truth', json.dumps(gt), flush=True)
+info['fixFrom'] = FIX_FROM; info['fixAll'] = FIX_ALL
 json.dump(info, open(os.path.join(out, 'check.json'), 'w'), ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 
 # 7. Short report.
@@ -286,6 +298,9 @@ L += ['', f"고친 날(야후 봉으로 바꿈): {dict(replaced_total)}, 바꾼 
       '| 종목 | 비교일 | 지금 차트≠캐시 | 지금 차트≠야후 | 캐시≠야후 | 모바일 시세≠야후 | 수급 페이지≠야후 | 수급 거래량/야후 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
 for p in probe:
     L.append(f"| {p['sym']} | {p['days']} | {p['nowVsCacheOff']} | {p['nowVsYahooOff']} | {p['cacheVsYahooOff']} | {p.get('mPriceVsYahooOff', '-')}/{p.get('mPriceDays', '-')} | {p.get('trendVsYahooOff', '-')}/{p.get('trendDays', '-')} | {p.get('trendVolOverYahoo', '-')} |")
+L += ['', '## 뉴스로 확인한 정규장 종가와 비교', '', '| 종목 | 날짜 | 뉴스의 정규장 종가 | 캐시(네이버) 시·고·저·종 | 야후 시·고·저·종 |', '| --- | --- | ---: | --- | --- |']
+for g in gt:
+    L.append(f"| {g['sym']} | {g['day']} | {g['krxNews']:,.0f} | {g['cache'][1:5] if g['cache'] else '-'} | {g['yahoo'][:4] if g['yahoo'] else '-'} |")
 L += ['', '최근 날짜별 (비교 종목, 종가 다름):', ' '.join(f'{k}:{v[1]}/{v[0]}' for k, v in sorted(recent.items()))]
 open(os.path.join(out, 'check.md'), 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L[:30]), flush=True)
