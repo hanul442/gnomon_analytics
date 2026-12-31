@@ -1950,5 +1950,91 @@
   },
   "capital": 10000000,
   "note": "2026-12-30 밤 찾기 · 2023 전 0.69% · 2023~ 0.81%(9일 평균)"
+ },
+ {
+  "id": "m-8867c95f3f37",
+  "name": "내 전략: 내 전략 2",
+  "source": "mine",
+  "added": 20261230,
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": true
+   },
+   "rank": [
+    {
+     "k": "hi",
+     "n": 252,
+     "desc": true,
+     "w": 1
+    },
+    {
+     "k": "ret",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [
+    {
+     "k": "combo",
+     "p": [
+      2,
+      0,
+      0
+     ]
+    }
+   ],
+   "signalDays": 3,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 60
+   },
+   "hold": 9,
+   "stop": 0.07,
+   "tp": 0,
+   "tpPart": 1,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 5,
+   "weight": "risk",
+   "risk": 0.02,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": true,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": true,
+   "from": 0,
+   "to": 0,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 2,
+    "tpK": 3,
+    "tpPart": 0.5,
+    "trailK": 2.5
+   }
+  },
+  "capital": 10000000,
+  "note": "2026-12-31 저장"
  }
 ]
