@@ -1,0 +1,3176 @@
+{
+ "label": "랩실 캐시",
+ "lastKospiDay": 20261230,
+ "files": 3948,
+ "mtimeKST": {
+  "min": "2026-12-30 14:07",
+  "p10": "2026-12-30 14:08",
+  "median": "2026-12-31 00:34",
+  "p90": "2026-12-31 00:35",
+  "max": "2026-12-31 00:35"
+ },
+ "kospiMtimeKST": "2026-12-31 00:34",
+ "lastBarDays": [
+  [
+   20261230,
+   2689
+  ],
+  [
+   20090410,
+   10
+  ],
+  [
+   20100412,
+   8
+  ],
+  [
+   20090428,
+   8
+  ],
+  [
+   20100507,
+   8
+  ],
+  [
+   20100430,
+   7
+  ]
+ ],
+ "flowsMtimeKST": {
+  "min": "2026-12-30 14:09",
+  "median": "2026-12-31 00:34",
+  "max": "2026-12-31 00:35",
+  "n": 742
+ },
+ "selfContradict": {
+  "before": {
+   "bad": 58362,
+   "bars": 6448537
+  },
+  "after": {
+   "bad": 13,
+   "bars": 1208506
+  }
+ },
+ "yahooStocks": 848,
+ "yahooMissing": 4,
+ "closeDev": {
+  "before": {
+   "n": 1472269,
+   "off0.3": 0.008616631879092748,
+   "off1": 0.005780872924716882,
+   "off3": 0.0025375797493528696,
+   "medianOffAbs": 0.01672066064869665,
+   "p99": 0.0014642750174713726
+  },
+  "after": {
+   "n": 370237,
+   "off0.3": 0.1144240040838706,
+   "off1": 0.046842968152831836,
+   "off3": 0.005961046572870891,
+   "medianOffAbs": 0.008406831406827575,
+   "p99": 0.024099339290748922,
+   "up": 21503,
+   "down": 20861
+  }
+ },
+ "replaced": {
+  "before": 167427,
+  "after": 49554
+ },
+ "patchedFiles": 848,
+ "months": {
+  "201512": [
+   2122,
+   10,
+   10,
+   11,
+   10,
+   577,
+   12,
+   586
+  ],
+  "201601": [
+   10620,
+   24,
+   28,
+   28,
+   27,
+   2898,
+   31,
+   2927
+  ],
+  "201602": [
+   9573,
+   9,
+   13,
+   13,
+   11,
+   2605,
+   15,
+   2620
+  ],
+  "201603": [
+   11746,
+   20,
+   22,
+   21,
+   25,
+   3143,
+   27,
+   3170
+  ],
+  "201604": [
+   10720,
+   15,
+   19,
+   17,
+   22,
+   2843,
+   25,
+   2868
+  ],
+  "201605": [
+   10758,
+   29,
+   35,
+   28,
+   37,
+   2797,
+   38,
+   2835
+  ],
+  "201606": [
+   11306,
+   29,
+   32,
+   29,
+   35,
+   2987,
+   38,
+   3024
+  ],
+  "201607": [
+   11340,
+   33,
+   35,
+   37,
+   32,
+   2887,
+   39,
+   2926
+  ],
+  "201608": [
+   11891,
+   19,
+   24,
+   21,
+   24,
+   2960,
+   28,
+   2987
+  ],
+  "201609": [
+   10332,
+   14,
+   15,
+   17,
+   15,
+   2584,
+   20,
+   2604
+  ],
+  "201610": [
+   10921,
+   10,
+   14,
+   14,
+   15,
+   2682,
+   23,
+   2703
+  ],
+  "201611": [
+   12056,
+   18,
+   23,
+   19,
+   23,
+   2909,
+   26,
+   2935
+  ],
+  "201612": [
+   11577,
+   22,
+   22,
+   22,
+   25,
+   2775,
+   26,
+   2801
+  ],
+  "201701": [
+   11040,
+   11,
+   17,
+   13,
+   20,
+   2570,
+   21,
+   2590
+  ],
+  "201702": [
+   11040,
+   31,
+   41,
+   38,
+   45,
+   2560,
+   50,
+   2608
+  ],
+  "201703": [
+   12166,
+   7,
+   15,
+   17,
+   9,
+   2760,
+   21,
+   2781
+  ],
+  "201704": [
+   11116,
+   7,
+   14,
+   17,
+   12,
+   2448,
+   23,
+   2471
+  ],
+  "201705": [
+   10644,
+   9,
+   12,
+   17,
+   14,
+   2365,
+   21,
+   2386
+  ],
+  "201706": [
+   11848,
+   16,
+   24,
+   17,
+   27,
+   2700,
+   33,
+   2733
+  ],
+  "201707": [
+   11928,
+   6,
+   10,
+   9,
+   11,
+   2635,
+   12,
+   2647
+  ],
+  "201708": [
+   12574,
+   4,
+   5,
+   5,
+   4,
+   2768,
+   5,
+   2773
+  ],
+  "201709": [
+   11474,
+   700,
+   633,
+   698,
+   722,
+   2379,
+   775,
+   3153
+  ],
+  "201710": [
+   9229,
+   21,
+   21,
+   20,
+   22,
+   2015,
+   23,
+   2038
+  ],
+  "201711": [
+   12762,
+   58,
+   64,
+   67,
+   64,
+   2671,
+   69,
+   2736
+  ],
+  "201712": [
+   10528,
+   75,
+   81,
+   80,
+   94,
+   2156,
+   97,
+   2253
+  ],
+  "201801": [
+   12912,
+   61,
+   71,
+   67,
+   85,
+   2614,
+   92,
+   2704
+  ],
+  "201802": [
+   10596,
+   36,
+   39,
+   38,
+   42,
+   2119,
+   43,
+   2162
+  ],
+  "201803": [
+   12366,
+   32,
+   35,
+   33,
+   36,
+   2436,
+   37,
+   2470
+  ],
+  "201804": [
+   12388,
+   15,
+   18,
+   18,
+   18,
+   2377,
+   20,
+   2397
+  ],
+  "201805": [
+   11800,
+   18,
+   19,
+   17,
+   21,
+   2095,
+   22,
+   2117
+  ],
+  "201806": [
+   11223,
+   21,
+   24,
+   24,
+   26,
+   1917,
+   28,
+   1945
+  ],
+  "201807": [
+   13069,
+   29,
+   32,
+   32,
+   32,
+   2219,
+   38,
+   2257
+  ],
+  "201808": [
+   13157,
+   40,
+   44,
+   45,
+   46,
+   2257,
+   57,
+   2313
+  ],
+  "201809": [
+   10183,
+   25,
+   24,
+   26,
+   28,
+   1703,
+   33,
+   1735
+  ],
+  "201810": [
+   12583,
+   37,
+   50,
+   48,
+   51,
+   2064,
+   56,
+   2120
+  ],
+  "201811": [
+   13259,
+   53,
+   60,
+   58,
+   60,
+   2073,
+   64,
+   2137
+  ],
+  "201812": [
+   11529,
+   44,
+   48,
+   47,
+   46,
+   1796,
+   51,
+   1845
+  ],
+  "201901": [
+   13449,
+   37,
+   48,
+   45,
+   53,
+   1989,
+   57,
+   2046
+  ],
+  "201902": [
+   10427,
+   36,
+   37,
+   38,
+   39,
+   1512,
+   44,
+   1556
+  ],
+  "201903": [
+   12313,
+   32,
+   35,
+   33,
+   35,
+   1831,
+   36,
+   1867
+  ],
+  "201904": [
+   13575,
+   6,
+   6,
+   6,
+   6,
+   2045,
+   6,
+   2051
+  ],
+  "201905": [
+   13026,
+   7,
+   7,
+   7,
+   7,
+   1910,
+   7,
+   1917
+  ],
+  "201906": [
+   11823,
+   7,
+   7,
+   7,
+   7,
+   1672,
+   7,
+   1679
+  ],
+  "201907": [
+   14380,
+   1,
+   1,
+   1,
+   1,
+   1931,
+   1,
+   1932
+  ],
+  "201908": [
+   13167,
+   12,
+   13,
+   12,
+   13,
+   1707,
+   14,
+   1721
+  ],
+  "201909": [
+   11922,
+   7,
+   8,
+   7,
+   8,
+   1510,
+   8,
+   1518
+  ],
+  "201910": [
+   13214,
+   5,
+   5,
+   5,
+   5,
+   1620,
+   5,
+   1625
+  ],
+  "201911": [
+   13304,
+   2,
+   2,
+   2,
+   2,
+   1629,
+   2,
+   1631
+  ],
+  "201912": [
+   12747,
+   8,
+   8,
+   8,
+   8,
+   1526,
+   8,
+   1533
+  ],
+  "202001": [
+   12800,
+   16,
+   16,
+   16,
+   16,
+   1468,
+   16,
+   1484
+  ],
+  "202002": [
+   12807,
+   24,
+   24,
+   24,
+   24,
+   1460,
+   24,
+   1478
+  ],
+  "202003": [
+   14143,
+   985,
+   852,
+   823,
+   990,
+   1481,
+   997,
+   2474
+  ],
+  "202004": [
+   12860,
+   6,
+   11,
+   8,
+   10,
+   1416,
+   12,
+   1428
+  ],
+  "202005": [
+   12230,
+   11,
+   12,
+   11,
+   12,
+   1343,
+   12,
+   1355
+  ],
+  "202006": [
+   14190,
+   13,
+   13,
+   13,
+   13,
+   1500,
+   13,
+   1513
+  ],
+  "202007": [
+   14883,
+   2,
+   2,
+   2,
+   2,
+   1475,
+   2,
+   1477
+  ],
+  "202008": [
+   13017,
+   5,
+   5,
+   5,
+   5,
+   1282,
+   5,
+   1287
+  ],
+  "202009": [
+   13689,
+   4,
+   3,
+   4,
+   4,
+   1302,
+   4,
+   1306
+  ],
+  "202010": [
+   12445,
+   2,
+   2,
+   2,
+   2,
+   1114,
+   2,
+   1116
+  ],
+  "202011": [
+   13813,
+   4,
+   4,
+   4,
+   4,
+   1147,
+   4,
+   1151
+  ],
+  "202012": [
+   13889,
+   11,
+   10,
+   11,
+   11,
+   1116,
+   11,
+   1127
+  ],
+  "202101": [
+   13253,
+   0,
+   0,
+   0,
+   0,
+   997,
+   0,
+   997
+  ],
+  "202102": [
+   11987,
+   0,
+   0,
+   0,
+   0,
+   853,
+   0,
+   853
+  ],
+  "202103": [
+   14712,
+   1,
+   1,
+   1,
+   1,
+   974,
+   1,
+   975
+  ],
+  "202104": [
+   14765,
+   1,
+   1,
+   1,
+   1,
+   821,
+   1,
+   822
+  ],
+  "202105": [
+   12798,
+   0,
+   0,
+   0,
+   0,
+   536,
+   0,
+   536
+  ],
+  "202106": [
+   14896,
+   7,
+   7,
+   7,
+   7,
+   600,
+   7,
+   607
+  ],
+  "202107": [
+   14916,
+   1,
+   1,
+   1,
+   1,
+   594,
+   1,
+   594
+  ],
+  "202108": [
+   14295,
+   1,
+   1,
+   1,
+   1,
+   565,
+   1,
+   566
+  ],
+  "202109": [
+   12975,
+   1,
+   1,
+   1,
+   1,
+   500,
+   1,
+   501
+  ],
+  "202110": [
+   13050,
+   0,
+   0,
+   0,
+   0,
+   505,
+   0,
+   505
+  ],
+  "202111": [
+   15261,
+   0,
+   0,
+   0,
+   0,
+   590,
+   0,
+   590
+  ],
+  "202112": [
+   15312,
+   0,
+   0,
+   0,
+   0,
+   591,
+   0,
+   591
+  ],
+  "202201": [
+   13226,
+   557,
+   443,
+   625,
+   568,
+   468,
+   638,
+   1106
+  ],
+  "202202": [
+   12552,
+   3152,
+   2908,
+   3201,
+   3368,
+   314,
+   3586,
+   3896
+  ],
+  "202203": [
+   14695,
+   3000,
+   2612,
+   3059,
+   3010,
+   364,
+   3387,
+   3751
+  ],
+  "202204": [
+   14742,
+   2,
+   2,
+   2,
+   2,
+   478,
+   2,
+   480
+  ],
+  "202205": [
+   14059,
+   10,
+   10,
+   10,
+   10,
+   447,
+   10,
+   457
+  ],
+  "202206": [
+   14098,
+   1,
+   2,
+   2,
+   1,
+   436,
+   2,
+   438
+  ],
+  "202207": [
+   14903,
+   35,
+   27,
+   27,
+   37,
+   420,
+   37,
+   457
+  ],
+  "202208": [
+   15672,
+   7,
+   7,
+   7,
+   7,
+   456,
+   7,
+   462
+  ],
+  "202209": [
+   14266,
+   13,
+   13,
+   13,
+   13,
+   394,
+   13,
+   402
+  ],
+  "202210": [
+   13614,
+   7,
+   6,
+   8,
+   6,
+   350,
+   8,
+   358
+  ],
+  "202211": [
+   15825,
+   10,
+   10,
+   10,
+   10,
+   396,
+   10,
+   406
+  ],
+  "202212": [
+   15120,
+   11,
+   11,
+   11,
+   11,
+   321,
+   11,
+   332
+  ],
+  "202301": [
+   14407,
+   756,
+   8,
+   8,
+   6,
+   3275,
+   760,
+   3200
+  ],
+  "202302": [
+   14448,
+   1260,
+   5,
+   5,
+   5,
+   11580,
+   1260,
+   11441
+  ],
+  "202303": [
+   15954,
+   0,
+   0,
+   0,
+   0,
+   44,
+   0,
+   44
+  ],
+  "202304": [
+   14560,
+   0,
+   0,
+   0,
+   0,
+   40,
+   0,
+   40
+  ],
+  "202305": [
+   14610,
+   1,
+   1,
+   1,
+   1,
+   34,
+   1,
+   35
+  ],
+  "202306": [
+   15471,
+   3,
+   3,
+   3,
+   3,
+   16,
+   3,
+   19
+  ],
+  "202307": [
+   15500,
+   9,
+   7,
+   9,
+   8,
+   7,
+   9,
+   16
+  ],
+  "202308": [
+   16345,
+   0,
+   0,
+   0,
+   0,
+   22,
+   0,
+   22
+  ],
+  "202309": [
+   14193,
+   10,
+   6,
+   6,
+   6,
+   19,
+   10,
+   29
+  ],
+  "202310": [
+   14234,
+   4,
+   4,
+   4,
+   4,
+   18,
+   4,
+   22
+  ],
+  "202311": [
+   16553,
+   1,
+   1,
+   1,
+   1,
+   10,
+   1,
+   11
+  ],
+  "202312": [
+   14393,
+   8,
+   8,
+   8,
+   8,
+   1,
+   8,
+   8
+  ],
+  "202401": [
+   16700,
+   3,
+   0,
+   270,
+   349,
+   754,
+   590,
+   376
+  ],
+  "202402": [
+   14468,
+   409,
+   1,
+   1,
+   1,
+   0,
+   409,
+   409
+  ],
+  "202403": [
+   15309,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "202404": [
+   16148,
+   8,
+   8,
+   8,
+   8,
+   1,
+   8,
+   8
+  ],
+  "202405": [
+   15467,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "202406": [
+   14720,
+   5,
+   5,
+   5,
+   5,
+   0,
+   5,
+   5
+  ],
+  "202407": [
+   17933,
+   2,
+   2,
+   2,
+   2,
+   0,
+   2,
+   2
+  ],
+  "202408": [
+   16449,
+   3,
+   3,
+   3,
+   3,
+   0,
+   3,
+   3
+  ],
+  "202409": [
+   14133,
+   8,
+   7,
+   8,
+   9,
+   0,
+   10,
+   10
+  ],
+  "202410": [
+   15779,
+   264,
+   10,
+   9,
+   9,
+   8,
+   264,
+   203
+  ],
+  "202411": [
+   16681,
+   241,
+   7,
+   7,
+   7,
+   7,
+   241,
+   185
+  ],
+  "202412": [
+   15931,
+   11,
+   2,
+   2,
+   4,
+   0,
+   16,
+   16
+  ],
+  "202501": [
+   14384,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "202502": [
+   16018,
+   2,
+   2,
+   2,
+   2,
+   0,
+   2,
+   2
+  ],
+  "202503": [
+   16052,
+   2,
+   3,
+   2,
+   4,
+   0,
+   4,
+   4
+  ],
+  "202504": [
+   17710,
+   38,
+   14,
+   12,
+   15,
+   1,
+   41,
+   31
+  ],
+  "202505": [
+   15379,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "202506": [
+   15441,
+   14,
+   14,
+   14,
+   14,
+   0,
+   14,
+   14
+  ],
+  "202507": [
+   18715,
+   41,
+   41,
+   41,
+   44,
+   41,
+   45,
+   86
+  ],
+  "202508": [
+   16349,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "202509": [
+   17207,
+   566,
+   13,
+   14,
+   15,
+   8,
+   566,
+   566
+  ],
+  "202510": [
+   14765,
+   312,
+   43,
+   44,
+   43,
+   6,
+   317,
+   317
+  ],
+  "202511": [
+   16472,
+   27,
+   27,
+   25,
+   26,
+   0,
+   27,
+   27
+  ],
+  "202512": [
+   17379,
+   15,
+   15,
+   15,
+   15,
+   0,
+   15,
+   15
+  ],
+  "202601": [
+   17464,
+   33,
+   30,
+   32,
+   31,
+   0,
+   33,
+   33
+  ],
+  "202602": [
+   14144,
+   9,
+   7,
+   9,
+   9,
+   0,
+   9,
+   9
+  ],
+  "202603": [
+   17504,
+   154,
+   8,
+   8,
+   8,
+   2,
+   154,
+   116
+  ],
+  "202604": [
+   18370,
+   211,
+   35,
+   36,
+   35,
+   0,
+   213,
+   213
+  ],
+  "202605": [
+   15050,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "202606": [
+   17578,
+   14,
+   12,
+   11,
+   12,
+   590,
+   14,
+   604
+  ],
+  "202607": [
+   18461,
+   7,
+   7,
+   7,
+   7,
+   0,
+   7,
+   7
+  ],
+  "202608": [
+   16814,
+   3,
+   2,
+   3,
+   3,
+   0,
+   3,
+   3
+  ],
+  "202609": [
+   16858,
+   5907,
+   840,
+   1667,
+   1696,
+   26,
+   6618,
+   6619
+  ],
+  "202610": [
+   16910,
+   11313,
+   4616,
+   5692,
+   6443,
+   216,
+   13230,
+   13230
+  ],
+  "202611": [
+   17807,
+   12643,
+   5709,
+   6779,
+   7240,
+   277,
+   14486,
+   14486
+  ],
+  "202612": [
+   17808,
+   11046,
+   5240,
+   6021,
+   6266,
+   98,
+   13156,
+   13165
+  ]
+ },
+ "recentDays": {
+  "20261116": [
+   848,
+   583
+  ],
+  "20261117": [
+   848,
+   601
+  ],
+  "20261118": [
+   848,
+   649
+  ],
+  "20261119": [
+   848,
+   489
+  ],
+  "20261120": [
+   848,
+   641
+  ],
+  "20261123": [
+   848,
+   659
+  ],
+  "20261124": [
+   848,
+   781
+  ],
+  "20261125": [
+   848,
+   777
+  ],
+  "20261126": [
+   848,
+   559
+  ],
+  "20261127": [
+   848,
+   446
+  ],
+  "20261130": [
+   848,
+   468
+  ],
+  "20261201": [
+   848,
+   635
+  ],
+  "20261202": [
+   848,
+   658
+  ],
+  "20261203": [
+   848,
+   514
+  ],
+  "20261204": [
+   848,
+   618
+  ],
+  "20261207": [
+   848,
+   538
+  ],
+  "20261208": [
+   848,
+   495
+  ],
+  "20261209": [
+   848,
+   541
+  ],
+  "20261210": [
+   848,
+   482
+  ],
+  "20261211": [
+   848,
+   674
+  ],
+  "20261214": [
+   848,
+   499
+  ],
+  "20261215": [
+   848,
+   443
+  ],
+  "20261216": [
+   848,
+   504
+  ],
+  "20261217": [
+   848,
+   529
+  ],
+  "20261218": [
+   848,
+   437
+  ],
+  "20261221": [
+   848,
+   479
+  ],
+  "20261222": [
+   848,
+   599
+  ],
+  "20261223": [
+   848,
+   486
+  ],
+  "20261224": [
+   848,
+   421
+  ],
+  "20261228": [
+   848,
+   659
+  ],
+  "20261229": [
+   848,
+   424
+  ],
+  "20261230": [
+   848,
+   411
+  ]
+ },
+ "examples": [
+  [
+   "000660",
+   20260327,
+   922000,
+   933000.0,
+   -1.18
+  ],
+  [
+   "000660",
+   20260401,
+   893000,
+   897000.0,
+   -0.45
+  ],
+  [
+   "000660",
+   20260624,
+   2580000,
+   2621000.0,
+   -1.56
+  ],
+  [
+   "000660",
+   20260914,
+   1683000,
+   1697000.0,
+   -0.82
+  ],
+  [
+   "000660",
+   20260915,
+   1712000,
+   1690000.0,
+   1.3
+  ],
+  [
+   "000660",
+   20260917,
+   1766000,
+   1745000.0,
+   1.2
+  ],
+  [
+   "000660",
+   20260918,
+   1849000,
+   1857000.0,
+   -0.43
+  ],
+  [
+   "000660",
+   20260921,
+   1879000,
+   1868000.0,
+   0.59
+  ],
+  [
+   "000660",
+   20260928,
+   1761000,
+   1768960.3,
+   -0.45
+  ],
+  [
+   "000660",
+   20260929,
+   1790000,
+   1765958.7,
+   1.36
+  ],
+  [
+   "000660",
+   20260930,
+   1783000,
+   1776964.7,
+   0.34
+  ],
+  [
+   "000660",
+   20261001,
+   1828000,
+   1833996.2,
+   -0.33
+  ],
+  [
+   "000660",
+   20261006,
+   1784000,
+   1773963.1,
+   0.57
+  ],
+  [
+   "000660",
+   20261007,
+   1715000,
+   1723935.9,
+   -0.52
+  ],
+  [
+   "000660",
+   20261013,
+   1456000,
+   1443783.8,
+   0.85
+  ],
+  [
+   "000660",
+   20261015,
+   1238000,
+   1265753.7,
+   -2.19
+  ],
+  [
+   "000660",
+   20261016,
+   1265000,
+   1272690.9,
+   -0.6
+  ],
+  [
+   "000660",
+   20261019,
+   1304000,
+   1277693.6,
+   2.06
+  ],
+  [
+   "000660",
+   20261020,
+   1190000,
+   1226637.7,
+   -2.99
+  ],
+  [
+   "000660",
+   20261021,
+   1288000,
+   1299471.5,
+   -0.88
+  ],
+  [
+   "000660",
+   20261022,
+   1234000,
+   1226637.7,
+   0.6
+  ],
+  [
+   "000660",
+   20261023,
+   1263000,
+   1282399.6,
+   -1.51
+  ],
+  [
+   "000660",
+   20261026,
+   1290000,
+   1280391.1,
+   0.75
+  ],
+  [
+   "000660",
+   20261027,
+   1374000,
+   1346670.2,
+   2.03
+  ],
+  [
+   "000660",
+   20261028,
+   1508000,
+   1493287.5,
+   0.99
+  ],
+  [
+   "000660",
+   20261029,
+   1516000,
+   1523585.4,
+   -0.5
+  ],
+  [
+   "000660",
+   20261030,
+   1391000,
+   1425706.5,
+   -2.43
+  ],
+  [
+   "000660",
+   20261103,
+   1414000,
+   1400546.4,
+   0.96
+  ],
+  [
+   "000660",
+   20261104,
+   1420000,
+   1403587.0,
+   1.17
+  ],
+  [
+   "000660",
+   20261105,
+   1262000,
+   1271479.3,
+   -0.75
+  ],
+  [
+   "000660",
+   20261106,
+   1176000,
+   1138152.2,
+   3.33
+  ],
+  [
+   "000660",
+   20261109,
+   1115000,
+   1142721.9,
+   -2.43
+  ],
+  [
+   "000660",
+   20261110,
+   1198000,
+   1218587.0,
+   -1.69
+  ],
+  [
+   "000660",
+   20261111,
+   1291000,
+   1279326.0,
+   0.91
+  ],
+  [
+   "000660",
+   20261112,
+   1241000,
+   1256284.2,
+   -1.22
+  ],
+  [
+   "000660",
+   20261113,
+   1233000,
+   1218214.9,
+   1.21
+  ],
+  [
+   "000660",
+   20261116,
+   1118000,
+   1122127.3,
+   -0.37
+  ],
+  [
+   "000660",
+   20261118,
+   1164000,
+   1146083.8,
+   1.56
+  ],
+  [
+   "000660",
+   20261119,
+   1190000,
+   1184065.8,
+   0.5
+  ],
+  [
+   "000660",
+   20261120,
+   1100000,
+   1115027.3,
+   -1.35
+  ],
+  [
+   "000660",
+   20261123,
+   1101000,
+   1085977.5,
+   1.38
+  ],
+  [
+   "000660",
+   20261124,
+   1113000,
+   1159043.2,
+   -3.97
+  ],
+  [
+   "000660",
+   20261125,
+   1014000,
+   1031876.1,
+   -1.73
+  ],
+  [
+   "000660",
+   20261130,
+   1249000,
+   1238114.4,
+   0.88
+  ],
+  [
+   "000660",
+   20261201,
+   1286000,
+   1261135.1,
+   1.97
+  ],
+  [
+   "000660",
+   20261202,
+   1265000,
+   1292163.1,
+   -2.1
+  ],
+  [
+   "000660",
+   20261203,
+   1332000,
+   1338204.5,
+   -0.46
+  ],
+  [
+   "000660",
+   20261204,
+   1268000,
+   1251977.1,
+   1.28
+  ],
+  [
+   "000660",
+   20261207,
+   1227000,
+   1234000.0,
+   -0.57
+  ],
+  [
+   "000660",
+   20261208,
+   1261000,
+   1268963.3,
+   -0.63
+  ],
+  [
+   "000660",
+   20261210,
+   1253000,
+   1268000.0,
+   -1.18
+  ],
+  [
+   "000660",
+   20261211,
+   1194000,
+   1164049.0,
+   2.57
+  ],
+  [
+   "000660",
+   20261215,
+   1150000,
+   1154001.7,
+   -0.35
+  ],
+  [
+   "000660",
+   20261216,
+   1179000,
+   1173994.3,
+   0.43
+  ],
+  [
+   "000660",
+   20261217,
+   1245000,
+   1222942.1,
+   1.8
+  ],
+  [
+   "000660",
+   20261222,
+   1170000,
+   1181006.7,
+   -0.93
+  ],
+  [
+   "000660",
+   20261223,
+   1187000,
+   1176039.2,
+   0.93
+  ],
+  [
+   "000660",
+   20261228,
+   1119000,
+   1133074.3,
+   -1.24
+  ],
+  [
+   "000660",
+   20261230,
+   1129000,
+   1123082.4,
+   0.53
+  ],
+  [
+   "005930",
+   20260915,
+   250500,
+   248500.0,
+   0.8
+  ]
+ ],
+ "stocksCompared": 848,
+ "stocksOff5pctDays": 164,
+ "probe": [
+  {
+   "sym": "000660",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 29,
+   "cacheVsYahooOff": 29,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 29,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 29,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "005930",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 27,
+   "cacheVsYahooOff": 27,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 27,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 27,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "009150",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 30,
+   "cacheVsYahooOff": 30,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 30,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 30,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "402340",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "053800",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 18,
+   "cacheVsYahooOff": 18,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 18,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 18,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "064400",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 28,
+   "cacheVsYahooOff": 28,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 28,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 28,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "006400",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "005380",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 29,
+   "cacheVsYahooOff": 29,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 29,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 29,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "263860",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 23,
+   "cacheVsYahooOff": 23,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 23,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 23,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "018260",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 28,
+   "cacheVsYahooOff": 28,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 28,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 28,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "012330",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 30,
+   "cacheVsYahooOff": 30,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 30,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 30,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "036930",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "356680",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 22,
+   "cacheVsYahooOff": 22,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 22,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 22,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "034020",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 34,
+   "cacheVsYahooOff": 34,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 34,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 34,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "066570",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "277810",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 28,
+   "cacheVsYahooOff": 28,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 28,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 28,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "028050",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 23,
+   "cacheVsYahooOff": 23,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 23,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 23,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "105560",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 22,
+   "cacheVsYahooOff": 22,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 22,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 22,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "267260",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 30,
+   "cacheVsYahooOff": 30,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 30,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 30,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "035420",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 26,
+   "cacheVsYahooOff": 26,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 26,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 26,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "068270",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 14,
+   "cacheVsYahooOff": 14,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 14,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 14,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "298040",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "010120",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 32,
+   "cacheVsYahooOff": 32,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 32,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 32,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "012450",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 21,
+   "cacheVsYahooOff": 21,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 21,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 21,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "042700",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 32,
+   "cacheVsYahooOff": 32,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 32,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 32,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "034730",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 34,
+   "cacheVsYahooOff": 34,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 34,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 34,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "086790",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 21,
+   "cacheVsYahooOff": 21,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 21,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 21,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "054920",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 34,
+   "cacheVsYahooOff": 34,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 34,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 34,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "207940",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 21,
+   "cacheVsYahooOff": 21,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 21,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 21,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  },
+  {
+   "sym": "373220",
+   "days": 40,
+   "nowVsCacheOff": 0,
+   "nowVsYahooOff": 31,
+   "cacheVsYahooOff": 31,
+   "priceKeys": [
+    "accumulatedTradingVolume",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "fluctuationsRatio",
+    "highPrice",
+    "localTradedAt",
+    "lowPrice",
+    "openPrice"
+   ],
+   "mPriceVsYahooOff": 31,
+   "mPriceDays": 40,
+   "mPriceVsCacheOff": 0,
+   "trendKeys": [
+    "accumulatedTradingVolume",
+    "bizdate",
+    "closePrice",
+    "compareToPreviousClosePrice",
+    "compareToPreviousPrice",
+    "foreignerHoldRatio",
+    "foreignerPureBuyQuant",
+    "individualPureBuyQuant",
+    "itemCode",
+    "organPureBuyQuant"
+   ],
+   "trendVsYahooOff": 31,
+   "trendDays": 40,
+   "trendVsCacheOff": 0,
+   "trendVolOverYahoo": 1.0
+  }
+ ],
+ "KOSPI": {
+  "days": 2695,
+  "off0.1": 2,
+  "offAfterNXT": 0,
+  "max": 0.005793537194437981
+ },
+ "KOSDAQ": {
+  "days": 2695,
+  "off0.1": 0,
+  "offAfterNXT": 0,
+  "max": 5.702888095093783e-08
+ },
+ "groundTruth": [
+  {
+   "sym": "005930",
+   "day": 20261224,
+   "krxNews": 183700.0,
+   "cache": [
+    20261224,
+    184100,
+    185000,
+    181600,
+    183900,
+    12222643
+   ],
+   "yahoo": [
+    184100.0,
+    185000.0,
+    181600.0,
+    183700.0,
+    12222643.0
+   ]
+  },
+  {
+   "sym": "000660",
+   "day": 20261224,
+   "krxNews": 1178000.0,
+   "cache": [
+    20261224,
+    1201000,
+    1208000,
+    1171000,
+    1175000,
+    1819439
+   ],
+   "yahoo": [
+    1201000.0,
+    1208000.0,
+    1171000.0,
+    1178000.0,
+    1819439.0
+   ]
+  },
+  {
+   "sym": "005380",
+   "day": 20261224,
+   "krxNews": 326500.0,
+   "cache": [
+    20261224,
+    316500,
+    338000,
+    315500,
+    326000,
+    1284936
+   ],
+   "yahoo": [
+    316500.0,
+    338000.0,
+    315500.0,
+    326500.0,
+    1284936.0
+   ]
+  },
+  {
+   "sym": "000250",
+   "day": 20261224,
+   "krxNews": 186700.0,
+   "cache": [
+    20261224,
+    191000,
+    199300,
+    186100,
+    196000,
+    110192
+   ],
+   "yahoo": [
+    191000.0,
+    195900.0,
+    186100.0,
+    186700.0,
+    110192.0
+   ]
+  }
+ ],
+ "fixFrom": 0,
+ "fixAll": false
+}
