@@ -1,0 +1,28 @@
+cache eval-v2-lab-main-52781790251
+kind list 2776
+admin issues 220
+shares 2777
+non-stock (ETF/ETN …) 1568
+KOSPI 20261230 -> 20261230
+KOSDAQ 20261230 -> 20261230
+krx: bars replaced 224434, yahoo missing 14/2691, today (20261230) left as Naver 16, fixed stocks 2677
+prices 2691/2691 (full refetch 8), flows 706
+prices 3948, flows 742, filings 742
+[2s] stocks 2987 sessions 2700 20151224 20261230
+[3s] flows 742 filings 740
+[3s] year 2015 stocks 1947 flows 562 days 4 0.1 MB
+[4s] year 2016 stocks 2057 flows 582 days 246 4.1 MB
+[5s] year 2017 stocks 2132 flows 602 days 243 4.1 MB
+[6s] year 2018 stocks 2209 flows 633 days 244 4.4 MB
+[7s] year 2019 stocks 2276 flows 659 days 246 4.5 MB
+[8s] year 2020 stocks 2340 flows 673 days 248 5.5 MB
+[9s] year 2021 stocks 2402 flows 697 days 248 5.6 MB
+[11s] year 2022 stocks 2444 flows 710 days 246 5.5 MB
+[12s] year 2023 stocks 2515 flows 720 days 245 5.8 MB
+[13s] year 2024 stocks 2613 flows 730 days 244 5.9 MB
+[15s] year 2025 stocks 2659 flows 727 days 242 5.9 MB
+[16s] year 2026 stocks 2653 flows 717 days 244 6.2 MB
+[16s] trading in the last week by market (unknown, KOSPI, KOSDAQ): 0 / 824 / 1764 · unknown e.g.  · last chunk stocks 2653
+[16s] done 12 files 57.6 MB
+56M	/tmp/labdata
+seconds 148
