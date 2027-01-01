@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T21:02:48.991Z",
- "selected": null,
+ "at": "2027-01-01T09:30:41.951Z",
+ "selected": "2027-01-01",
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
@@ -15,7 +15,7 @@
   {
    "source": "naver:fchart:day:all",
    "ok": true,
-   "count": 2618
+   "count": 2621
   },
   {
    "source": "naver:fchart:day:etf",
@@ -25,8 +25,7 @@
   {
    "source": "upbit:candles:days:all",
    "ok": true,
-   "count": 309,
-   "error": "1 failed "
+   "count": 310
   },
   {
    "source": "naver:marketIndex:CLcv1",
@@ -48,7 +47,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 42
+   "count": 37
   },
   {
    "source": "google:topic-business-ko",
@@ -63,12 +62,12 @@
   {
    "source": "google:topic-business-en",
    "ok": true,
-   "count": 66
+   "count": 70
   },
   {
    "source": "rss:bbc-business",
    "ok": true,
-   "count": 49
+   "count": 51
   },
   {
    "source": "naver:world:day:all",
@@ -123,257 +122,7 @@
    ]
   },
   {
-   "symbol": "009150",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "012330",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "034020",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "012450",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "028260",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "034730",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "005380",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "009540",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
    "symbol": "207940",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "010120",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "000270",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "079550",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "000720",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "066570",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "006400",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "035720",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "272210",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "298040",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "307950",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "053800",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "267250",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "018260",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "086520",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "007660",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "086790",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "035420",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -393,7 +142,7 @@
    ]
   },
   {
-   "symbol": "032830",
+   "symbol": "018260",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -403,7 +152,7 @@
    ]
   },
   {
-   "symbol": "064350",
+   "symbol": "028260",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -413,7 +162,7 @@
    ]
   },
   {
-   "symbol": "105560",
+   "symbol": "272210",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -423,7 +172,107 @@
    ]
   },
   {
-   "symbol": "247540",
+   "symbol": "012450",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "005490",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "003670",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "267260",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "196170",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "178320",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "079550",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "034730",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "000250",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "278470",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "068270",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -443,7 +292,7 @@
    ]
   },
   {
-   "symbol": "006360",
+   "symbol": "034020",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -453,7 +302,7 @@
    ]
   },
   {
-   "symbol": "006260",
+   "symbol": "000720",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -463,7 +312,7 @@
    ]
   },
   {
-   "symbol": "000810",
+   "symbol": "347700",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -473,7 +322,157 @@
    ]
   },
   {
-   "symbol": "042660",
+   "symbol": "012330",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "006400",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "005380",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "053800",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "009150",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "010130",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "047810",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "009830",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "277810",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "310210",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "0126Z0",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "066570",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "051910",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "247540",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "000270",
+   "report": "SKIPPED",
+   "failedSources": [
+    {
+     "source": "naver:fchart:minute",
+     "error": "NAVER_HTTP_403"
+    }
+   ]
+  },
+  {
+   "symbol": "032830",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -504,16 +503,6 @@
   },
   {
    "symbol": "439090",
-   "report": "SKIPPED",
-   "failedSources": [
-    {
-     "source": "naver:fchart:minute",
-     "error": "NAVER_HTTP_403"
-    }
-   ]
-  },
-  {
-   "symbol": "009830",
    "report": "SKIPPED",
    "failedSources": [
     {
@@ -608,10 +597,14 @@
    ]
   },
   {
-   "symbol": "KRW-RED",
-   "report": "EXISTS",
+   "symbol": "KRW-NEAR",
+   "report": "WRITTEN",
    "failedSources": []
   }
  ],
- "failed": []
+ "failed": [],
+ "market": {
+  "date": "2027-01-01",
+  "status": "NO_DATA"
+ }
 }

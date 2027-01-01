@@ -17,3 +17,4 @@
 {"symbol":"047810","receiptNo":"20260910000267","date":"2026-09-10","reporter":"피델리티매니지먼트앤리서치컴퍼니엘엘씨","shares":6512927,"delta":20962,"ratio":6.68,"ratioDelta":0.02,"reason":"운용펀드 해소에 의한 변동보고","retrievedAt":"2026-11-04T17:43:09.415Z"}
 {"symbol":"047810","receiptNo":"20261002000519","date":"2026-10-02","reporter":"국민연금공단","shares":6899941,"delta":-1016600,"ratio":7.08,"ratioDelta":-1.04,"reason":"단순추가취득/처분","retrievedAt":"2026-11-04T17:43:09.415Z"}
 {"symbol":"047810","receiptNo":"20261006000089","date":"2026-10-06","reporter":"피델리티매니지먼트앤리서치컴퍼니엘엘씨","shares":6635511,"delta":122584,"ratio":6.81,"ratioDelta":0.13,"reason":"운용펀드 추가에 의한 변동보고","retrievedAt":"2026-11-04T17:43:09.415Z"}
+{"symbol":"047810","receiptNo":"20261210000234","date":"2026-12-10","reporter":"피델리티매니지먼트앤리서치컴퍼니엘엘씨","shares":5295369,"delta":-1340142,"ratio":5.43,"ratioDelta":-1.38,"reason":"단순 주식 처분에 의한 변동 보고","retrievedAt":"2027-01-01T09:30:41.951Z"}

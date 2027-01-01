@@ -17,3 +17,6 @@
 {"symbol":"005490","receiptNo":"20260903000268","date":"2026-09-03","reporter":"김준기","position":"독립이사","isExec":true,"isMajor":false,"shares":469,"delta":36,"ratio":0,"retrievedAt":"2026-11-06T09:30:30.620Z"}
 {"symbol":"005490","receiptNo":"20260921000148","date":"2026-09-21","reporter":"손성규","position":"독립이사","isExec":true,"isMajor":false,"shares":12170,"delta":233,"ratio":0.02,"retrievedAt":"2026-11-06T09:30:30.620Z"}
 {"symbol":"005490","receiptNo":"20261105000168","date":"2026-11-05","reporter":"김준기","position":"독립이사","isExec":true,"isMajor":false,"shares":510,"delta":41,"ratio":0,"retrievedAt":"2026-11-06T09:30:30.620Z"}
+{"symbol":"005490","receiptNo":"20261222000228","date":"2026-12-22","reporter":"변상칠","position":"임원(담당)","isExec":true,"isMajor":false,"shares":126,"delta":126,"ratio":0,"retrievedAt":"2027-01-01T09:30:41.951Z"}
+{"symbol":"005490","receiptNo":"20261222000275","date":"2026-12-22","reporter":"김성태","position":"임원(실장)","isExec":true,"isMajor":false,"shares":205,"delta":205,"ratio":0,"retrievedAt":"2027-01-01T09:30:41.951Z"}
+{"symbol":"005490","receiptNo":"20261222000291","date":"2026-12-22","reporter":"천현진","position":"임원(실장)","isExec":true,"isMajor":false,"shares":614,"delta":614,"ratio":0,"retrievedAt":"2027-01-01T09:30:41.951Z"}
