@@ -1,0 +1,12 @@
+// 랩실·거래실: 화면 파일은 정적으로, /api/* 만 Worker(worker/index.js)가 받아요.
+// 저장 공간(KV)은 배포 때 scripts/lab-kv.mjs가 찾거나 만들어 wrangler.json에 붙여요(무료 범위).
+// 키움 모의투자를 붙이면 앱키는 wrangler secret으로만 넣어요.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gnomon-lab",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] }
+}

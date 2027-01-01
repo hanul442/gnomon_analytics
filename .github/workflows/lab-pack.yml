@@ -1,0 +1,50 @@
+name: Strategy lab check
+# 랩실(lab/) 계산 엔진이 전략 조사 숫자와 맞는지 확인해요: Actions 캐시(.cache/eval)로 데이터 묶음 2판을 만들어
+# 브라우저와 같은 엔진으로 돌리고, 결과(data/eval/lab/validate.md)만 이 브랜치에 커밋해요. 데이터 묶음은 커밋하지 않아요.
+# 규칙만, AI·API 비용 없음. 배포는 하지 않아요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['scripts/lab-pack.mjs', 'scripts/lab-data.sh', 'lab/src/engine/**', 'lab/scripts/validate.ts', 'lab/scripts/exits.ts', '.github/workflows/lab-pack.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lab-pack
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Build the data pack
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: scripts/lab-data.sh 0 /tmp/labdata
+      - name: Check the lab engine against the strategy study
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          mkdir -p ../data/eval/lab
+          git fetch -q origin hackathon-backtest && git show FETCH_HEAD:data/eval/hackathon/setups/all-041/strategies.json > /tmp/setups-all.json || echo '{}' > /tmp/setups-all.json
+          node --max-old-space-size=7000 --experimental-strip-types scripts/validate.ts /tmp/labdata ../data/eval/hackathon/strategies.json ../data/eval/lab/validate.md /tmp/setups-all.json
+          cat ../data/eval/lab/validate.md >> "$GITHUB_STEP_SUMMARY"
+          node --max-old-space-size=7000 --experimental-strip-types scripts/exits.ts /tmp/labdata ../data/eval/lab/exits.md
+          cat ../data/eval/lab/exits.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the check
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/eval/lab/validate.md data/eval/lab/exits.md
+          git commit -m "data: strategy lab check $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

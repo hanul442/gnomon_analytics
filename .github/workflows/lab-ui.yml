@@ -1,0 +1,57 @@
+name: Strategy lab screens
+# 랩실 화면을 빌드해서 폰 세로·PC 크기로 찍어 data/eval/lab/screens/ 에 커밋해요(확인용). 배포는 하지 않아요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['lab/src/**', 'lab/index.html', 'lab/scripts/shots.mjs', 'lab/package.json', '.github/workflows/lab-ui.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lab-ui
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Data pack
+        working-directory: .
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          scripts/lab-data.sh 0 lab/public/data
+          mkdir -p lab/public/book lab/public/search
+          cp data/lab/ledger.json data/lab/accounts.json lab/public/book/ 2>/dev/null || true
+          cp data/lab/search/latest.json lab/public/search/ 2>/dev/null || true
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Screens
+        run: |
+          set -o pipefail
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          rm -rf ../data/eval/lab/screens
+          node scripts/shots.mjs http://127.0.0.1:4173/ ../data/eval/lab/screens | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the screens
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add ../data/eval/lab/screens
+          git commit -m "data: strategy lab screens $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

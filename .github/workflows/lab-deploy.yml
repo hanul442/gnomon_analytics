@@ -1,0 +1,90 @@
+name: Strategy lab deploy
+# 랩실·거래실(lab/)을 Cloudflare Worker 'gnomon-lab'(workers.dev, 정적 파일만)으로 올려요. 그노몬 API와 같은 Cloudflare 키를 써요.
+# 매번 Actions 캐시(10년 가격)에 오늘 종목 목록·최근 봉·수급을 덧붙여 데이터 묶음(전 종목)을 새로 만들어 올려요(커밋 안 함).
+# - 이 브랜치에 lab/ 이 바뀔 때, 손으로 실행할 때, 평일 장 마감 뒤 예약.
+#   GitHub 예약 실행은 기본 브랜치(main)에 있는 워크플로만 돌아요. 이 파일이 main에 들어가기 전까지는 손으로 실행해야 해요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['lab/**', 'scripts/lab-*', '.github/workflows/lab-deploy.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '40 7 * * 1-5' # 평일 16:40 KST
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: lab-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name == 'main' && 'strategy-lab' || github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Restore the ten-year price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Data pack (refresh = today's lists and recent bars for every listed stock)
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: scripts/lab-data.sh 1 lab/public/data
+      - name: Hourly and 5-minute bar packs (branch lab-bars, loaded only when picked)
+        run: |
+          if git fetch -q origin lab-bars; then
+            git worktree add -q /tmp/bars FETCH_HEAD
+            for iv in 1h 5m; do [ -d /tmp/bars/$iv ] && node scripts/lab-bars-pack.mjs /tmp/bars/$iv .cache/eval lab/public/data/$iv || true; done
+            du -sh lab/public/data/1h lab/public/data/5m 2>/dev/null || true
+          else echo "no lab-bars branch yet"; fi
+      - name: Keep the refreshed cache for the next day
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-lab-${{ github.ref_name }}-${{ github.run_id }}
+      - name: Trade room ledger (every strategy's paper account, kept in this branch so every device sees the same)
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          git fetch -q origin strategy-lab && git checkout -q FETCH_HEAD -- ../data/lab 2>/dev/null || true
+          # 한서님이 직접 만든 전략(저장 공간)도 거래실 계좌로
+          if curl -sf --max-time 20 https://gnomon-lab.kimwriter222.workers.dev/api/strategies -o /tmp/mine.json && node -e "if(!Array.isArray(JSON.parse(require('fs').readFileSync('/tmp/mine.json','utf8'))))process.exit(1)"; then cp /tmp/mine.json ../data/lab/mine.json; else echo "no saved strategies yet"; fi
+          node --max-old-space-size=6000 --experimental-strip-types scripts/ledger.ts public/data ../data/lab
+          mkdir -p public/book public/search
+          cp ../data/lab/ledger.json ../data/lab/accounts.json public/book/
+          [ -f ../data/lab/search/latest.json ] && cp ../data/lab/search/latest.json public/search/ || true
+      - name: Keep the ledger in the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/lab/ledger.json data/lab/accounts.json data/lab/mine.json 2>/dev/null || git add data/lab/ledger.json data/lab/accounts.json
+          git commit -m "data: trade room ledger $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin strategy-lab && git push origin HEAD:strategy-lab && break; sleep 5; done
+      - name: Build
+        working-directory: lab
+        run: |
+          npm run build
+          du -sh dist dist/data
+      - name: Deploy to Cloudflare
+        working-directory: lab
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node ../scripts/lab-kv.mjs .
+          npx --yes wrangler@4 deploy -c wrangler.json 2>&1 | tee deploy.log
+          grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Start the night search after the weekday close run
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run lab-search.yml --ref strategy-lab || echo "night search not started"
+          gh workflow run lab-bars.yml --ref strategy-lab || echo "bars not started"

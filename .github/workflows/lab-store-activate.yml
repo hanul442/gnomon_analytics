@@ -1,0 +1,50 @@
+name: Strategy lab password activate
+# 한서님이 사이트에서 정한 비밀번호 후보를, 화면에 나온 확인 글자 6개로 골라 켜요.
+# 비밀번호와 그 해시는 로그에 나오지 않게 파일로만 옮겨요.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['.github/workflows/lab-store-activate.yml'] # 등록만(아래 작업은 건너뛰어요)
+  workflow_dispatch:
+    inputs:
+      fp:
+        description: '사이트에 나온 확인 글자 6개'
+        required: true
+      reset:
+        description: '이미 켜진 비밀번호를 바꿀 때만 yes'
+        required: false
+        default: 'no'
+permissions:
+  contents: read
+jobs:
+  activate:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Turn on the password candidate
+        working-directory: lab
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FP: ${{ inputs.fp }}
+          RESET: ${{ inputs.reset }}
+        run: |
+          set -euo pipefail
+          [[ "$FP" =~ ^[0-9a-f]{6}$ ]] || { echo "확인 글자는 0-9a-f 6개예요"; exit 1; }
+          ID=$(node ../scripts/lab-kv.mjs . | tail -1)
+          [ "$ID" != none ] || { echo "저장 공간이 없어요"; exit 1; }
+          W="npx --yes wrangler@4"
+          if $W kv key get auth --namespace-id "$ID" --remote > /tmp/cur 2>/dev/null && [ -s /tmp/cur ] && grep -q hash /tmp/cur && [ "$RESET" != yes ]; then
+            echo "이미 켜진 비밀번호가 있어요(바꾸려면 reset=yes)"; exit 1
+          fi
+          $W kv key get "pending:$FP" --namespace-id "$ID" --remote > /tmp/p.json 2>/dev/null || true
+          grep -q '"hash"' /tmp/p.json || { echo "그 확인 글자의 후보가 없어요(하루 지나면 사라져요)"; exit 1; }
+          $W kv key put auth --path /tmp/p.json --namespace-id "$ID" --remote > /dev/null
+          $W kv key delete "pending:$FP" --namespace-id "$ID" --remote > /dev/null || true
+          rm -f /tmp/p.json /tmp/cur
+          echo "켜졌어요" | tee -a "$GITHUB_STEP_SUMMARY"

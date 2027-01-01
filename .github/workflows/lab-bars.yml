@@ -1,0 +1,53 @@
+name: Strategy lab hourly and minute bars
+# 랩실 1시간봉·5분봉: 야후 무료 자료(1시간봉 약 2년, 5분봉 최근 60일)를 매일 받아 'lab-bars' 브랜치에 날짜별로 쌓아요.
+# 지난 날 파일은 다시 쓰지 않아서 5분봉도 60일보다 길게 남아요(Actions 캐시는 지워질 수 있어 브랜치에 둬요).
+# 받은 뒤 배포를 다시 돌려 화면에 반영해요. 유료 자료 없음, AI 없음.
+on:
+  push:
+    branches: [strategy-lab]
+    paths: ['scripts/lab-bars.py', 'scripts/lab-bars-pack.mjs', '.github/workflows/lab-bars.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: lab-bars
+  cancel-in-progress: false
+jobs:
+  bars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: strategy-lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the ten-year price cache (to pick the most traded stocks)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/eval
+          key: eval-v2-none
+          restore-keys: eval-v2-
+      - name: Stored bars (branch lab-bars)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin lab-bars; then git worktree add -q store FETCH_HEAD; cd store && git checkout -q -B lab-bars; else git worktree add -q --detach store && cd store && git checkout -q --orphan lab-bars && git rm -rqf . || true; fi
+      - name: Fetch 1-hour and 5-minute bars
+        run: |
+          pip install --quiet yfinance
+          python scripts/lab-bars.py .cache/eval store 1h 300
+          python scripts/lab-bars.py .cache/eval store 5m 300
+      - name: Keep them and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd store
+          printf '# 랩실 1시간봉·5분봉 저장소\n야후 무료 자료를 매일 받아 날짜별로 쌓아요(scripts/lab-bars.py). 지난 날은 다시 쓰지 않아요.\n' > README.md
+          git add -A
+          git commit -qm "data: lab bars $(date -u +%F)" || echo "nothing new"
+          git push -q origin HEAD:lab-bars
+          cd ..
+          gh workflow run lab-deploy.yml --ref strategy-lab || true
