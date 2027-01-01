@@ -804,3 +804,8 @@
 {"at":"2027-01-01T19:46:30.965Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":497,"outputTokens":544,"usd":0.00032}
 {"at":"2027-01-01T19:46:30.965Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":458,"outputTokens":503,"usd":0.0003}
 {"at":"2027-01-01T19:46:30.965Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":453,"outputTokens":541,"usd":0.00032}
+{"at":"2027-01-01T21:27:46.164Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":635,"outputTokens":586,"usd":0.00036}
+{"at":"2027-01-01T21:27:46.164Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":628,"outputTokens":596,"usd":0.00036}
+{"at":"2027-01-01T21:27:46.164Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":580,"outputTokens":577,"usd":0.00035}
+{"at":"2027-01-01T21:27:46.164Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":512,"outputTokens":546,"usd":0.00032}
+{"at":"2027-01-01T21:27:46.164Z","month":"2027-01","symbol":"GNOMON-NEWS","model":"claude-haiku-5-5","tier":"news","inputTokens":485,"outputTokens":343,"usd":0.00022}

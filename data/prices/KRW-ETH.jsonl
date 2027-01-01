@@ -1498,3 +1498,4 @@
 {"symbol":"KRW-ETH","date":"2027-01-01","open":2161000,"high":2174000,"low":2142000,"close":2173000,"volume":5817.78280878,"source":"upbit:candles:days","retrievedAt":"2027-01-01T09:30:41.951Z"}
 {"symbol":"KRW-ETH","date":"2027-01-01","open":2161000,"high":2197000,"low":2142000,"close":2189000,"volume":12995.65399841,"source":"upbit:candles:days","retrievedAt":"2027-01-01T17:39:46.291Z"}
 {"symbol":"KRW-ETH","date":"2027-01-01","open":2161000,"high":2197000,"low":2142000,"close":2172000,"volume":13534.14539662,"source":"upbit:candles:days","retrievedAt":"2027-01-01T19:46:30.965Z"}
+{"symbol":"KRW-ETH","date":"2027-01-01","open":2161000,"high":2197000,"low":2121000,"close":2138000,"volume":15935.82977401,"source":"upbit:candles:days","retrievedAt":"2027-01-01T21:27:46.164Z"}
