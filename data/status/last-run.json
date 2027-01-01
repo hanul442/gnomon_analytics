@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T09:30:41.951Z",
- "selected": "2027-01-01",
+ "at": "2027-01-01T17:39:46.291Z",
+ "selected": null,
  "universe": [
   {
    "source": "naver:m-stock:marketValue",
@@ -47,7 +47,7 @@
   {
    "source": "google:topic-world-ko",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "source": "google:topic-business-ko",
@@ -77,7 +77,7 @@
   {
    "source": "opendart:risk-filings",
    "ok": true,
-   "count": 1070
+   "count": 365
   }
  ],
  "stocks": [
@@ -598,7 +598,7 @@
   },
   {
    "symbol": "KRW-NEAR",
-   "report": "WRITTEN",
+   "report": "EXISTS",
    "failedSources": []
   }
  ],
