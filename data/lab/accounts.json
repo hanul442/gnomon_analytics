@@ -2036,5 +2036,784 @@
   },
   "capital": 10000000,
   "note": "2026-12-31 저장"
+ },
+ {
+  "id": "a-20261230-21",
+  "name": "자동 찾기 #21",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 300,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false
+   },
+   "rank": [
+    {
+     "k": "hi",
+     "n": 252,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "slope",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 60
+   },
+   "hold": 0,
+   "stop": 0.07,
+   "tp": 0,
+   "tpPart": 0.5,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.03,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 1.04% · 2023~ 1.16%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-22",
+  "name": "자동 찾기 #22 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 300,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false
+   },
+   "rank": [
+    {
+     "k": "slope",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "inst",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "hi",
+     "n": 252,
+     "op": "gt",
+     "v": -10
+    },
+    {
+     "k": "ret",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 2,
+    "n": 120
+   },
+   "hold": 15,
+   "stop": 0.15,
+   "tp": 0,
+   "tpPart": 1,
+   "trail": 0.1,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.02,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 2,
+    "tpK": 5,
+    "tpPart": 0.5,
+    "trailK": 0
+   }
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.93% · 2023~ 1.12%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-23",
+  "name": "자동 찾기 #23 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 1000,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false
+   },
+   "rank": [
+    {
+     "k": "slope",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    },
+    {
+     "k": "ret",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "inst",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 20
+   },
+   "hold": 15,
+   "stop": 0,
+   "tp": 0,
+   "tpPart": 0.5,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 5,
+   "weight": "risk",
+   "risk": 0.01,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 1.20% · 2023~ 0.82%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-24",
+  "name": "자동 찾기 #24 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 10,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false,
+    "active5": true
+   },
+   "rank": [
+    {
+     "k": "hi",
+     "n": 252,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 60
+   },
+   "hold": 5,
+   "stop": 0.1,
+   "tp": 0,
+   "tpPart": 0.5,
+   "trail": 0.1,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.02,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.81% · 2023~ 1.10%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-25",
+  "name": "자동 찾기 #25 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 300,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false
+   },
+   "rank": [
+    {
+     "k": "hi",
+     "n": 252,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "maOrder",
+     "n": 0,
+     "op": "is",
+     "v": 0
+    },
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "rsi",
+     "n": 14,
+     "op": "gt",
+     "v": 50
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 60
+   },
+   "hold": 15,
+   "stop": 0,
+   "tp": 0.2,
+   "tpPart": 0.5,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.01,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.79% · 2023~ 1.18%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-26",
+  "name": "자동 찾기 #26 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 1000,
+    "tvDays": 20,
+    "minTv": 0,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false
+   },
+   "rank": [
+    {
+     "k": "ret",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "hi",
+     "n": 252,
+     "op": "gt",
+     "v": -20
+    },
+    {
+     "k": "inst",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "aboveMA",
+     "n": 120,
+     "op": "is",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 2,
+    "n": 60
+   },
+   "hold": 0,
+   "stop": 0.07,
+   "tp": 0,
+   "tpPart": 0.5,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.03,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 3,
+    "tpK": 3,
+    "tpPart": 0.5,
+    "trailK": 3
+   }
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 1.14% · 2023~ 0.78%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-27",
+  "name": "자동 찾기 #27 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 10,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 2,
+    "capMin": 1000,
+    "capMax": 10000,
+    "sectors": [],
+    "noAdmin": false,
+    "active5": true
+   },
+   "rank": [
+    {
+     "k": "vr",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "hi",
+     "n": 252,
+     "op": "gt",
+     "v": -10
+    },
+    {
+     "k": "spike",
+     "n": 20,
+     "op": "lt",
+     "v": 15
+    },
+    {
+     "k": "inst",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": false,
+    "idx": 1,
+    "n": 60
+   },
+   "hold": 9,
+   "stop": 0.15,
+   "tp": 0,
+   "tpPart": 1,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.03,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 1.32% · 2023~ 0.77%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-28",
+  "name": "자동 찾기 #28 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 10,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false,
+    "active5": true
+   },
+   "rank": [
+    {
+     "k": "slope",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "slope",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "rsi",
+     "n": 14,
+     "op": "lt",
+     "v": 80
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 120
+   },
+   "hold": 0,
+   "stop": 0,
+   "tp": 0.2,
+   "tpPart": 0.5,
+   "trail": 0.1,
+   "buySplit": 1,
+   "slots": 5,
+   "weight": "risk",
+   "risk": 0.03,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 2,
+    "tpK": 3,
+    "tpPart": 0.5,
+    "trailK": 0
+   }
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.74% · 2023~ 1.58%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-29",
+  "name": "자동 찾기 #29 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 10,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false,
+    "active5": true
+   },
+   "rank": [
+    {
+     "k": "ret",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "hi",
+     "n": 252,
+     "op": "gt",
+     "v": -5
+    },
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 1,
+    "n": 120
+   },
+   "hold": 0,
+   "stop": 0.05,
+   "tp": 0.1,
+   "tpPart": 1,
+   "trail": 0.05,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.02,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 1.5,
+    "tpK": 3,
+    "tpPart": 0.5,
+    "trailK": 2
+   }
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.73% · 2023~ 1.18%(9일 평균)"
+ },
+ {
+  "id": "a-20261230-30",
+  "name": "자동 찾기 #30 (운 선 아래)",
+  "source": "auto",
+  "added": 20261230,
+  "night": "2027-01-01T19:28:31.554Z",
+  "config": {
+   "range": {
+    "top": 0,
+    "tvDays": 20,
+    "minTv": 10,
+    "minPrice": 1000,
+    "minAge": 250,
+    "market": 0,
+    "capMin": 0,
+    "capMax": 0,
+    "sectors": [],
+    "noAdmin": false,
+    "active5": true
+   },
+   "rank": [
+    {
+     "k": "ret",
+     "n": 20,
+     "desc": true,
+     "w": 1
+    }
+   ],
+   "filters": [
+    {
+     "k": "frn",
+     "n": 20,
+     "op": "gt",
+     "v": 0
+    },
+    {
+     "k": "rsi",
+     "n": 14,
+     "op": "lt",
+     "v": 70
+    }
+   ],
+   "signals": [],
+   "signalDays": 1,
+   "regime": {
+    "on": true,
+    "idx": 2,
+    "n": 120
+   },
+   "hold": 0,
+   "stop": 0.07,
+   "tp": 0,
+   "tpPart": 0.5,
+   "trail": 0,
+   "buySplit": 1,
+   "slots": 8,
+   "weight": "risk",
+   "risk": 0.03,
+   "cap": 0.2,
+   "brakes": true,
+   "halt": 0.05,
+   "fill": false,
+   "cost": 0.41,
+   "window": 9,
+   "continuous": false,
+   "from": 0,
+   "to": 0,
+   "random": false,
+   "exit": "atr",
+   "atr": {
+    "n": 14,
+    "stopK": 4,
+    "tpK": 5,
+    "tpPart": 0.5,
+    "trailK": 0
+   }
+  },
+  "capital": 10000000,
+  "note": "2027-01-01 밤 찾기 · 2023 전 0.72% · 2023~ 0.94%(9일 평균)"
  }
 ]
