@@ -1,0 +1,22 @@
+name: Filing list for the day-trade test
+# 공시 제목 목록만 한 번 받아 이 갈래에 둬요(무료 OpenDART). 사이트·main과 상관없어요.
+on:
+  push:
+    branches: [daytrade-filings]
+    paths: ['scripts/filings.mjs', '.github/workflows/daytrade-filings.yml']
+permissions:
+  contents: write
+concurrency: { group: daytrade-filings, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node scripts/filings.mjs
+        env: { OPENDART_API_KEY: '${{ secrets.OPENDART_API_KEY }}' }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add filings.json.gz summary.json && git commit -qm "data: filing list" && git push -q
