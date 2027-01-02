@@ -1,0 +1,21 @@
+name: Missing investor flows for the day-trade test
+# 742종목 밖의 외국인·기관 일별 순매수를 같은 출처에서 한 번 받아 이 갈래에 둬요. 사이트·main과 상관없어요.
+on:
+  push:
+    branches: [daytrade-filings]
+    paths: ['scripts/flows.mjs', '.github/workflows/daytrade-flows.yml']
+permissions:
+  contents: write
+concurrency: { group: daytrade-flows, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node scripts/flows.mjs
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add flows-more.json.gz summary-flows.json && git commit -qm "data: investor flows" && git push -q
