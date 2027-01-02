@@ -17,6 +17,8 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/filings.mjs
         env: { OPENDART_API_KEY: '${{ secrets.OPENDART_API_KEY }}' }
+      - run: node scripts/fin.mjs
+        env: { OPENDART_API_KEY: '${{ secrets.OPENDART_API_KEY }}' }
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add filings.json.gz summary.json && git commit -qm "data: filing list" && git push -q
+          git add filings-all.json.gz summary-all.json fin.json.gz summary-fin.json && git commit -qm "data: filing list" && git push -q
